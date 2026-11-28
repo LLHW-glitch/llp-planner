@@ -110,6 +110,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v76 (28 Nov)
 - "Larger text" setting removed; larger text is now standard. Phones: body text and all writing fields 16px (also stops iPhone zooming in when you tap a field), section headings 16.5px, tick boxes 21px, habit grids bigger with names wrapping instead of cut off. Desktop: tick boxes 18px, habit grids 14.5px. Checked that nothing new gets cut off on laptop screens.
 
+### v77 (28 Nov)
+- Mac shortcut link changed to https://www.icloud.com/shortcuts/085790ceaf8c4e9b8b7ab77354b55252 (her original-style shortcut: date and time only, you type the name). Tried sending the event name to the shortcut too: didn't work in her edits, dropped.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.

@@ -1709,7 +1709,7 @@ function gcal(title, dt, startMins, len){
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title||'Planner')}&dates=${key(dt)}T${hm(startMins)}00/${end}`;
 }
 const IS_MAC=/Macintosh/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
-const APPLE_SC='LLP Planner Calendar', APPLE_SC_URL='https://www.icloud.com/shortcuts/64f8695ef6994e4994d89596f3733018';   /* APPLE_SC_URL: iCloud install link for the shortcut, once Christina shares it */
+const APPLE_SC='LLP Planner Calendar', APPLE_SC_URL='https://www.icloud.com/shortcuts/085790ceaf8c4e9b8b7ab77354b55252';   /* APPLE_SC_URL: iCloud install link for the shortcut, once Christina shares it */
 function calLink(title, dt, startMins, len){
   if(set().cal==='apple'&&IS_MAC) return `shortcuts://run-shortcut?name=${encodeURIComponent(APPLE_SC)}&input=text&text=${key(dt).slice(0,4)}-${key(dt).slice(4,6)}-${key(dt).slice(6,8)}T${pad(Math.floor(startMins/60))}:${pad(startMins%60)}:00`;
   if(set().cal==='apple'){ const L=len||60, e=startMins+L, ed=e>=1440?add(dt,1):dt, t2=m=>pad(Math.floor(m/60))+pad(m%60)+'00'; return `${/^https?:/.test(location.protocol)?'':'https://app.liveloveplanners.com'}/api/ics?t=${encodeURIComponent((title||'').trim()||'New event')}&s=${key(dt)}T${t2(startMins)}&e=${key(ed)}T${t2(e%1440)}`; }
