@@ -107,6 +107,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v75 (28 Nov)
 - Habit tracker icon (week page and dashboard) is a white round button with an outline, so it stands out on the tinted heading bars.
 
+### v76 (28 Nov)
+- "Larger text" setting removed; larger text is now standard. Phones: body text and all writing fields 16px (also stops iPhone zooming in when you tap a field), section headings 16.5px, tick boxes 21px, habit grids bigger with names wrapping instead of cut off. Desktop: tick boxes 18px, habit grids 14.5px. Checked that nothing new gets cut off on laptop screens.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -140,6 +143,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Online planner price £19.99.
 - Use app.liveloveplanners.com.
 - Mobile has to look as good as desktop: it's a main selling point.
+- Larger text for everyone, not a setting.
 - Vision boards are one big board you add photos to, not fixed photo boxes.
 - The add-ons menu stays short: things reachable elsewhere (journal, sections, meals, recipes) live in Bonus templates instead.
 - Apple Calendar: event file on iPhone/iPad (titled from the slot), shortcut on Mac (Chrome downloads event files on computers). Never the Live Love Planners shortcut (opens Goodnotes).

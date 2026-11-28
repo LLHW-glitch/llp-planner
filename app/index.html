@@ -1481,6 +1481,35 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
 .lbl .lblic,h2 .lblic{width:26px!important;height:26px!important;border-radius:50%;background:var(--paper)!important;border:1px solid var(--line)!important;display:inline-grid!important;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.06);flex:none;opacity:1!important}
 .lbl .lblic svg,h2 .lblic svg{width:16px!important;height:16px!important;fill:none;stroke:var(--accent,var(--line))!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round;opacity:1!important}
 .lbl .lblic:hover,h2 .lblic:hover{background:var(--light)!important}
+/* v76 larger text for everyone (replaces the Larger text setting) */
+.chk{width:18px;height:18px}
+.chk:checked::after{width:5px;height:9px;border-width:0 2.2px 2.2px 0}
+.hab{font-size:14.5px}
+.hweek{font-size:14px}.hweek th{font-size:12px;width:24px}.hweek button{width:18px;height:18px;border-color:var(--line)}
+.hab td .chk{width:17px;height:17px}
+.hpills .hp,.hpill,.htile{font-size:14.5px}
+.card .note,.blk .note{font-size:13px}
+@media (max-width:760px){
+  .lbl{font-size:16.5px}
+  .lbl .hint{font-size:13px}
+  .line,.box,.slot input,.mini-in,.wkday textarea,.mrc textarea,textarea,input:not(.chk):not([type=checkbox]),select{font-size:16px!important}
+  .row>.line,.row>.mini-in,.row>select.mini-in{font-size:16px!important;height:auto;min-height:30px}
+  .row{min-height:34px;gap:10px}
+  .chk{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;max-width:none!important;max-height:none!important;border-radius:4px}
+  .chk:checked::after{transform:scale(1.25) rotate(45deg) translate(-1px,-1px)}
+  .hab{font-size:15.5px}
+  .hweek td:first-child,.hab td:first-child{white-space:normal!important;overflow:visible;text-overflow:clip;line-height:1.2;max-width:none;padding-right:8px}
+  .hweek th:first-child,.hab th:first-child{width:auto}
+  .hweek{font-size:15.5px}.hweek th{font-size:13px;width:27px}.hweek td{padding:4px 0!important}.hweek button{width:21px;height:21px;border-radius:5px}
+  .hab td{padding:5px 0}
+  .hab th{font-size:13px}
+  .hab td .chk{width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important}
+  .note,.card p,.card li{font-size:14.5px}
+  .schint{font-size:12.5px}
+  .mini{font-size:14px}
+  .wsg .p3 .chk{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important}
+  .wsg input.cellin{font-size:14px!important}
+}
 /* v56 mobile pass */
 .wknotes{flex:none}.wknotes .box{min-height:70px;height:70px}
 .fmts input.chk{border:1.5px solid var(--line);flex:none}
@@ -3155,7 +3184,7 @@ function vSetup(){
     ${card('<rect x="3.5" y="6.5" width="17" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/>','Money','Used on your budget pages',`<div class="field"><label>Currency</label><div class="seg">${['£','$','€'].map(v=>`<button class="${s.cur===v?'on':''}" data-set="settings|cur|${v}">${v}</button>`).join('')}</div></div>`)}
   </div>`;
   const c2=`<div class="col scroll setc">
-    ${card('<path d="M12 4l1.8 4.6L18 10l-4.2 1.4L12 16l-1.8-4.6L6 10l4.2-1.4z"/>','Daily extras','Little extras on your daily pages',`<div class="toggles">${tog('journal',s.journal,'Journal page with a daily prompt')}${tog('reminders',s.reminders,'Reminders with calendar links')}${tog('mood',s.mood,'Mood of the day')}${tog('reading',s.reading,'Reading tracker')}${tog('big',s.big,'Larger text')}</div>`)}
+    ${card('<path d="M12 4l1.8 4.6L18 10l-4.2 1.4L12 16l-1.8-4.6L6 10l4.2-1.4z"/>','Daily extras','Little extras on your daily pages',`<div class="toggles">${tog('journal',s.journal,'Journal page with a daily prompt')}${tog('reminders',s.reminders,'Reminders with calendar links')}${tog('mood',s.mood,'Mood of the day')}${tog('reading',s.reading,'Reading tracker')}</div>`)}
     ${card('<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>','Add-ons','Turn on the pages you want. They live under the + at the top',`<div class="toggles">${ADDONS.map(a=>tog('addons.'+a.id,s.addons[a.id],a.name)).join('')}</div>`)}
     ${card('<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>','Habits I want to track','These show on your dashboard and weekly pages',checklist('settings','habits',{min:1,numbered:true,ph:'A habit'}))}
     ${card('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>','My planner on this device','',`<div class="field"><p class="note" style="margin:0 0 10px">Download a copy you can open any time, even with no internet. If you write in it offline, use "Download my planner" inside that copy to save it, then bring it back here.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill solid" onclick="llpDownload()">Download my planner</button>${window.LLP_OFFLINE?'':'<label class="pill" style="cursor:pointer">Bring a copy back<input type="file" accept=".html,text/html" data-restore hidden></label>'}</div></div>`)}
@@ -3225,7 +3254,7 @@ function render(){
   const fm = base.getFullYear()===YEAR ? base.getMonth() : (base>=PLAN0()?-1:base.getFullYear()<YEAR?0:11);
   if(route.v==='meals'&&!route.d) route.d=wstart(base);
   if(['money','habits','workout','wellness'].includes(route.v)&&route.m==null) route.m=fm;
-  document.documentElement.classList.toggle('bigtext', !!s.big);
+  document.documentElement.classList.remove('bigtext');
   document.documentElement.dataset.tone = TONES.some(t=>t[0]===s.tone)?s.tone:'breeze';
   { const rs=document.documentElement.style; rs.removeProperty('--light'); rs.removeProperty('--line'); } if(docs.settings&&docs.settings.tone){ try{ localStorage.setItem('llp27-tone',document.documentElement.dataset.tone); }catch(e){} }
   document.getElementById('brandName').innerHTML = `<span class="bscr">${esc(s.name?s.name+'\'s':'My')}</span><span class="byr">2027<svg viewBox="0 0 120 14" aria-hidden="true"><path d="M3 10c22-7 58-9 114-4"/></svg></span><i class="bspk">✦</i>`;
