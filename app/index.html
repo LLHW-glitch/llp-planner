@@ -1538,9 +1538,9 @@ function gcal(title, dt, startMins, len){
   const end = e>=1440 ? key(add(dt,1))+'T'+hm(e-1440)+'00' : key(dt)+'T'+hm(e)+'00';
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title||'Planner')}&dates=${key(dt)}T${hm(startMins)}00/${end}`;
 }
-const APPLE_SC='LLP Planner Calendar', APPLE_SC_URL='https://www.icloud.com/shortcuts/5b5fedb0059044f3ae59f8624c2758ff';   /* APPLE_SC_URL: iCloud install link for the shortcut, once Christina shares it */
+const APPLE_SC='LLP Planner Calendar', APPLE_SC_URL='https://www.icloud.com/shortcuts/18b6c1bf58ad4eea8e5317c3667a4db4';   /* APPLE_SC_URL: iCloud install link for the shortcut, once Christina shares it */
 function calLink(title, dt, startMins, len){
-  if(set().cal==='apple') return `shortcuts://run-shortcut?name=${encodeURIComponent(APPLE_SC)}&input=text&text=${key(dt).slice(0,4)}-${key(dt).slice(4,6)}-${key(dt).slice(6,8)}T${pad(Math.floor(startMins/60))}:${pad(startMins%60)}:00`;
+  if(set().cal==='apple') return `shortcuts://run-shortcut?name=${encodeURIComponent(APPLE_SC)}&input=text&text=${encodeURIComponent(`${MONTHS[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()} at ${(Math.floor(startMins/60)+11)%12+1}:${pad(startMins%60)} ${startMins<720?'AM':'PM'}`)}`;
   return gcal(title, dt, startMins, len);
 }
 const stepOf = s => (s.to - s.from > 12) ? 60 : s.step;
