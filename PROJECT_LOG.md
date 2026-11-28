@@ -87,6 +87,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v70 (28 Nov)
 - Week schedule: every grid line the same weight and colour. The "Top 3" label box was rotated, which flipped its borders; now only the words are rotated. Top 3 rows no longer tinted.
 
+### v71 (28 Nov)
+- Apple Calendar by device: on a Mac the button runs the "LLP Planner Calendar" shortcut with `YYYY-MM-DDTHH:MM:00` (no download; the shortcut makes a new event, you type the name). iPhone, iPad and other computers keep the event file named from the slot. Shortcut link (her working copy of LiveLovePlanners without Goodnotes): https://www.icloud.com/shortcuts/64f8695ef6994e4994d89596f3733018, in `APPLE_SC_URL`, shown in settings for Mac users. If she edits the shortcut she must share it again and send the new link.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -122,7 +125,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Mobile has to look as good as desktop: it's a main selling point.
 - Vision boards are one big board you add photos to, not fixed photo boxes.
 - The add-ons menu stays short: things reachable elsewhere (journal, sections, meals, recipes) live in Bonus templates instead.
-- Apple Calendar uses an event file titled from the slot (no shortcut, nothing to install). Never the Live Love Planners shortcut (opens Goodnotes).
+- Apple Calendar: event file on iPhone/iPad (titled from the slot), shortcut on Mac (Chrome downloads event files on computers). Never the Live Love Planners shortcut (opens Goodnotes).
 - Launch 30 Nov 2026. She'll upgrade Supabase herself before then.
 - Rainbow: white background, colour in the tabs and sections, headers stay black.
 - The setup builder only asks the few things that matter. Everything else is preset and lives in settings.
