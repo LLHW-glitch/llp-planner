@@ -1360,6 +1360,49 @@ h2 .lblic{float:right;margin-top:0}
 .scard .toggles{margin:0}
 .scard .sbtns{display:flex;gap:8px;flex-wrap:wrap}
 .setc{background:none}
+/* v69 weekly pages: framed like the month page */
+.wkcol .wkdays{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.wkcol .wkday{grid-template-columns:58px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.wkcol .wkday:last-child{border-bottom:0}
+.wkcol .wkday .d{background:var(--fill);border-right:1px solid var(--line);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.wkcol .wkday .d b{font-size:22px;letter-spacing:0;color:var(--ink);font-weight:400}
+.wkcol .wkday.tdy .d{background:var(--light)}
+.wkcol .wkday.tdy .d b{color:var(--accent)}
+.wkcol .wkday textarea{padding:3px 10px;line-height:23px;background:repeating-linear-gradient(to bottom,transparent 0 22px,color-mix(in srgb,var(--line) 28%,transparent) 22px 23px);background-position:0 3px;background-attachment:local}
+.wpcol{gap:12px}
+.wpcol>.blk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.wpcol>.blk>.lbl{margin:0;padding:8px 12px;background:var(--fill);border-bottom:1px solid var(--line);align-items:center}
+.wpcol>.blk>.lbl::before{display:none}
+.wpcol>.blk{padding:0 12px 10px}
+.wpcol>.blk>.lbl{margin:0 -12px 8px}
+.wpcol>.blk.wknotes{flex:none}
+.wpcol>.blk.wknotes .box{border:0;background:none;padding:0;min-height:76px;height:76px}
+.wpcol>.blk:has(>.mini){padding:8px 10px 6px}
+.wkcol .wkday .d{background:var(--dl,var(--fill));color:var(--dc,var(--muted))}
+.wsg .wh{background:var(--dl,var(--fill))}.wsg .wh span{color:var(--dc,var(--muted))}
+.wsg>div:first-child{background:var(--fill)}
+.wsg .p3l{border-right:1px solid var(--line)}
+.wpcol>.blk>.mini{margin:0!important}
+.wpcol>.grow:empty{display:none}
+/* week schedule */
+.wsg{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.wsg>*{border-right:1px solid color-mix(in srgb,var(--line) 40%,var(--paper));border-bottom:1px solid color-mix(in srgb,var(--line) 40%,var(--paper))}
+.wsg .wh{border-bottom:1px solid var(--line)}
+.wsg .wh b{font-size:21px}.wsg .wh span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.wsg .wh.today b{color:var(--accent)}
+.wsg .tl{background:var(--fill);border-right:1px solid var(--line)}
+.wpcol .row>select.mini-in{flex:none;width:62px}.wpcol .row>select.mini-in+select.mini-in{width:88px!important}
+@media (max-width:760px){
+  .wsg{overflow-x:auto!important;grid-template-columns:46px repeat(7,128px)!important;grid-template-rows:none!important;grid-auto-rows:minmax(40px,auto);flex:none;-webkit-overflow-scrolling:touch}
+  .wsg>div:first-child,.wsg .tl,.wsg .p3l{position:sticky;left:0;z-index:3}
+  .wsg>div:first-child{z-index:4}
+  .wsg .tl{background:var(--fill)}
+  .wsg .p3{min-height:30px}
+}
+@media (max-width:980px),(max-height:600px){
+  .wkcol .wkday{min-height:92px}
+  .wpcol>.blk.grow{flex:none}
+}
 /* v56 mobile pass */
 .wknotes{flex:none}.wknotes .box{min-height:70px;height:70px}
 .fmts input.chk{border:1.5px solid var(--line);flex:none}
@@ -1744,19 +1787,19 @@ function vWeek(ws){
   const head=`<div class="ph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('week-'+key(add(ws,-7)),'week-'+key(add(ws,7)),`<span class="wtoggle"><a class="on" href="#week-${key(ws)}">Week list</a><a href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}</div>`;
   let days=`<div class="wkdays">`;
   for(let i=0;i<7;i++){ const d=add(ws,i);
-    days+=`<div class="wkday"><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${has(docs['d'+key(d)])?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}</div>`; }
+    days+=`<div class="wkday${key(d)===key(today())?' tdy':''}"${RBDAY(i)}><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${has(docs['d'+key(d)])?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}</div>`; }
   days+='</div>';
-  const mid=`<div class="col"><div class="blk"><p class="lbl">Priorities this week</p>${checklist(k,'pri',{min:3,numbered:true,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${checklist(k,'todo',{min:10})}</div><div class="blk wknotes"><p class="lbl">Notes</p>${area(k,'notes','Anything to remember this week','box white fill')}</div></div>`;
-  const right=`<div class="col"><div class="blk"><p class="lbl">Habit tracker <a class="lblic" href="#habits-${mIdx(add(ws,3))+1}" title="Open my habit tracker" aria-label="Open my habit tracker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.2"/></svg></a><a class="hint r" href="#setup" style="margin-right:8px">edit habits</a></p>${habitTable(k,ws)}</div>
+  const mid=`<div class="col wpcol"><div class="blk"><p class="lbl">Priorities this week</p>${checklist(k,'pri',{min:3,numbered:true,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${checklist(k,'todo',{min:10})}</div><div class="blk wknotes"><p class="lbl">Notes</p>${area(k,'notes','Anything to remember this week','box white fill')}</div></div>`;
+  const right=`<div class="col wpcol"><div class="blk"><p class="lbl">Habit tracker <a class="lblic" href="#habits-${mIdx(add(ws,3))+1}" title="Open my habit tracker" aria-label="Open my habit tracker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.2"/></svg></a><a class="hint r" href="#setup" style="margin-right:8px">edit habits</a></p>${habitTable(k,ws)}</div>
     ${s.reminders?`<div class="blk grow scroll"><p class="lbl">Reminders <span class="hint">Set a time, then tap the calendar</span></p>${reminders(k,ws,true)}</div>`:'<div class="grow"></div>'}
     <div class="blk">${miniCal(ws.getFullYear()<YEAR?-1:(last.getFullYear()>YEAR?11:ws.getMonth()))}</div></div>`;
-  return page(head,'minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)', `<div class="col">${days}</div>`+mid+right);
+  return page(head,'minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)', `<div class="col wkcol">${days}</div>`+mid+right);
 }
 function vWSched(ws){
   const s=set(), last=add(ws,6), t=today();
   const head=`<div class="ph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('wsched-'+key(add(ws,-7)),'wsched-'+key(add(ws,7)),`<span class="wtoggle"><a href="#week-${key(ws)}">Week list</a><a class="on" href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}</div>`;
   const days=[0,1,2,3,4,5,6].map(i=>add(ws,i)), hours=[]; for(let h=s.from; h<s.to; h++) hours.push(h*60);
-  let g=`<div class="wsg" style="grid-template-rows:auto repeat(${hours.length+3},minmax(0,1fr))"><div></div>${days.map(d=>`<a class="wh${sameDay(d,t)?' today':''}" href="#day-${key(d)}"><span>${DAYS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b></a>`).join('')}`;
+  let g=`<div class="wsg" style="grid-template-rows:auto repeat(${hours.length+3},minmax(0,1fr))"><div></div>${days.map((d,di)=>`<a class="wh${sameDay(d,t)?' today':''}"${RBDAY(di)} href="#day-${key(d)}"><span>${DAYS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b></a>`).join('')}`;
   days.forEach(d=>list('d'+key(d),'pri',3));
   [0,1,2].forEach(i=>{ g+=(i===0?`<div class="tl p3l" style="grid-row:span 3">Top 3</div>`:'')+days.map(d=>{ const k='d'+key(d), on=getPath(doc(k),`pri.${i}.c`)===true; return `<div class="p3${i===2?' last':''}${on?' done':''}">${chk(k,`pri.${i}.c`,false,'Done')}<input class="cellin" data-k="${k}" data-f="pri.${i}.t" value="${esc(getPath(doc(k),`pri.${i}.t`))}" aria-label="${DAYS[d.getDay()]} priority ${i+1}"></div>`; }).join(''); });
   hours.forEach(tm=>{ g+=`<div class="tl">${label12(tm)}</div>${days.map(d=>{ const k='d'+key(d), f='sched.t'+hm(tm), dn=getPath(doc(k),'schedc.t'+hm(tm))===true; return `<div class="${dn?'done':''}"><input class="cellin" data-k="${k}" data-f="${f}" value="${esc(getPath(doc(k),f))}" aria-label="${DAYS[d.getDay()]} ${label12(tm)}"></div>`; }).join('')}`; });
@@ -1966,6 +2009,7 @@ function confetti(){
 }
 const doy = d => Math.round((d - mk(d.getFullYear(),0,1))/864e5)+1;
 /* ---------- dashboard ---------- */
+const RBDAY=i=>{ const r=RAINBOW[[0,2,3,4,6,8,9][i%7]]; return set().tone==='rainbow'?` style="--dl:${r[0]};--dc:${r[1]}"`:''; };
 const RAINBOW=[['#ffe3e3','#ea8686'],['#ffe7ef','#ef90ab'],['#ffecdc','#ee9d5f'],['#fff3d1','#d9ab2e'],['#eef7d9','#94bd4e'],['#e0f2ec','#50b694'],['#dcf3f5','#36aab8'],['#dcefff','#4a9be0'],['#e4e8fb','#7187d8'],['#f2eafb','#b48fe0'],['#fbe6f6','#d07fbf'],['#ffe3ea','#e0708e']];
 const PLAN0 = () => wstart(mk(YEAR-1,11,1));   /* first day of the first week of the planner */
 const inPlan = t => t>=PLAN0() && t<=mk(YEAR,11,31);

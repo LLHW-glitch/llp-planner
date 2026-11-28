@@ -80,6 +80,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v68 (28 Nov)
 - Settings page redesigned as section cards with icons: You and your colours, Your week and day, Page layouts, Calendar, Money, Daily extras, Add-ons, Habits, My planner on this device, Account (change password and sign out moved here from the header).
 
+### v69 (28 Nov)
+- Weekly pages restyled to match the month page. Week list: days in a framed grid with a tinted label column (big date, small day name) and lined writing space. Priorities, To do, Notes, Habit tracker, Reminders and the mini calendar are framed panels with a tinted header bar. Week schedule: framed grid, tinted day headers and time column. On Rainbow each day gets its own colour.
+- Phones: week schedule scrolls sideways with wide day columns and the times pinned on the left. Reminder day and time pickers widened.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
