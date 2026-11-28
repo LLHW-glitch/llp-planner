@@ -90,6 +90,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v71 (28 Nov)
 - Apple Calendar by device: on a Mac the button runs the "LLP Planner Calendar" shortcut with `YYYY-MM-DDTHH:MM:00` (no download; the shortcut makes a new event, you type the name). iPhone, iPad and other computers keep the event file named from the slot. Shortcut link (her working copy of LiveLovePlanners without Goodnotes): https://www.icloud.com/shortcuts/64f8695ef6994e4994d89596f3733018, in `APPLE_SC_URL`, shown in settings for Mac users. If she edits the shortcut she must share it again and send the new link.
 
+### v72 (28 Nov)
+- Day page: schedule hint moved under the Schedule heading on its own line: "Type your event, then tap the calendar icon to add it" (one line on desktop and phone).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
