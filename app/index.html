@@ -1607,7 +1607,9 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
 .pjcount span,.gpcd span{font-size:11.5px;color:var(--muted)}
 .pjdate{width:92px;flex:none;font-size:13px!important}
 .pjbud{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gphero{border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,var(--light),var(--fill));border:1px solid var(--line);margin-bottom:12px;flex:none}
+.gphero{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:22px;align-items:center;border-radius:18px;padding:18px 24px;background:linear-gradient(135deg,var(--light),var(--fill));border:1px solid var(--line);margin:4px 0 22px;flex:none}
+.gpmain{min-width:0}.gpby{display:flex;align-items:baseline;gap:10px;font-size:12px;color:var(--muted);max-width:260px}.gpby input{flex:1;border:0;border-bottom:1px solid var(--line);background:none;font-size:15px;padding:4px 0}
+@media (max-width:760px){.gphero{grid-template-columns:1fr auto;gap:14px}.gpmain{grid-column:1/-1}}
 .gpkick{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .gpgoal{display:block;width:100%;border:0;background:none;resize:none;font-family:var(--display);font-size:28px;line-height:1.2;color:var(--ink);padding:4px 0 8px}
 .gpgoal::placeholder{color:color-mix(in srgb,var(--ink) 35%,transparent)}
@@ -2620,12 +2622,50 @@ function vProject(k,head){
 function vGoalPlan(k,head){
   const items=list(k,'items',1), [sel,tabs]=tabsFor(k,'g',items,(x,i)=>(x.goal||'').trim().slice(0,24)||'Goal '+(i+1),'+ New goal'), it=items[sel]||{}, f=n=>`items.${sel}.${n}`;
   const steps=list(k,f('steps'),6), [d,t,pc]=pctOf(steps), days=countdown(it.by);
-  return head+tabs+`<div class="tgrid" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)">
-    <div class="col"><div class="gphero"><span class="gpkick">My goal</span><textarea class="gpgoal" data-k="${k}" data-f="${f('goal')}" rows="2" placeholder="Run my first 5k" aria-label="My goal" data-rr>${esc(it.goal)}</textarea>
-      <div class="gpmeta"><label><span>By</span><input data-k="${k}" data-f="${f('by')}" value="${esc(it.by)}" data-date readonly placeholder="Pick a date" aria-label="Deadline"></label><div class="gpcd"><b>${days==null?'·':days>0?days:days===0?'Today':'·'}</b><span>${days==null?'days to go':days>0?(days===1?'day to go':'days to go'):days===0?'is the day':'date passed'}</span></div>${ring(pc,Math.round(pc*100)+'%','there',70)}</div></div>
-      <div class="blk"><p class="lbl">Why it matters to me</p>${area(k,f('why'),'How will life feel when you get there?','box white')}</div></div>
+  return head+tabs+`<div class="gphero"><div class="gpmain"><span class="gpkick">My goal</span><textarea class="gpgoal" data-k="${k}" data-f="${f('goal')}" rows="1" placeholder="Run my first 5k" aria-label="My goal" data-rr>${esc(it.goal)}</textarea><label class="gpby"><span>By</span><input data-k="${k}" data-f="${f('by')}" value="${esc(it.by)}" data-date readonly placeholder="Pick a date" aria-label="Deadline"></label></div>
+      <div class="gpcd"><b>${days==null?'·':days>0?days:days===0?'Today':'·'}</b><span>${days==null?'days to go':days>0?(days===1?'day to go':'days to go'):days===0?'is the day':'date passed'}</span></div>${ring(pc,Math.round(pc*100)+'%','there',78)}</div>
+    <div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)">
+    <div class="col"><div class="blk"><p class="lbl">Why it matters to me</p>${area(k,f('why'),'How will life feel when you get there?','box white')}</div><div class="blk"><p class="lbl">My reward</p>${inp(k,f('reward'),'Something lovely to look forward to')}</div></div>
     <div class="col"><div class="blk"><p class="lbl">Steps to get there <span class="hint">${t?`${d} of ${t}`:''}</span></p>${pbar(pc)}${checklist(k,f('steps'),{min:6,round:true,ph:'Buy running shoes'})}</div></div>
-    <div class="col"><div class="blk"><p class="lbl">Habits that help</p>${checklist(k,f('habits'),{min:3,ph:'Run 3 times a week'})}</div><div class="blk"><p class="lbl">What might get in the way</p>${area(k,f('block'),'And what I\'ll do about it','box white')}</div><div class="blk"><p class="lbl">My reward</p>${inp(k,f('reward'),'Something lovely to look forward to')}</div></div></div>`;
+    <div class="col"><div class="blk"><p class="lbl">Habits that help</p>${checklist(k,f('habits'),{min:3,ph:'Run 3 times a week'})}</div><div class="blk"><p class="lbl">What might get in the way</p>${area(k,f('block'),'And what I\'ll do about it','box white')}</div></div></div>`;
+}
+
+/* ---------- sample planner for the preview link (?demo&sample) ---------- */
+function seedSample(){
+  const T=curDay(), ws=wstart(T), dk='d'+key(T), wk='w'+key(ws), mi=mIdx(T)+1, put=(k,f,v)=>setPath(doc(k),f,v);
+  put('settings','name','Emma'); put('settings','built',true);
+  put(dk,'focus','Get Christmas organised without the panic');
+  [['Order Mia\'s birthday cake',true],['Book the dentist',false],['Finish the client proposal',false]].forEach(([t,c],i)=>{ put(dk,`pri.${i}.t`,t); put(dk,`pri.${i}.c`,c); });
+  [['t0700','Gym class',true],['t0900','School run',true],['t1000','Client call',false],['t1200','Lunch with Sophie',false],['t1500','School pick up',false],['t1700','Swimming lessons',false],['t1900','Wrap presents',false]].forEach(([s_,v,c])=>{ put(dk,'sched.'+s_,v); if(c) put(dk,'schedc.'+s_,true); });
+  [['Wrap teacher gift',true],['Pay window cleaner',false],['Call Mum',false]].forEach(([t,c],i)=>{ put(dk,`ptodo.${i}.t`,t); if(c) put(dk,`ptodo.${i}.c`,true); });
+  [['Send invoice',true],['Reply to emails',false],['Plan January content',false]].forEach(([t,c],i)=>{ put(dk,`wtodo.${i}.t`,t); if(c) put(dk,`wtodo.${i}.c`,true); });
+  put(dk,'rem.0.t','Bin day tonight'); put(dk,'rem.0.time','1900');
+  const wd=['Gym 7am · Client call 10am · Swimming 5pm','Food shop · Book dentist','Christmas fair at school','Mia\'s birthday party prep','Mia\'s birthday!','Christmas tree shopping','Family walk · Sunday roast'];
+  wd.forEach((t,i)=>put(wk,'days.d'+i,t));
+  ['Finish the gift list','Book Christmas food delivery','Plan Mia\'s party'].forEach((t,i)=>put(wk,`pri.${i}.t`,t));
+  [['Order cards',true],['Buy wrapping paper',true],['Post overseas presents',false],['Christmas jumper day money',false],['Renew car insurance',false]].forEach(([t,c],i)=>{ put(wk,`todo.${i}.t`,t); if(c) put(wk,`todo.${i}.c`,true); });
+  put(wk,'notes','Party bags for 12 kids. Ask Sophie about the bouncy castle.');
+  for(let back=0;back<10;back++){ const d=add(T,-back); [0,1,2,3].forEach(h=>{ const on=back===0?(h===0||h===2):((back+h)%4!==0); if(on) put(hbKey(d),`g.h${h}.d${d.getDate()}`,true); }); }
+  const mk_='m'+mi; put(mk_,'focus','A calm, cosy and organised Christmas');
+  ['Get all presents bought by the 15th','Plan the Christmas Day menu','Keep up the morning walks'].forEach((t,i)=>put(mk_,`pri.${i}.t`,t));
+  [['Save £150 for Christmas',true],['Read 2 books',false],['Declutter the toy box',false]].forEach(([t,c],i)=>{ put(mk_,`goals.${i}.t`,t); if(c) put(mk_,`goals.${i}.c`,true); });
+  [['5 Dec','Christmas fair'],['18 Dec','School breaks up'],['25 Dec','Christmas Day']].forEach(([d,t],i)=>{ put(mk_,`dates.${i}.d`,d); put(mk_,`dates.${i}.t`,t); });
+  put('m1','focus','Fresh start: one small step every day'); ['Book a holiday','Start couch to 5k','Sort out the budget'].forEach((t,i)=>put('m1',`pri.${i}.t`,t));
+  [['Run my first 5k',false],['Save £3,000 for a holiday',false],['Read 24 books',false],['Launch my small business',false],['Weekly date nights',true],['Drink more water',false]].forEach(([t,c],i)=>{ put('year',`goals.${i}.t`,t); if(c) put('year',`goals.${i}.c`,true); });
+  put('year','word','Bloom');
+  put('q1','focus','Build the habits that make the rest of the year easier');
+  [['Run my first 5k',['Buy running shoes','Download couch to 5k','Run 3 times a week','Book a local 5k']],['Save for a holiday',['Open a savings pot','Set up a standing order','Cancel 2 subscriptions']],['Launch my shop',['Pick a name','Make 5 products','Open on Etsy']]].forEach(([g,st],i)=>{ put('q1',`goals.${i}.t`,g); st.forEach((x,j)=>{ put('q1',`goals.${i}.steps.${j}.t`,x); if(j<(i===0?2:1)) put('q1',`goals.${i}.steps.${j}.c`,true); }); });
+  const mo='money'+mi;
+  [['Salary','2400','2400'],['Child benefit','102','102']].forEach(([a,b,c],i)=>{ put(mo,`inc.${i}.src`,a); put(mo,`inc.${i}.exp`,b); put(mo,`inc.${i}.amt`,c); });
+  [['Rent','1st','950',true],['Council tax','1st','160',true],['Energy','5th','120',true],['Phone','12th','25',false],['Netflix','15th','10.99',false],['Car insurance','20th','48',false]].forEach(([n,d,a,pd],i)=>{ put(mo,`bills.${i}.name`,n); put(mo,`bills.${i}.due`,d); put(mo,`bills.${i}.amt`,a); if(pd) put(mo,`bills.${i}.paid`,true); });
+  [['Christmas','150'],['Holiday','100'],['Rainy day','50']].forEach(([g,a],i)=>{ put(mo,`save.${i}.goal`,g); put(mo,`save.${i}.amt`,a); });
+  [['1 Dec','Food shop','86.40'],['2 Dec','Christmas cards','12'],['3 Dec','School fair','20']].forEach(([d,w,a],i)=>{ put(mo,`spend.${i}.date`,d); put(mo,`spend.${i}.what`,w); put(mo,`spend.${i}.amt`,a); });
+  put(mo,'goal','Spend less on takeaways and put £150 aside for Christmas');
+  const ml='meals'+key(ws), M=[['Porridge','Soup and bread','Spaghetti bolognese'],['Toast and eggs','Leftover bolognese','Fish pie'],['Yoghurt and fruit','Jacket potato','Chicken fajitas'],['Pancakes','Tuna wrap','Party food!'],['Porridge','Sandwiches','Homemade pizza'],['Bacon sandwich','Out for lunch','Chilli'],['Big breakfast','Picnic','Sunday roast']];
+  M.forEach((r,i)=>['b','l','d'].forEach((m,j)=>put(ml,`days.d${i}.${m}`,r[j])));
+  ['Mince','Pasta','Tomatoes','Chicken','Peppers','Wraps','Potatoes','Milk','Bread'].forEach((t,i)=>put(ml,`groc.${i}.t`,t));
+  const arr=o=>{ if(!o||typeof o!=='object') return o; Object.keys(o).forEach(x=>{ o[x]=arr(o[x]); }); const ks=Object.keys(o); if(!Array.isArray(o)&&ks.length&&ks.every(x=>/^\d+$/.test(x))){ const l=[]; ks.forEach(x=>l[+x]=o[x]); return l; } return o; };
+  Object.keys(docs).forEach(x=>{ docs[x]=arr(docs[x]); });
 }
 
 /* ---------- weekly workout plan ---------- */
@@ -3115,10 +3155,10 @@ function vScreen(k,head,series){
 const TPL=[
  ['Finance',[['savings','Savings goals','Track each thing you are saving for'],['debt','Debt payoff calculator','Snowball or avalanche, with your debt-free date'],['subs','Subscriptions','See what you pay every month and year'],['c52','52 week savings challenge','Save a little more each week'],['sinking','Sinking funds','Save for the big things before they arrive'],['paycheck','Paycheck budget','Give every pound a job each payday'],['nospend','No spend challenge','Tick off every day you don\'t spend']]],
  ['Health & fitness',[['#meals','Meal planner','Plan the week\'s meals and build a shopping list'],['#recipes','My recipes','Save favourites and add them to your meal plan'],['c30','30 day challenge','Tick off each day of a challenge'],['weight','Weight tracker','Log your progress over time'],['wplan','Weekly workout plan','Your go-to week of workouts'],['mmeal','Monthly meal planner','Breakfast, lunch and dinner for the whole month'],['beforeafter','Before and after','Side by side photos to see how far you\'ve come'],['measure','Body measurements','Track inches or cm month by month'],['water','Water tracker','Tap a drop for every glass'],['fitgoals','Yearly fitness goals','Fitness goals for every month of the year']]],
- ['Wellness',[['goalplan','Goal planner','One goal, why it matters, the steps and the reward'],['selfcare','Self-care checklist','Little things that help you feel good'],['gratitude','Gratitude journal','Three good things, as often as you like'],['lifewheel','Life goals and wheel','Score each area of life and set a goal for it'],['manifest','Manifestation','What you\'re calling in, why, and the signs it\'s coming'],['affirm','Scripting','Write your life as if it has already happened']]],
+ ['Wellness',[['selfcare','Self-care checklist','Little things that help you feel good'],['gratitude','Gratitude journal','Three good things, as often as you like'],['lifewheel','Life goals and wheel','Score each area of life and set a goal for it'],['manifest','Manifestation','What you\'re calling in, why, and the signs it\'s coming'],['affirm','Scripting','Write your life as if it has already happened']]],
  ['Business',[['content','Content planner','Plan posts on a calendar and see your grid'],['income','Income and expenses','Money in, money out and profit each month'],['launch','Product launch planner','Countdown and checklists for your next launch'],['clients','Client and order tracker','Orders, due dates and who has paid'],['bgoals','Business goals','Quarterly targets with progress rings']]],
  ['Lifestyle',[['travel','Travel planner','Trips, plans and packing lists'],['cleaning','Cleaning schedule','Daily and weekly jobs in one place'],['reading','Book library','Your bookshelf, reviews and favourite quotes'],['movie','Movie tracker','Films to watch and how you rated them'],['series','Series tracker','Shows, seasons and where you are up to'],['wish','Wishlist','Things you want and links to them'],['memories','Memories','Photos and moments from your year'],['events','Event planner','Parties and celebrations, guests and budget']]],
- ['Organisation',[['project','Project planner','Plan any project with milestones, tasks and a deadline'],['lists','Checklists','Checklists for anything you need'],['matrix','Priority matrix','Sort what matters from what can wait'],['routines','Routines','Morning, evening and weekly resets'],['meetings','Meeting notes','Agenda, notes and actions'],['contacts','Contacts','Phone numbers, birthdays and addresses'],['passwords','Passwords','Logins and password hints']]],
+ ['Organisation',[['project','Project planner','Plan any project with milestones, tasks and a deadline'],['goalplan','Goal planner','One goal, why it matters, the steps and the reward'],['lists','Checklists','Checklists for anything you need'],['matrix','Priority matrix','Sort what matters from what can wait'],['routines','Routines','Morning, evening and weekly resets'],['meetings','Meeting notes','Agenda, notes and actions'],['contacts','Contacts','Phone numbers, birthdays and addresses'],['passwords','Passwords','Logins and password hints']]],
  ['Seasonal and occasions',[['christmas','Christmas planner','Gifts, cards, menu and the countdown'],['wedding','Wedding planner','Checklist, budget, guests and suppliers'],['school','Back to school','Uniform, forms and the new routine'],['summer','Summer holidays','Days out, rainy day ideas and bookings'],['halloween','Halloween','Costumes, decorations and treats'],['easter','Easter','Eggs, the hunt and Easter lunch']]]
 ];
 const NTPL=[['nlined','Lined notes','Lined pages for anything'],['ndots','Dot grid notes','Dotted pages for lists, layouts and doodles'],['ngrid','Grid notes','Squared pages for plans and tables'],['ncornell','Cornell notes','Cues, notes and a summary, great for learning'],['nblank','Blank notes','Plain pages, no lines'],['section','Custom section','Name it, pick the paper, add as many pages as you need'],['njournal','Journal','A named journal with a prompt on every page']];
@@ -3757,7 +3797,7 @@ window.llpSignOut=async()=>{
   try{
     if(window.LLP_SUPA){ await supaBoot(); return; }
     if(window.LLP_OFFLINE){ status('Offline copy: changes save on this device'); if(!location.hash) location.hash='dashboard'; return; }
-    if(/[?&]demo\b/.test(location.search)){ status('Preview: nothing is saved to an account', true); if(!location.hash) location.hash='builder-1'; return; }
+    if(/[?&]demo\b/.test(location.search)){ if(/[?&]sample\b/.test(location.search)){ try{ seedSample(); }catch(e){ console.error(e); } status('Preview with sample pages: nothing is saved', true); if(!location.hash||/^#builder/.test(location.hash)) location.hash='dashboard'; else rerender(); return; } status('Preview: nothing is saved to an account', true); if(!location.hash) location.hash='builder-1'; return; }
     if(!window.claude || !window.claude.use){ status('Not signed in: saved in this browser only', true); return; }
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
     if(!db || !user){ status('Not signed in: saved in this browser only', true); return; }
