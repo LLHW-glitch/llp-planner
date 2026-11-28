@@ -118,6 +118,18 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Phones: heading hints drop under the heading, habits hero stacks and the empty ring is visible, debt thermometer smaller, Cornell cue column wider, table day names don't wrap. Schedule hint shortened to "Type your event, then tap the calendar to add it".
 - QA script: scratchpad `t44/qa.js` (run before each deploy).
 
+### v79 (28 Nov)
+- Year at a glance: calendars fill their space evenly with small gaps; 3 columns on narrower windows.
+- Side rail: flag (My goals) icon removed, just home.
+- Redo button next to undo (Ctrl/Cmd + Shift + Z or Ctrl + Y).
+- Templates: "← Back to templates" (was "‹ All templates"); also on My recipes and My sections.
+- Paycheck budget: "Whose pay is this?" name field, which also names the tab.
+- Movie and series cards: poster spacing fixed (settings cards now use their own class `.stcard`).
+- Contacts: tap the heart circle to add a photo.
+- Christmas planner: tidier layout in framed panels, snowflake countdown, gifts bought count, small icons on each heading.
+- Section covers: 5 designs (Botanical, Arch, Stripes, Polka dot, Waves) in the theme colours, picked under the cover.
+- Scroll bars hidden inside the planner (pages still scroll). Template pages use the framed panel style too.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
