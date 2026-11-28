@@ -102,7 +102,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Week list: each day's ruled lines are worked out to divide the day evenly, so every row looks the same.
 - Year at a glance: bigger numbers and taller rows, especially on phones.
 - Meal planner on phones: one card per day (Breakfast, Lunch, Dinner, Snacks) instead of 7 squeezed columns.
-- Known: on short laptop screens (about 700px tall) the Notes panel at the bottom of the week list and month page is slightly cut off. This was already the case before v74.
 
 ### v75 (28 Nov)
 - Habit tracker icon (week page and dashboard) is a white round button with an outline, so it stands out on the tinted heading bars.
@@ -112,6 +111,12 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ### v77 (28 Nov)
 - Mac shortcut link changed to https://www.icloud.com/shortcuts/085790ceaf8c4e9b8b7ab77354b55252 (her original-style shortcut: date and time only, you type the name). Tried sending the event name to the shortcut too: didn't work in her edits, dropped.
+
+### v78 (28 Nov) full check
+- Swept all 70 pages at 1440x860, 1280x720 and phone (390 wide): no errors, nothing spilling off the side.
+- Shorter laptop screens: pages and template columns now scroll instead of cutting off the bottom (month Notes, bonus templates hub, fitness goals, water, Cornell, wedding, travel, series, before and after).
+- Phones: heading hints drop under the heading, habits hero stacks and the empty ring is visible, debt thermometer smaller, Cornell cue column wider, table day names don't wrap. Schedule hint shortened to "Type your event, then tap the calendar to add it".
+- QA script: scratchpad `t44/qa.js` (run before each deploy).
 
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).

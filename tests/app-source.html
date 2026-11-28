@@ -1510,6 +1510,29 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
   .wsg .p3 .chk{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important}
   .wsg input.cellin{font-size:14px!important}
 }
+/* v78: never hide content on shorter laptop screens */
+@media (min-width:981px) and (min-height:601px){
+  #sheet .body{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+  #sheet .scroll{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin}
+  #sheet .fg2,#sheet .wtcol{overflow-y:auto!important;scrollbar-width:thin}
+  .col>.blk.grow:has(>.box.fill){min-height:110px;flex-shrink:0}
+  #sheet>.col,#sheet>.tgrid{overflow-y:auto!important;overflow-x:hidden;min-height:0;flex:1 1 auto;scrollbar-width:thin}
+  #sheet>.col>.sgrid .scard,#sheet .wdc{overflow:visible!important}
+}
+.hhero .hring .tr{stroke:color-mix(in srgb,var(--line) 22%,var(--paper))}
+/* v78 phone tidy-ups */
+@media (max-width:760px){
+  .schint{font-size:12px!important;letter-spacing:-.1px}
+  .lbl{flex-wrap:wrap;row-gap:2px}
+  .lbl .hint{flex-basis:100%;margin-left:0!important;order:5}
+  .hhero{flex-direction:column;text-align:center;gap:10px}
+  .hhero>div{min-width:0}
+  .thermo{max-height:240px;width:auto;max-width:150px;margin:0 auto;display:block}
+  .cornell{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:0 10px}
+  .cornell *{word-break:normal;overflow-wrap:normal}
+  .tbl td:first-child,.tbl th:first-child{white-space:nowrap}
+  .tbl td:first-child a{white-space:nowrap}
+}
 /* v56 mobile pass */
 .wknotes{flex:none}.wknotes .box{min-height:70px;height:70px}
 .fmts input.chk{border:1.5px solid var(--line);flex:none}
@@ -1949,7 +1972,7 @@ function vDay(d){
     const dn_=getPath(doc(k),'schedc.t'+hm(t))===true;
     sched+=`<div class="slot${st<60&&t%60===0?' mid':''}${dn_?' done':''}${v?' filled':''}"><span class="t${t%60?' h':''}">${label12(t)}</span><span class="sc">${chk(k,'schedc.t'+hm(t),false,'Done '+label12(t),true)}</span><input data-k="${k}" data-f="sched.t${hm(t)}" value="${esc(v)}" aria-label="${label12(t)}"><a class="gcal${v?' has':''}" data-gs="${k}|${key(d)}|${t}|${st}" href="${calLink(v,d,t,st)}" ${set().cal==='apple'?'':'target="_blank" '}rel="noopener" title="Add to my calendar" aria-label="Add ${label12(t)} to my calendar">${icoCal}</a></div>`; });
   sched+='</div>';
-  const c1=`<div class="col"><div class="blk"><p class="lbl">Today's focus</p>${area(k,'focus','The one thing that would make today a win')}</div><div class="blk grow"><p class="lbl">Schedule<button class="add r" style="padding:0;margin-left:auto" data-copytom="${key(d)}">Copy to tomorrow ›</button></p><p class="schint">Type your event, then tap the calendar icon to add it</p>${sched}</div></div>`;
+  const c1=`<div class="col"><div class="blk"><p class="lbl">Today's focus</p>${area(k,'focus','The one thing that would make today a win')}</div><div class="blk grow"><p class="lbl">Schedule<button class="add r" style="padding:0;margin-left:auto" data-copytom="${key(d)}">Copy to tomorrow ›</button></p><p class="schint">Type your event, then tap the calendar to add it</p>${sched}</div></div>`;
   const c2=`<div class="col">${recurBlock(k,d)}<div class="blk"><p class="lbl">Top 3 priorities <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">Personal to do</p>${bdRows(d,'personal')}${checklist(k,'ptodo',{min:6})}</div><div class="blk grow scroll"><p class="lbl">Work to do</p>${bdRows(d,'work')}${checklist(k,'wtodo',{min:6})}</div></div>`;
   const wk_='wellness'+(d.getMonth()+1), wf_='days.d'+d.getDate(), mood=getPath(doc(wk_),wf_+'.mood');
   const moodBlk = s.mood && d.getFullYear()===YEAR ? `<div class="blk"><p class="lbl">Mood of the day</p><div class="moodpick">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood===x?'on':''}" data-set="${wk_}|${wf_}.mood|${mood===x?'':x}" aria-label="${x}"><span>${e}</span>${x}</button>`).join('')}</div></div>` : '';
