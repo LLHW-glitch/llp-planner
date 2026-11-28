@@ -93,6 +93,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v72 (28 Nov)
 - Day page: schedule hint moved under the Schedule heading on its own line: "Type your event, then tap the calendar icon to add it" (one line on desktop and phone).
 
+### v73 (28 Nov)
+- Framed panels with a tinted heading bar everywhere: dashboard cards, daily page, quarter (focus panels, goal cards, month cards), month side column, review, add-on pages, and the settings cards. On Rainbow the settings and quarter cards take turns through the rainbow colours. Quarter goals stack on phones.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
