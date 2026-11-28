@@ -1435,6 +1435,49 @@ h2 .lblic{float:right;margin-top:0}
 .scard{padding:0 18px 16px;overflow:hidden;border-color:var(--line);border-radius:14px}
 .scard>h3{margin:0 -18px 14px;padding:12px 18px;background:var(--fill);border-bottom:1px solid var(--line)}
 .scard>h3 .sic{background:var(--paper);border:1px solid var(--line);width:34px;height:34px}
+/* v74 type scale, tick boxes, week lines, year, meals */
+.lbl{font-size:15px}
+.lbl .hint{font-size:12px}
+.line{font-size:14.5px}
+.row>.line,.row>.mini-in,.row>select.mini-in{font-size:clamp(13px,calc(var(--rh,25px) * .58),14.5px)}
+.mini-in{font-size:14px}
+.box{font-size:14.5px}
+.slot input{font-size:14.5px}
+.note{font-size:12.5px}
+.hab{font-size:13.5px}
+.card p,.card li{font-size:14px}
+.chk{width:17px;height:17px;border-radius:3px}
+.slot .sc .chk{width:16px!important;height:16px!important;min-width:16px!important;max-width:16px!important;min-height:16px!important;max-height:16px!important}
+.hab td .chk{width:16px;height:16px}
+.wsg .p3 .chk{width:14px;height:14px}
+.wkcol .wkday textarea{font-size:14.5px;line-height:var(--wlh,23px);padding:0 10px;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--wlh,23px) - 1px),color-mix(in srgb,var(--line) 30%,transparent) calc(var(--wlh,23px) - 1px) var(--wlh,23px));background-position:0 0;background-attachment:local}
+.mini{font-size:13px}
+.mini td a{padding:3px 0}
+.mini th{font-size:11px}
+.mini caption{font-size:14px}
+.ymc .mini{font-size:12.5px}
+.mealdays{display:none}
+.yeargrid .mini{font-size:12.5px}.yeargrid .mini td a{padding:1px 0}.yeargrid .mini caption{font-size:13.5px;padding-bottom:2px}.yeargrid .mini th{font-size:10.5px;padding:0}
+@media (max-width:760px){
+  .yeargrid>div .mini{font-size:11.5px;letter-spacing:-.2px}
+  .yeargrid>div .mini tr>*:first-child{width:14%}
+  .yeargrid>div .mini td a{padding:5px 0;line-height:1.15}
+  .yeargrid>div .mini th{font-size:9.5px;padding:2px 0 3px}
+  .yeargrid>div .mini caption{font-size:14.5px;padding-bottom:6px}
+  .yeargrid>div .mini td.w a{font-size:8.5px}
+  .yeargrid>div{padding:10px 6px 8px}
+  .mealgrid{display:none!important}
+  .mealdays{display:flex;flex-direction:column;gap:12px}
+  .mday{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .mdh{display:block;padding:9px 12px;background:var(--fill);border-bottom:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}
+  .mdh b{font-family:var(--display);font-weight:400;font-size:18px}
+  .mrow{display:grid;grid-template-columns:100px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+  .mrow:last-child{border-bottom:0}
+  .mrl{padding:11px 10px 10px 12px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--muted);border-right:1px solid var(--rule)}
+  .mrc{display:flex;flex-direction:column;min-width:0}
+  .mrc textarea{border:0;background:none;resize:none;padding:9px 10px 2px;font-size:14.5px;min-height:38px;line-height:1.35}
+  .mrc .rbtn{display:flex;justify-content:space-between;gap:8px;padding:0 10px 6px;font-size:12px}
+}
 /* v56 mobile pass */
 .wknotes{flex:none}.wknotes .box{min-height:70px;height:70px}
 .fmts input.chk{border:1.5px solid var(--line);flex:none}
@@ -1715,6 +1758,8 @@ const chk = (k,f,round,label='Done',rr) => `<input type="checkbox" class="chk${r
 function rowsHtml(k,f,l,{ph='',round=false,numbered=false,fixed=false}={}){
   return l.map((r,i)=>`<div class="row${r.c?' done':''}">${numbered?`<span class="n">${i+1}.</span>`:chk(k,`${f}.${i}.c`,round)}${inp(k,`${f}.${i}.t`,i===0?ph:'')}${fixed?'':`<button class="del" data-del="${k}|${f}|${i}" aria-label="Remove">×</button>`}</div>`).join('');
 }
+function wkLines(){ document.querySelectorAll('.wkcol .wkdays').forEach(w=>{ const d=w.querySelector('.wkday'); if(!d) return; const h=d.getBoundingClientRect().height; if(!h) return; const n=Math.max(3,Math.round(h/26)); w.style.setProperty('--wlh',(h/n).toFixed(2)+'px'); }); }
+addEventListener('resize',()=>wkLines());
 function pdone(blk){ const rows=[...blk.querySelectorAll('.row')], tot=rows.filter(r=>{ const i=r.querySelector('input:not([type=checkbox]),textarea'); return i&&i.value.trim(); }).length||rows.length, d=rows.filter(r=>{ const c=r.querySelector('input[type=checkbox]'); return c&&c.checked; }).length, f=tot?Math.min(1,d/tot):0, C=2*Math.PI*7;
   return `<span class="pdone${d&&d>=tot?' all':''}"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><circle class="fg" cx="9" cy="9" r="7" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-f)}"/></svg>${d} of ${tot} done</span>`; }
 function checklist(k,f,o={}){
@@ -1933,7 +1978,8 @@ function vMeals(ws){
   meals.forEach(([m,name])=>{ t+=`<div class="mr">${name}</div>`;
     for(let i=0;i<7;i++){ const f=`days.d${i}.${m}`; const rid=getPath(doc(k),f+'r'); const rec=recs.find(x=>x&&x.id===rid&&x.name);
       t+=`<div>${area(k,f,'','')}<div class="rbtn">${rec?`<a href="#recipes-${rec.id}" title="${esc(rec.name)}">${esc(rec.name)}</a>`:'<span></span>'}<button data-pick="${k}|${f}r" aria-label="Link a recipe">${rec?'change':'+ recipe'}</button></div></div>`; } });
-  t+='</div></div>';
+  t+='</div>';
+  t+=`<div class="mealdays">${[0,1,2,3,4,5,6].map(i=>`<div class="mday"><a class="mdh" href="#day-${key(add(ws,i))}">${DAYS[add(ws,i).getDay()]} <b>${add(ws,i).getDate()}</b> ${MONTHS[add(ws,i).getMonth()].slice(0,3)}</a>${meals.map(([m,name])=>{ const f=`days.d${i}.${m}`; const rid=getPath(doc(k),f+'r'); const rec=recs.find(x=>x&&x.id===rid&&x.name); return `<div class="mrow"><span class="mrl">${name}</span><div class="mrc">${area(k,f,'What\'s cooking?','')}<div class="rbtn">${rec?`<a href="#recipes-${rec.id}">${esc(rec.name)}</a>`:'<span></span>'}<button data-pick="${k}|${f}r" aria-label="Link a recipe">${rec?'change':'+ recipe'}</button></div></div></div>`; }).join('')}</div>`).join('')}</div></div>`;
   const gl=list(k,'groc',30);
   const g=`<div class="col"><div class="blk grow scroll"><p class="lbl">Grocery list</p><div class="groc">${rowsHtml(k,'groc',gl,{ph:'Item'})}</div><div style="display:flex;gap:14px;flex-wrap:wrap"><button class="add" data-add="${k}|groc">+ Add item</button><button class="add" data-groc="${k}">+ Ingredients from this week's recipes</button></div></div></div>`;
   return page(head,'minmax(0,2.6fr) minmax(0,1fr)', t+g);
@@ -3208,7 +3254,7 @@ function render(){
   if(stMob()) sheet.querySelectorAll('table.hab,table.tbl').forEach(t=>{ const pe=t.parentElement; if(pe.classList.contains('scroll')||pe.classList.contains('tscroll')) return; const w=document.createElement('div'); w.className='tscroll'; t.replaceWith(w); w.appendChild(t); });
   sheet.querySelectorAll('.pdone').forEach(pc=>{ const b=pc.closest('.blk'); if(b) pc.outerHTML=pdone(b); });
   if(['dashboard','day','quarter','month','review','reflect','money','habits','workout','wellness','meals','journal','year'].includes(route.v)) sheet.querySelectorAll('.col>.blk').forEach(bk=>{ if(bk.closest('.wpcol')||bk.querySelector('.mcal,.yeargrid,.wsg,.wkdays,.vboard')) return; if(bk.firstElementChild&&bk.firstElementChild.classList.contains('lbl')) bk.classList.add('pnl'); else if(bk.querySelector('.mini')) bk.classList.add('pnl','pmini'); });
-  requestAnimationFrame(()=>{ fitAll(); drawStickers(); });
+  requestAnimationFrame(()=>{ fitAll(); drawStickers(); wkLines(); });
 }
 function fitAll(){
   if(matchMedia('(max-width:980px),(max-height:600px)').matches) return;

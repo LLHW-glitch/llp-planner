@@ -96,6 +96,14 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v73 (28 Nov)
 - Framed panels with a tinted heading bar everywhere: dashboard cards, daily page, quarter (focus panels, goal cards, month cards), month side column, review, add-on pages, and the settings cards. On Rainbow the settings and quarter cards take turns through the rainbow colours. Quarter goals stack on phones.
 
+### v74 (28 Nov)
+- One type scale: page title (unchanged), section headings 15px, body text and writing lines 14.5px, helper notes 12.5px.
+- Tick boxes bigger (17px; 16px in schedules and habit grids).
+- Week list: each day's ruled lines are worked out to divide the day evenly, so every row looks the same.
+- Year at a glance: bigger numbers and taller rows, especially on phones.
+- Meal planner on phones: one card per day (Breakfast, Lunch, Dinner, Snacks) instead of 7 squeezed columns.
+- Known: on short laptop screens (about 700px tall) the Notes panel at the bottom of the week list and month page is slightly cut off. This was already the case before v74.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
