@@ -67,6 +67,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v63 (28 Nov)
 - Apple Calendar on iPhone/iPad: the button is a `calshow:` link (seconds since 1 Jan 2001), which opens Calendar at that exact day and time with nothing to install. The shortcut didn't open the date on her iPhone. On Mac the button still runs the "LLP Planner Calendar" shortcut, and settings show "add the free shortcut" for Mac only.
 
+### v64 (28 Nov)
+- Apple Calendar tested on her iPhone: links (calshow, shortcut "Open in Calendar") only reach the month, never the day. So the planner sends `YYYY-MM-DDTHH:MM:00` to the "LLP Planner Calendar" shortcut on every device. That shortcut is a copy of her original LiveLovePlanners shortcut without the Goodnotes step: Get dates, then if the text contains T, add a new event (start + 60 min) for her to title; otherwise a reminder. calshow removed.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
