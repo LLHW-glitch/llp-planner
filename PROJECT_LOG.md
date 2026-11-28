@@ -130,6 +130,14 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Section covers: 5 designs (Botanical, Arch, Stripes, Polka dot, Waves) in the theme colours, picked under the cover.
 - Scroll bars hidden inside the planner (pages still scroll). Template pages use the framed panel style too.
 
+### v80 (28 Nov)
+- Weekly review: Accomplished tick box no longer cut off, star rating stretched across, productivity bar full width.
+- Day page nudge: "Type event first". Today tab removed (Day does the same).
+- New bonus templates: Project planner (Organisation: tabs per project, tasks with progress, milestones with dates, budget, notes, countdown) and Goal planner (Wellness: big goal, deadline countdown, why, steps with progress, habits, obstacles, reward).
+- Dashboard habits: one list (no more duplicate pills + grid). Each habit is a row with a big tick for today, streak badge and tappable week dots; summary ring at the top. Habits card now runs the full height of the middle column; Upcoming deadlines moved under Today's agenda.
+- Year at a glance: moderate gaps between months.
+- Opens like an app: web app manifest, home screen icon ("my 2027"), full screen from the home screen. Instructions in Settings > My planner on this device. Note: emailed sign-in links open in the browser, not the home screen app (password sign-in works in the app).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
