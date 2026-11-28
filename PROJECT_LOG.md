@@ -84,6 +84,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Weekly pages restyled to match the month page. Week list: days in a framed grid with a tinted label column (big date, small day name) and lined writing space. Priorities, To do, Notes, Habit tracker, Reminders and the mini calendar are framed panels with a tinted header bar. Week schedule: framed grid, tinted day headers and time column. On Rainbow each day gets its own colour.
 - Phones: week schedule scrolls sideways with wide day columns and the times pinned on the left. Reminder day and time pickers widened.
 
+### v70 (28 Nov)
+- Week schedule: every grid line the same weight and colour. The "Top 3" label box was rotated, which flipped its borders; now only the words are rotated. Top 3 rows no longer tinted.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.

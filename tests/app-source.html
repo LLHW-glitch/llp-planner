@@ -1392,6 +1392,13 @@ h2 .lblic{float:right;margin-top:0}
 .wsg .wh.today b{color:var(--accent)}
 .wsg .tl{background:var(--fill);border-right:1px solid var(--line)}
 .wpcol .row>select.mini-in{flex:none;width:62px}.wpcol .row>select.mini-in+select.mini-in{width:88px!important}
+/* v70: one line weight everywhere on the week schedule */
+.wsg{--wl:color-mix(in srgb,var(--line) 45%,var(--paper));border:1px solid var(--wl)!important}
+.wsg>*{border:0!important;border-right:1px solid var(--wl)!important;border-bottom:1px solid var(--wl)!important}
+.wsg .p3,.wsg .p3l,.wsg .pri3{background:var(--paper)!important}
+.wsg .p3l{font-size:11px;color:var(--muted);justify-content:center;align-items:center;writing-mode:horizontal-tb!important;transform:none!important}
+.wsg .p3l>span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.wsg .wh.today{background:var(--light)}
 @media (max-width:760px){
   .wsg{overflow-x:auto!important;grid-template-columns:46px repeat(7,128px)!important;grid-template-rows:none!important;grid-auto-rows:minmax(40px,auto);flex:none;-webkit-overflow-scrolling:touch}
   .wsg>div:first-child,.wsg .tl,.wsg .p3l{position:sticky;left:0;z-index:3}
@@ -1801,7 +1808,7 @@ function vWSched(ws){
   const days=[0,1,2,3,4,5,6].map(i=>add(ws,i)), hours=[]; for(let h=s.from; h<s.to; h++) hours.push(h*60);
   let g=`<div class="wsg" style="grid-template-rows:auto repeat(${hours.length+3},minmax(0,1fr))"><div></div>${days.map((d,di)=>`<a class="wh${sameDay(d,t)?' today':''}"${RBDAY(di)} href="#day-${key(d)}"><span>${DAYS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b></a>`).join('')}`;
   days.forEach(d=>list('d'+key(d),'pri',3));
-  [0,1,2].forEach(i=>{ g+=(i===0?`<div class="tl p3l" style="grid-row:span 3">Top 3</div>`:'')+days.map(d=>{ const k='d'+key(d), on=getPath(doc(k),`pri.${i}.c`)===true; return `<div class="p3${i===2?' last':''}${on?' done':''}">${chk(k,`pri.${i}.c`,false,'Done')}<input class="cellin" data-k="${k}" data-f="pri.${i}.t" value="${esc(getPath(doc(k),`pri.${i}.t`))}" aria-label="${DAYS[d.getDay()]} priority ${i+1}"></div>`; }).join(''); });
+  [0,1,2].forEach(i=>{ g+=(i===0?`<div class="tl p3l" style="grid-row:span 3"><span>Top 3</span></div>`:'')+days.map(d=>{ const k='d'+key(d), on=getPath(doc(k),`pri.${i}.c`)===true; return `<div class="p3${i===2?' last':''}${on?' done':''}">${chk(k,`pri.${i}.c`,false,'Done')}<input class="cellin" data-k="${k}" data-f="pri.${i}.t" value="${esc(getPath(doc(k),`pri.${i}.t`))}" aria-label="${DAYS[d.getDay()]} priority ${i+1}"></div>`; }).join(''); });
   hours.forEach(tm=>{ g+=`<div class="tl">${label12(tm)}</div>${days.map(d=>{ const k='d'+key(d), f='sched.t'+hm(tm), dn=getPath(doc(k),'schedc.t'+hm(tm))===true; return `<div class="${dn?'done':''}"><input class="cellin" data-k="${k}" data-f="${f}" value="${esc(getPath(doc(k),f))}" aria-label="${DAYS[d.getDay()]} ${label12(tm)}"></div>`; }).join('')}`; });
   return head+g+'</div>';
 }
