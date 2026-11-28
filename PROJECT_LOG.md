@@ -104,6 +104,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Meal planner on phones: one card per day (Breakfast, Lunch, Dinner, Snacks) instead of 7 squeezed columns.
 - Known: on short laptop screens (about 700px tall) the Notes panel at the bottom of the week list and month page is slightly cut off. This was already the case before v74.
 
+### v75 (28 Nov)
+- Habit tracker icon (week page and dashboard) is a white round button with an outline, so it stands out on the tinted heading bars.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.

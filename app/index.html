@@ -1256,7 +1256,7 @@ textarea.paper.grid{background:linear-gradient(var(--rule) 1px,transparent 1px) 
 .bspk{font-style:normal;color:var(--accent);font-size:13px;align-self:flex-start;margin-left:-4px;opacity:.8}
 .yrtag{font-family:var(--script);font-size:30px;color:var(--accent);line-height:1;padding:0 8px 2px;background:linear-gradient(transparent 58%,var(--fill) 58%);border-radius:3px;display:inline-block;margin-left:-7px}
 .lblic{display:inline-grid}
-h2 .lblic{float:right;margin-top:0}
+h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
 @media (max-width:760px){.bscr{font-size:28px}.byr{font-size:26px}}
 
 /* v47 */
@@ -1478,6 +1478,9 @@ h2 .lblic{float:right;margin-top:0}
   .mrc textarea{border:0;background:none;resize:none;padding:9px 10px 2px;font-size:14.5px;min-height:38px;line-height:1.35}
   .mrc .rbtn{display:flex;justify-content:space-between;gap:8px;padding:0 10px 6px;font-size:12px}
 }
+.lbl .lblic,h2 .lblic{width:26px!important;height:26px!important;border-radius:50%;background:var(--paper)!important;border:1px solid var(--line)!important;display:inline-grid!important;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.06);flex:none;opacity:1!important}
+.lbl .lblic svg,h2 .lblic svg{width:16px!important;height:16px!important;fill:none;stroke:var(--accent,var(--line))!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round;opacity:1!important}
+.lbl .lblic:hover,h2 .lblic:hover{background:var(--light)!important}
 /* v56 mobile pass */
 .wknotes{flex:none}.wknotes .box{min-height:70px;height:70px}
 .fmts input.chk{border:1.5px solid var(--line);flex:none}
