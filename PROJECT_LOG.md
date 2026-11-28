@@ -77,6 +77,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v67 (28 Nov)
 - Settings page: both columns scroll. On smaller laptop screens the bottom of the left column (Add events to, My planner on this device, Currency) was cut off with no way to reach it.
 
+### v68 (28 Nov)
+- Settings page redesigned as section cards with icons: You and your colours, Your week and day, Page layouts, Calendar, Money, Daily extras, Add-ons, Habits, My planner on this device, Account (change password and sign out moved here from the header).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
