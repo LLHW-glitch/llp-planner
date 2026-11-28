@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calendar test</title>
+<style>body{font:16px -apple-system,system-ui,sans-serif;background:#faf8f7;color:#222;margin:0;padding:20px;max-width:480px}h1{font-size:22px;margin:0 0 6px}p{color:#666;margin:0 0 18px}a{display:block;padding:16px;margin:0 0 12px;border-radius:14px;background:#fff;border:1px solid #e5dcd8;color:#222;text-decoration:none}b{display:block;font-size:20px;margin-bottom:2px}span{font-size:13px;color:#888;word-break:break-all}</style></head><body>
+<h1>Calendar test</h1><p>Tap each one. Note which opens Calendar on <b style="display:inline;font-size:16px">Monday 4 January 2027 at 9am</b>.</p>
+<a href="calshow:820746000"><b>A</b><span>calshow:820746000</span></a>
+<a href="calshow://820746000"><b>B</b><span>calshow://820746000</span></a>
+<a href="shortcuts://run-shortcut?name=LLP%20Planner%20Calendar&input=text&text=January%204%2C%202027%20at%209%3A00%20AM"><b>C</b><span>Shortcut, "January 4, 2027 at 9:00 AM"</span></a>
+<a href="shortcuts://run-shortcut?name=LLP%20Planner%20Calendar&input=text&text=2027-01-04%2009%3A00"><b>D</b><span>Shortcut, "2027-01-04 09:00"</span></a>
+<a href="/api/ics?t=Test%20event&s=20270104T090000&e=20270104T093000"><b>E</b><span>Event file: shows the event with "Add to Calendar"</span></a>
+</body></html>
