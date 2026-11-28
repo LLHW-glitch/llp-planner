@@ -64,6 +64,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Written schedule slots fill like a highlighter, ticks pop, "x of 3 done" ring on top priorities. Schedule tick box kept square and centred (it stretched in Safari).
 - Tried a "Seasons" colourway (each month its own palette): Christina didn't like it, removed.
 
+### v63 (28 Nov)
+- Apple Calendar on iPhone/iPad: the button is a `calshow:` link (seconds since 1 Jan 2001), which opens Calendar at that exact day and time with nothing to install. The shortcut didn't open the date on her iPhone. On Mac the button still runs the "LLP Planner Calendar" shortcut, and settings show "add the free shortcut" for Mac only.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
