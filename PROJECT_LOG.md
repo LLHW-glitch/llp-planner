@@ -70,6 +70,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v64 (28 Nov)
 - Apple Calendar tested on her iPhone: links (calshow, shortcut "Open in Calendar") only reach the month, never the day. So the planner sends `YYYY-MM-DDTHH:MM:00` to the "LLP Planner Calendar" shortcut on every device. That shortcut is a copy of her original LiveLovePlanners shortcut without the Goodnotes step: Get dates, then if the text contains T, add a new event (start + 60 min) for her to title; otherwise a reminder. calshow removed.
 
+### v66 (28 Nov)
+- Apple Calendar: the button opens the event file (`/api/ics`) titled with what's written in the slot, straight to "Add to Calendar". No shortcut, nothing to install (Christina tested on iPhone and prefers it: no typing twice). The shortcut link and `APPLE_SC_URL` are no longer shown.
+- Schedule hint: "Write your plan, then tap its calendar…". Calendar icon is faded on empty slots; tapping one shows a small "Write what's on first" bubble and puts the cursor in the slot.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -86,10 +90,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] **Christina: upgrade Supabase to Pro** ($25/month) for daily backups. She said she'll do it before launch.
 - [ ] Final test: real checkout of the listing (with a 100% discount code), check the one email arrives with a working code, sign up as a new customer, then archive the order and delete the test discount.
 - [ ] Remove the unused `app_config` table in Supabase (needs Christina to approve).
-
-## Test page (not live yet)
-
-- https://app.liveloveplanners.com/test?demo is `app/test.html` (v65): Apple Calendar button opens the event file (`/api/ics`), titled with the slot's text, straight to "Add to Calendar", nothing to install. If Christina prefers it, copy v65 into `app/index.html` and delete `app/test.html`. If not, the live shortcut version (v64) stays and her new shortcut link goes in `APPLE_SC_URL`.
 
 ## Later
 
@@ -109,7 +109,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Mobile has to look as good as desktop: it's a main selling point.
 - Vision boards are one big board you add photos to, not fixed photo boxes.
 - The add-ons menu stays short: things reachable elsewhere (journal, sections, meals, recipes) live in Bonus templates instead.
-- Apple Calendar uses its own shortcut that opens Calendar at the date and time (not the Live Love Planners one, which opens Goodnotes).
+- Apple Calendar uses an event file titled from the slot (no shortcut, nothing to install). Never the Live Love Planners shortcut (opens Goodnotes).
 - Launch 30 Nov 2026. She'll upgrade Supabase herself before then.
 - Rainbow: white background, colour in the tabs and sections, headers stay black.
 - The setup builder only asks the few things that matter. Everything else is preset and lives in settings.
