@@ -2,25 +2,25 @@
 {%- assign llp_n = 0 -%}{%- for li in line_items -%}{%- assign llp_t = li.title | downcase -%}{%- if llp_t contains 'online planner' -%}{%- assign llp_n = llp_n | plus: li.quantity -%}{%- endif -%}{%- endfor -%}
 {%- if llp_n > 0 -%}
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Your 2027 planner is ready</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><style>@media (max-width:480px){.llpo{padding:18px 8px!important}.llph{padding:24px 16px 0!important}.llpb{padding:24px 18px 8px!important}.llpk{padding:16px 8px 14px!important}.llpc{font-size:19px!important;letter-spacing:.5px!important}.llph h1{font-size:27px!important}}</style><title>Your 2027 planner is ready</title></head>
 <body style="margin:0;padding:0;background:#f8eef1;-webkit-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">Your access code is inside, plus a quick start guide. You'll be planning in two minutes.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8eef1"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8eef1"><tr><td align="center" class="llpo" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td align="center" style="padding:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:4px;color:#b06a84;text-transform:uppercase">Live Love Planners</td></tr>
 <tr><td style="background:#ffffff;border-radius:26px;overflow:hidden;border:1px solid #f1dde4">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-<tr><td style="background:#fbe7ee;padding:30px 30px 0;text-align:center;font-family:Georgia,'Times New Roman',serif">
+<tr><td class="llph" style="background:#fbe7ee;padding:30px 30px 0;text-align:center;font-family:Georgia,'Times New Roman',serif">
 <p style="margin:0 0 4px;font-size:15px;color:#c27a93">&#10022; welcome &#10022;</p>
 <h1 style="margin:0 0 18px;font-weight:normal;font-size:32px;line-height:1.2;color:#2b2427">{% if customer.first_name != blank %}{{ customer.first_name }}, your{% else %}Your{% endif %} 2027 planner is ready</h1>
 <img src="https://app.liveloveplanners.com/guide/img/email-hero.jpg" width="500" alt="Your 2027 online planner on a laptop and phone" style="display:block;width:100%;max-width:500px;height:auto;margin:0 auto;border:0;border-radius:14px 14px 0 0">
 </td></tr>
-<tr><td style="padding:30px 32px 8px;font-family:Helvetica,Arial,sans-serif;color:#3a3236;font-size:15.5px;line-height:1.65">
+<tr><td class="llpb" style="padding:30px 32px 8px;font-family:Helvetica,Arial,sans-serif;color:#3a3236;font-size:15.5px;line-height:1.65">
 <p style="margin:0 0 20px;text-align:center">Thank you so much for your order. Your planner is all set up and waiting for you.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf5f8;border:2px dashed #ec9ab4;border-radius:20px"><tr><td align="center" style="padding:20px 14px 18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf5f8;border:2px dashed #ec9ab4;border-radius:20px"><tr><td align="center" class="llpk" style="padding:20px 14px 18px">
 <p style="margin:0 0 6px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#b06a84">Your access code{% if llp_n > 1 %}s (one per planner){% endif %}</p>
 {%- assign llp_i = 0 -%}{%- for li in line_items -%}{%- assign llp_t = li.title | downcase -%}{%- if llp_t contains 'online planner' -%}{%- for q in (1..li.quantity) -%}{%- assign llp_i = llp_i | plus: 1 -%}{%- assign llp_msg = order.id | append: '-' | append: llp_i -%}{%- assign llp_h = llp_msg | hmac_sha256: confirmation_number | upcase -%}
-<p style="margin:4px 0;font-family:'Courier New',Courier,monospace;font-size:25px;font-weight:bold;letter-spacing:2px;color:#2b2427;-webkit-user-select:all;user-select:all">LLP27-{{ llp_h | slice: 0, 4 }}-{{ llp_h | slice: 4, 4 }}-{{ llp_h | slice: 8, 4 }}</p>
+<p class="llpc" style="margin:4px 0;font-family:'Courier New',Courier,monospace;font-size:22px;font-weight:bold;letter-spacing:1px;color:#2b2427;white-space:nowrap;-webkit-user-select:all;user-select:all">LLP27-{{ llp_h | slice: 0, 4 }}-{{ llp_h | slice: 4, 4 }}-{{ llp_h | slice: 8, 4 }}</p>
 {%- endfor -%}{%- endif -%}{%- endfor -%}
 <p style="margin:6px 0 0;font-size:12.5px;color:#8a7d83">Press and hold the code to copy it. You'll only need it once.</p>
 </td></tr></table>

@@ -2956,7 +2956,7 @@ function trialStart(){
   const end=()=>{ const g=document.createElement('div'); g.id='trialend'; g.innerHTML=`<div class="tecard"><p class="tek">✦ Your free preview has ended ✦</p><h2>Thank you for trying it</h2><p>I hope you loved planning in it. Get your own 2027 planner and everything you set up is yours to keep, on every device.</p><a class="tebtn" href="${BUY_URL}" target="_blank" rel="noopener">Get my 2027 planner</a><p class="tesm">Questions? Email <a href="mailto:hello@liveloveplanners.com">hello@liveloveplanners.com</a></p></div>`; document.body.appendChild(g); };
   let t=null; const tick=()=>{ const ms=TRIAL_END-Date.now(); if(ms<=0){ bar.remove(); if(t) clearInterval(t); if(!document.getElementById('trialend')) end(); return; }
     const h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4);
-    bar.innerHTML=`<span class="tbl">✦ Free 24-hour preview</span><span class="tbt">${h>=24?'until Tue 9am':(h?h+'h ':'')+m+'m left'}</span><a href="${BUY_URL}" target="_blank" rel="noopener">Get my planner</a>`; };
+    bar.innerHTML=`<span class="tbl">✦ Free 24-hour preview</span><span class="tbt">${(h?h+'h ':'')+m+'m left'}</span><a href="${BUY_URL}" target="_blank" rel="noopener">Get my planner</a>`; };
   tick(); t=setInterval(tick,30000);
 }
 
@@ -3656,7 +3656,7 @@ function vBuilder(step){
   const foot=`<div class="bfoot">${step>1?`<a class="pill" href="#builder-${step-1}">‹ Back</a>`:'<span></span>'}<span class="note">${step} of ${N}</span>${step<N?`<a class="pill solid big" href="#builder-${step+1}">${step===1?'Let\'s go':'Next'} ›</a>`:`<button class="pill solid big" data-bdone>Take me to my planner ›</button>`}</div>`;
   return `<div class="builder">${dots}<div class="bq"><h1>${q}</h1><p class="sub">${sub}</p></div><div class="bbody scroll">${body}</div>${foot}${step<N?'<button class="bskip" data-bdone>Skip, I\'ll set it up later</button>':''}</div>`;
 }
-const PREVIEW=/[?&](demo|try)\b/.test(location.search), TRIAL=/[?&]try\b/.test(location.search), TRIAL_END=new Date('2026-12-01T09:00:00Z'), BUY_URL='https://liveloveplanners.com/products/2027-online-planner';
+const PREVIEW=/[?&](demo|try)\b/.test(location.search), TRIAL=/[?&]try\b/.test(location.search), TRIAL_END=(()=>{ let t0=0; try{ t0=+localStorage.getItem('llp-trial-start')||0; if(!t0&&/[?&]try\b/.test(location.search)){ t0=Date.now(); localStorage.setItem('llp-trial-start',String(t0)); } }catch(e){} return new Date((t0||Date.now())+864e5); })(), BUY_URL='https://liveloveplanners.com/products/2027-online-planner';
 function llpDownload(){ if(PREVIEW){ toast('Downloading comes with your own planner'); return; }
   let src=SRC0.replace(/<script>[^<]*LLP_SUPA=[\s\S]*?<\/script>/,'').replace(/<script src="[^"]*supabase[^"]*"><\/script>/,'').replace(/<script>window\.LLP_OFFLINE=\{[\s\S]*?\};<\/script>/,'');
   const data={at:Date.now(),docs:JSON.parse(JSON.stringify(docs))};
