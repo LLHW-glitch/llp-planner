@@ -243,7 +243,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ## To do before launch (30 Nov)
 
-- [ ] **Online Planner product listing**: "2027 Online Planner" saved as a **draft** in Shopify (27 Nov): £19.99, not a physical product, inventory not tracked, type Digital Planner, full description. Christina is dragging in the 6 images (`/mnt/user-data/outputs/online-planner-listing/`, also sent in chat). Then set it to Active. The description's "Have a play with it first" link points to app.liveloveplanners.com/?demo, so it only works once the domain is live.
+- [ ] **Online Planner product listing**: still a **draft with no images** (checked 29 Nov 17:20; handle 2027-online-planner, £19.99, not physical all correct). Saved in Shopify 27 Nov: £19.99, not a physical product, inventory not tracked, type Digital Planner, full description. Christina is dragging in the 6 images (`/mnt/user-data/outputs/online-planner-listing/`, also sent in chat). Then set it to Active. The description's "Have a play with it first" link points to app.liveloveplanners.com/?demo, so it only works once the domain is live.
 - [x] **app.liveloveplanners.com** live (28 Nov): DNS added, Vercel valid, Supabase Site URL switched, "Open my planner" in the Shopify email switched. (`shopify-order` only mentions the URL in its switched-off email; repo updated, not redeployed.)
 - [x] "LLP Planner Calendar" shortcut made (on her iPhone; her Mac's iCloud sync for Shortcuts is off). Shortcut receives Text from Share Sheet (it was "Nowhere", so dates were dropped). Current share link https://www.icloud.com/shortcuts/18b6c1bf58ad4eea8e5317c3667a4db4 is in `APPLE_SC_URL` (v62). If she edits the shortcut, she must share it again and the new link goes in. v62 sends the date as e.g. "January 4, 2027 at 9:00 AM": "Add the shortcut" shows in Settings and in the setup builder when Apple Calendar is picked.
 - [ ] Christina to check the v56 mobile fixes on her phone.
@@ -252,6 +252,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Final test: real checkout of the listing (with a 100% discount code), check the one email arrives with a working code, sign up as a new customer, then archive the order and delete the test discount.
 - [ ] **Subscriber email** for the 24-hour preview, sent from Shopify Messaging on Mon 30 Nov (draft in chat 29 Nov). Christina sends it herself.
 - [ ] Remove the unused `app_config` table in Supabase (needs Christina to approve).
+- [ ] **Vercel is on the free Hobby plan**, which is for non-commercial use only (checked 29 Nov). Christina to upgrade the Live Love Planners team to Pro ($20/month) before selling.
+- [ ] **Sign-in email capacity**: Supabase auth emails capped at 30 an hour (SMTP rate limit); Resend's free plan allows 100 a day / 3,000 a month. Raise the Supabase limit and check the Resend plan before launch day.
+- [ ] Optional: turn on leaked password protection in Supabase Auth (available now on Pro).
+- [ ] Optional: refresh the guide's daily page screenshot (it still shows the old reminders box) and fix two tiny tablet overflows (meal planner + button, travel accommodation table).
 
 ## Later
 
