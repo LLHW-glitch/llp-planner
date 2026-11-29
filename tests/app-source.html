@@ -1805,7 +1805,7 @@ input,select,textarea{min-width:0}
 .spine.neon{box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.3),0 0 12px color-mix(in srgb,var(--bg) 55%,transparent),0 0 2px var(--bg)}
 .spine.neon span{color:#151515;font-weight:600}.spine.neon::before,.spine.neon::after{background:rgba(0,0,0,.22)}
 @media (min-width:981px){.bk-left .bcover{width:140px}.bk-right .quotebox{max-height:130px}.bk-body{grid-template-columns:210px minmax(0,1fr)}}
-@media (max-width:739px){.bk-body{display:flex}.bk-left{display:contents}.bk-left>*{order:2;align-self:center}.bk-left .bcover{width:150px;align-self:center;order:1}.bk-right{order:3}.bksum{order:4;min-height:170px}.bk-low{order:5;grid-template-columns:minmax(0,1fr);gap:14px}.bkrm{order:6}}
+@media (max-width:739px){.bk-body{display:flex}.bk-left{display:contents}.bk-left>*{order:2;align-self:center}.bk-left .bcover{width:150px;align-self:center;order:1}.bk-right{order:3}.bk-mid{order:4;grid-template-columns:minmax(0,1fr)!important}.bk-low{order:5;grid-template-columns:minmax(0,1fr);gap:14px}.bkrm{order:6}}
 
 /* v87 notes paper readable in dark mode: white page, soft lines, dark text */
 :root[data-tone="afterdark"] .nbpage{border-color:#2a2a2a}
@@ -1970,6 +1970,16 @@ input,select,textarea{min-width:0}
 
 .rempop{width:min(460px,94vw)}.rempop select{min-width:74px;flex:none}.rempop input:not([type=checkbox]){min-width:0;flex:1}
 @media (max-width:739px){.rempop{left:0;right:0;width:auto}}
+
+/* v99 book review: summary and review side by side with matching lines, smaller quote and notes */
+.bk-body{grid-template-rows:auto minmax(300px,1fr) auto auto!important}
+.bk-mid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;min-height:300px;align-items:stretch}
+.bk-mid>div{display:flex;flex-direction:column;min-height:0}
+.bk-mid .lined2{flex:1;min-height:264px;line-height:24px;background-position:0 0}
+.bk-low .blk{height:auto!important;min-height:0!important}
+.bk-low .quotebox{min-height:72px;height:85px;flex:none}
+.bk-low textarea.fill{min-height:85px;height:85px;flex:none}
+@media (max-width:739px){.bk-mid{display:grid;order:4;gap:14px}.bk-mid .lined2{min-height:200px}.bk-low{order:5}.bkrm{order:6}}
 </style>
 
 <div class="app">
@@ -2595,15 +2605,15 @@ function vBooks(k){
     pop=`<div class="bkpop"><div class="bkcard" role="dialog" aria-label="Book review">
       <div class="bk-head"><h2>Book review</h2><div class="nav"><button class="pill" data-bkquotes>Go to favourite quotes</button><button class="pill solid" data-bkclose>Back to my library</button></div></div>
       <div class="bk-body"><div class="bk-left"><label class="bcover${c?' has':''}" style="${c?`background-image:url(${c})`:''}">${c?'':'+ Add the cover'}<input type="file" accept="image/*" data-vimg="${ck}" hidden></label>
-        ${stars(f('rating'),+b.rating||0)}<div class="bksum"><p class="blbl">Book summary</p>${area(k,f('summary'),'','lined2')}</div></div>
+        ${stars(f('rating'),+b.rating||0)}</div>
         <div class="bk-right">
           <div class="bkgrid">${fld('title','Title')}${fld('author','Author')}${fld('genre','Genre')}${fld('pages','No. of pages','','inputmode="numeric"')}
             ${fld('pub','Published on','','data-date readonly')}${fld('rec','Recommended by')}
             ${fld('start','Start date','','data-date readonly')}${fld('end','Finished on','','data-date readonly')}
             <label class="bf bffmt"><span>Format</span><span class="fmts">${[['book','Book'],['ebook','eBook'],['audio','Audiobook']].map(([v,n])=>`<label>${chk(k,f('fmt.'+v),false,n)} ${n}</label>`).join('')}</span></label></div>
           <p class="blbl">Book progress</p><div class="bkprog">${[10,20,30,40,50,60,70,80,90,100].map(n=>`<button class="${(+b.prog||0)>=n?'on':''}" data-set="${k}|${f('prog')}|${+b.prog===n?0:n}">${n}%</button>`).join('')}</div>
-          <div class="bkrev"><p class="blbl">Book review</p>${area(k,f('review'),'','lined2')}</div>
         </div>
+        <div class="bk-mid"><div class="bksum"><p class="blbl">Book summary</p>${area(k,f('summary'),'','lined2')}</div><div class="bkrev"><p class="blbl">Book review</p>${area(k,f('review'),'','lined2')}</div></div>
         <div class="bk-low"><div class="blk"><p class="blbl">Favourite quote</p><div class="quotebox"><i>❤</i>${area(k,f('quote'),'Type a line you loved','')}</div></div><div class="blk"><p class="blbl">Notes</p>${area(k,f('notes'),'','box white fill')}</div></div>
         <button class="add bkrm" data-bkdel="${b.id}">Remove this book</button></div></div></div>`; }
   return pop; }
