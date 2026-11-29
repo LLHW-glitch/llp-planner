@@ -212,6 +212,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v95 (29 Nov)
 - Month tabs the same size on every page at every size. Phones: all 13 tabs (2027 + months) fit across the screen with no sideways scrolling and stay pinned to the bottom while you scroll. Tablet: fixed size and stays in view. Desktop unchanged (fits the screen).
 
+### v96 (29 Nov)
+- Tablet weekly review: two columns (rating | productivity, focus | accomplishments, how was my week | challenges, learnt | improve, main priorities full width), boxes fill the screen.
+- Tablet week list: days on the left, priorities / to do / notes on the right, habit tracker and reminders side by side along the bottom (mini calendar hidden on tablet).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
