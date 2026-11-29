@@ -1952,7 +1952,7 @@ input,select,textarea{min-width:0}
  .body:has(>.wkcol)>.wpcol{display:contents}
  .body:has(>.wkcol)>.wpcol>*{min-height:0;max-height:none!important}
  .body:has(>.wkcol)>.wpcol:nth-child(2)>:nth-child(1){grid-column:4/7;grid-row:1}.body:has(>.wkcol)>.wpcol:nth-child(2)>:nth-child(2){grid-column:4/7;grid-row:2}.body:has(>.wkcol)>.wpcol:nth-child(2)>:nth-child(3){grid-column:4/7;grid-row:3}
- .body:has(>.wkcol)>.wpcol:nth-child(3)>:nth-child(1){grid-column:1/4;grid-row:4}.body:has(>.wkcol)>.wpcol:nth-child(3)>:nth-child(2){grid-column:4/7;grid-row:4}
+ .body:has(>.wkcol)>.wpcol:nth-child(3)>:nth-child(1){grid-column:1/7;grid-row:4}.body:has(>.wkcol)>.wpcol:nth-child(3)>:nth-child(2){display:none}
  .body:has(>.wkcol)>.wpcol:nth-child(3)>:nth-child(3){display:none}
  .body:has(>.wkcol) .wknotes textarea{min-height:140px}
 }
@@ -1967,6 +1967,9 @@ input,select,textarea{min-width:0}
  .body:has(.moods)>.col:nth-child(2) thead,.body:has(.moods)>.col:nth-child(2) tr:first-child:has(th){display:none}.body:has(.moods)>.col:nth-child(2){margin-top:-1px}.body:has(.moods){row-gap:0!important}
  .body:has(.moods) .moods button{font-size:12.5px;padding:2px 6px}
 }
+
+.rempop{width:min(460px,94vw)}.rempop select{min-width:74px;flex:none}.rempop input:not([type=checkbox]){min-width:0;flex:1}
+@media (max-width:739px){.rempop{left:0;right:0;width:auto}}
 </style>
 
 <div class="app">
@@ -2261,21 +2264,21 @@ function dateList(k){
   return `<div class="rows">${l.map((r,i)=>`<div class="row"><input class="mini-in" style="width:62px" data-k="${k}" data-f="dates.${i}.d" value="${esc(r.d)}" placeholder="${i===0?'Date':''}" aria-label="Date" data-date readonly>${inp(k,`dates.${i}.t`,i===0?'What is happening':'')}<button class="del" data-del="${k}|dates|${i}" aria-label="Remove">×</button></div>`).join('')}</div><button class="add" data-add="${k}|dates">+ Add</button>`;
 }
 function vWeek(ws){
-  const k='w'+key(ws), s=set(), last=add(ws,6);
-  const head=`<div class="ph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('week-'+key(add(ws,-7)),'week-'+key(add(ws,7)),`<span class="wtoggle"><a class="on" href="#week-${key(ws)}">Week list</a><a href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}</div>`;
+  const k='w'+key(ws), s=set(), last=add(ws,6), [wbtn,wpop]=remBell(k,ws,true);
+  const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('week-'+key(add(ws,-7)),'week-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a class="on" href="#week-${key(ws)}">Week list</a><a href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
   let days=`<div class="wkdays">`;
   for(let i=0;i<7;i++){ const d=add(ws,i);
     days+=`<div class="wkday${key(d)===key(today())?' tdy':''}"${RBDAY(i)}><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${has(docs['d'+key(d)])?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}</div>`; }
   days+='</div>';
   const mid=`<div class="col wpcol"><div class="blk"><p class="lbl">Priorities this week</p>${checklist(k,'pri',{min:3,numbered:true,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${checklist(k,'todo',{min:10})}</div><div class="blk wknotes"><p class="lbl">Notes</p>${area(k,'notes','Anything to remember this week','box white fill')}</div></div>`;
   const right=`<div class="col wpcol"><div class="blk"><p class="lbl">Habit tracker <a class="lblic" href="#habits-${mIdx(add(ws,3))+1}" title="Open my habit tracker" aria-label="Open my habit tracker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.2"/></svg></a><a class="hint r" href="#setup" style="margin-right:8px">edit habits</a></p>${habitTable(k,ws)}</div>
-    ${s.reminders?`<div class="blk grow scroll"><p class="lbl">Reminders <span class="hint">Set a time, then tap the calendar</span></p>${reminders(k,ws,true)}</div>`:'<div class="grow"></div>'}
+    <div class="grow"></div>
     <div class="blk">${miniCal(ws.getFullYear()<YEAR?-1:(last.getFullYear()>YEAR?11:ws.getMonth()))}</div></div>`;
   return page(head,'minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)', `<div class="col wkcol">${days}</div>`+mid+right);
 }
 function vWSched(ws){
-  const s=set(), last=add(ws,6), t=today();
-  const head=`<div class="ph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('wsched-'+key(add(ws,-7)),'wsched-'+key(add(ws,7)),`<span class="wtoggle"><a href="#week-${key(ws)}">Week list</a><a class="on" href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}</div>`;
+  const s=set(), last=add(ws,6), t=today(), [wbtn,wpop]=remBell('w'+key(ws),ws,true);
+  const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('wsched-'+key(add(ws,-7)),'wsched-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a href="#week-${key(ws)}">Week list</a><a class="on" href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
   const days=[0,1,2,3,4,5,6].map(i=>add(ws,i)), hours=[]; for(let h=s.from; h<s.to; h++) hours.push(h*60);
   let g=`<div class="wsg" style="grid-template-rows:auto repeat(${hours.length+3},minmax(0,1fr))"><div></div>${days.map((d,di)=>`<a class="wh${sameDay(d,t)?' today':''}"${RBDAY(di)} href="#day-${key(d)}"><span>${DAYS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b></a>`).join('')}`;
   days.forEach(d=>list('d'+key(d),'pri',3));
@@ -2290,6 +2293,11 @@ function habitTable(k,ws){
   hs.forEach((x,hi)=>{ h+=`<tr><td title="${esc(x.t)}">${esc(x.t)}</td>${[0,1,2,3,4,5,6].map(i=>{ const d=add(ws,i); return `<td>${chk(hbKey(d),`g.h${hi}.d${d.getDate()}`,false,esc(x.t))}</td>`; }).join('')}</tr>`; });
   return h+'</table>';
 }
+addEventListener('hashchange',()=>{ for(const x in UI) if(x.startsWith('rem:')) delete UI[x]; },{capture:true});
+function remBell(k,base,weekly){ if(!set().reminders) return ['','']; const u='rem:'+k, open=UI[u]==='1';
+  const btn=`<button class="pill rbell${open?' solid':''}" data-ui="${u}|${open?'':'1'}" title="Reminders" aria-label="Reminders"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`;
+  const pop=open?`<div class="rempop"><div class="rempoph"><b>${weekly?'This week\'s reminders':'Reminders'}</b><button class="add" data-ui="${u}|">Close</button></div><p class="note" style="margin:0 0 6px">Set a time, then tap the calendar to add it.</p>${reminders(k,base,weekly)}</div>`:'';
+  return [btn,pop]; }
 function reminders(k,base,weekly){
   const l=list(k,'rem',3);
   return `<div class="rows">${l.map((r,i)=>{
@@ -2309,10 +2317,9 @@ function vReview(ws){
 }
 function vDay(d){
   const k='d'+key(d), s=set(), wk=wstart(d);
-  const wk0='wellness'+(d.getMonth()+1), wf0='days.d'+d.getDate(), mood0=getPath(doc(wk0),wf0+'.mood'), remOpen=UI.dayrem==='1';
+  const wk0='wellness'+(d.getMonth()+1), wf0='days.d'+d.getDate(), mood0=getPath(doc(wk0),wf0+'.mood');
   const hmood = s.mood && d.getFullYear()===YEAR ? `<span class="hmood" role="group" aria-label="Mood of the day">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood0===x?'on':''}" data-set="${wk0}|${wf0}.mood|${mood0===x?'':x}" title="${x}" aria-label="Mood: ${x}">${e}</button>`).join('')}</span>` : '';
-  const rbtn = s.reminders ? `<button class="pill rbell${remOpen?' solid':''}" data-ui="dayrem|${remOpen?'':'1'}" title="Reminders" aria-label="Reminders"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>` : '';
-  const rpop = s.reminders && remOpen ? `<div class="rempop"><div class="rempoph"><b>Reminders</b><button class="add" data-ui="dayrem|">Close</button></div>${reminders(k,d,false)}</div>` : '';
+  const [rbtn,rpop]=remBell(k,d,false);
   const head=`<div class="ph dayph"><h1>${fmtLong(d)}</h1>${nav('day-'+key(add(d,-1)),'day-'+key(add(d,1)),`${hmood}${rbtn}${s.journal?`<a class="pill" href="#journal-${key(d)}">Journal</a>`:''}<a class="pill" href="#week-${key(wk)}">Week ${weekNo(wk)}</a>`)}${rpop}</div>`;
   const st=stepOf(s), slots=[]; for(let t=s.from*60; t<s.to*60; t+=st) slots.push(t);
   let sched=`<div class="sched" style="--sr:repeat(${slots.length},minmax(0,1fr));grid-template-rows:var(--sr)">`;

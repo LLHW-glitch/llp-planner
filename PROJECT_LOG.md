@@ -221,6 +221,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Tablet wellness tracker: one continuous table instead of two squashed side by side.
 - Reviewed every main page at tablet size after the layout changes.
 
+### v98 (29 Nov)
+- Reminders live only behind the bell button at the top of the day, week list and week schedule pages (all devices). The week list reminders box is gone. The card closes when you change page.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
