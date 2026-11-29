@@ -1956,6 +1956,17 @@ input,select,textarea{min-width:0}
  .body:has(>.wkcol)>.wpcol:nth-child(3)>:nth-child(3){display:none}
  .body:has(>.wkcol) .wknotes textarea{min-height:140px}
 }
+
+/* v97 dark mode: no stray white boxes */
+:root[data-tone="afterdark"] .hcard,:root[data-tone="afterdark"] .bsched,:root[data-tone="afterdark"] .bmini,:root[data-tone="afterdark"] .bm-tabs,:root[data-tone="afterdark"] .bm-side,:root[data-tone="afterdark"] .blay,:root[data-tone="afterdark"] .blay .bl-sch{background:var(--paper)!important}
+:root[data-tone="afterdark"] .memc{background:#1e1e1e}
+:root[data-tone="afterdark"] .hcard{border-color:#2c2c2c}
+
+@media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
+ .body:has(.moods){grid-template-columns:minmax(0,1fr)!important;gap:0}
+ .body:has(.moods)>.col:nth-child(2) thead,.body:has(.moods)>.col:nth-child(2) tr:first-child:has(th){display:none}.body:has(.moods)>.col:nth-child(2){margin-top:-1px}.body:has(.moods){row-gap:0!important}
+ .body:has(.moods) .moods button{font-size:12.5px;padding:2px 6px}
+}
 </style>
 
 <div class="app">
