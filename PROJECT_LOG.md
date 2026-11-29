@@ -277,7 +277,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Optional: refresh the guide's daily page screenshot (it still shows the old reminders box) and fix two tiny tablet overflows (meal planner + button, travel accommodation table).
 
 ## Launch email
-- Draft "My 2027 planner is here (try it free today)" saved in Shopify Messaging (Code your own). Restyled 29 Nov 23:30 to match the pink order email (Christina prefers that look): pink frame, "it's here" header, hero, love-list card, 3 phones, dashed "Try it free" box, £17/£37 line, signature. Source `shopify/launch-email-everyone.html` (old plain version kept as `launch-email-everyone-plain.html`). Test sent to hoyte_20@yahoo.co.uk 29 Nov 23:30. Not scheduled; no segment chosen. Thank-you version for feedback repliers still to build.
+- Draft "My 2027 planner is here (try it free today)" saved in Shopify Messaging (Code your own). Restyled 29 Nov 23:30 to match the pink order email (Christina prefers that look): pink frame, no headline (a "planner is ready" heading confused non-buyers, removed), hero with a "try it FREE for 24 hours" sticker (email-hero-free.jpg), love-list card, 3 phones, dashed "Try it free" box, £17/£37 line, signature. Source `shopify/launch-email-everyone.html` (old plain version kept as `launch-email-everyone-plain.html`). Test sent to hoyte_20@yahoo.co.uk 29 Nov 23:30. Not scheduled; no segment chosen. Thank-you version for feedback repliers still to build.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov.
