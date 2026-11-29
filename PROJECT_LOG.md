@@ -206,6 +206,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v93 (29 Nov)
 - Daily page on tablet: mood tracker sits above a one-line Today's focus, together lined up with Top 3 priorities (header mood hidden on tablet). Balanced day on tablet keeps its mood box; desktop keeps mood in the header.
 
+### v94 (29 Nov)
+- Tablet: side month tabs keep a fixed size and stay in view while the page scrolls (they were stretching on long pages). Dashboard rows size to their content, no dead space; deadlines and vision board row capped at 300px.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
