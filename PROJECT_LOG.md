@@ -264,6 +264,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Optional: turn on leaked password protection in Supabase Auth (available now on Pro).
 - [ ] Optional: refresh the guide's daily page screenshot (it still shows the old reminders box) and fix two tiny tablet overflows (meal planner + button, travel accommodation table).
 
+## Launch email
+- Draft "My 2027 planner is here (try it free today)" saved in Shopify Messaging (Code your own, plain-letter style with hero image and 3 phone screens). Source `shopify/launch-email-everyone.html`. Test sent to hoyte_20@yahoo.co.uk 29 Nov 23:10. Not scheduled; no segment chosen. Thank-you version for feedback repliers still to build.
+
 ## Tomorrow morning (30 Nov)
 - [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov.
 - [ ] Product page badges under Add to cart say "Instant download / Fully hyperlinked / Goodnotes, Notability & more" (PDF planner features). Change or hide them for the Online Planner.
