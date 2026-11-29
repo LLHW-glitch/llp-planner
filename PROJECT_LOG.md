@@ -253,7 +253,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Christina to check the v56 mobile fixes on her phone.
 - [ ] Optional: one more £0 test order to see the new email design in a real inbox.
 - [x] Supabase upgraded to Pro (confirmed 29 Nov: org plan "pro").
-- [~] Final test: £0 order placed on the live shop 29 Nov 18:33 with code LLPLAUNCHTEST (one use) for hoyte_20@yahoo.co.uk. Webhook saved the code in `access_codes` (order 14450393579860). That email already had a planner account (from 24 Nov testing). Still to do: Christina checks the email arrived and looks right, redeems the code; then archive the order and delete the discount.
+- [~] Final test: £0 order placed on the live shop 29 Nov 18:33 with code LLPLAUNCHTEST (one use) for hoyte_20@yahoo.co.uk. Webhook saved the code in `access_codes` (order 14450393579860). That email already had a planner account (from 24 Nov testing). Email arrived for hoyte (not spam). Second £0 test 29 Nov 23:00 as a brand-new customer: liveloveplanners21+launchtest@gmail.com (order 14451957203284), code saved. LLPLAUNCHTEST now allows 2 uses (both used). Still to do: Christina signs up as that new customer and redeems the code; then archive both test orders and delete the discount.
 - [ ] **Subscriber email** for the 24-hour preview, sent from Shopify Messaging on Mon 30 Nov (draft in chat 29 Nov). Christina sends it herself.
 - [x] Unused `app_config` table removed (29 Nov).
 - [x] Vercel upgraded to Pro by Christina (29 Nov).
