@@ -273,7 +273,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Christina to check the v56 mobile fixes on her phone.
 - [ ] Optional: one more £0 test order to see the new email design in a real inbox.
 - [x] Supabase upgraded to Pro (confirmed 29 Nov: org plan "pro").
-- [~] Final test: £0 order placed on the live shop 29 Nov 18:33 with code LLPLAUNCHTEST (one use) for hoyte_20@yahoo.co.uk. Webhook saved the code in `access_codes` (order 14450393579860). That email already had a planner account (from 24 Nov testing). Email arrived for hoyte (not spam). Second £0 test 29 Nov 23:00 as a brand-new customer: liveloveplanners21+launchtest@gmail.com (order 14451957203284), code saved. LLPLAUNCHTEST now allows 3 uses (all used). Third £0 test 29 Nov 23:33 as liveloveplanners21+order3@gmail.com, code saved. Still to do: Christina signs up as that new customer and redeems the code; then archive both test orders and delete the discount.
+- [~] Final test: £0 order placed on the live shop 29 Nov 18:33 with code LLPLAUNCHTEST (one use) for hoyte_20@yahoo.co.uk. Webhook saved the code in `access_codes` (order 14450393579860). That email already had a planner account (from 24 Nov testing). Email arrived for hoyte (not spam). Second £0 test 29 Nov 23:00 as a brand-new customer: liveloveplanners21+launchtest@gmail.com (order 14451957203284), code saved. LLPLAUNCHTEST now allows 3 uses (all used). Third £0 test 29 Nov 23:33 as liveloveplanners21+order3@gmail.com, code saved. Test orders #1011, #1012, #1013 archived 29 Nov 23:52 (Christina asked). Their codes still work in the app. LLPLAUNCHTEST discount still active (all 3 uses spent); delete when Christina says.
 - [ ] **Subscriber email** for the 24-hour preview, sent from Shopify Messaging on Mon 30 Nov (draft in chat 29 Nov). Christina sends it herself.
 - [x] Unused `app_config` table removed (29 Nov).
 - [x] Vercel upgraded to Pro by Christina (29 Nov).
@@ -285,6 +285,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Draft "My 2027 planner is here (try it free today)" saved in Shopify Messaging (Code your own). Restyled 29 Nov 23:30 to match the pink order email (Christina prefers that look): pink frame, no headline (a "planner is ready" heading confused non-buyers, removed), hero with a "try it FREE for 24 hours" sticker (email-hero-free2.jpg, says "FREE for 24 hours"), love-list card, 3 phones, dashed "Try it free" box, £17/£37 line, signature. Source `shopify/launch-email-everyone.html` (old plain version kept as `launch-email-everyone-plain.html`). Test sent to hoyte_20@yahoo.co.uk 29 Nov 23:30. Not scheduled; no segment chosen. Thank-you version for feedback repliers still to build.
 
 ## Tomorrow morning (30 Nov)
+- [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
 - [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov.
 - [ ] Product page badges under Add to cart say "Instant download / Fully hyperlinked / Goodnotes, Notability & more" (PDF planner features). Change or hide them for the Online Planner.
 
