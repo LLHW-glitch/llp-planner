@@ -182,6 +182,12 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v88 (29 Nov)
 - Goal planner: "My motivation" box under My reward, and a Notes box filling the third column under "What might get in the way".
 
+### v89 (29 Nov)
+- Content planner on tablet: Instagram-style profile card on top (gradient avatar ring, handle, name, bio) with a 3x3 post grid on the right (reels grid narrower, 9 visible), calendar full width below.
+- Cleaning schedule on tablet: Every day table full width on top, then the days and monthly jobs 4 across.
+- Before and after (all sizes): comparison name on top, before and after photos side by side, then How I feel now and What made the difference side by side (stacked on phones).
+- Goal planner: My motivation is now a picture box (tap to add a photo), tall on tablet and phone, shorter on desktop so it fits.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.

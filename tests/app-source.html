@@ -1778,10 +1778,16 @@ input,select,textarea{min-width:0}
  .dash3>:nth-child(4){grid-column:1!important;grid-row:3!important}.dash3>:nth-child(6){grid-column:2!important;grid-row:3!important}
  .tplhub{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:22px}
  .cp{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)}
- .cp-prof{display:grid;grid-template-columns:190px minmax(0,1fr);grid-auto-rows:max-content;column-gap:18px;max-height:240px;align-content:start}
- .cp-prof>*{grid-column:1}.cp-prof>.cp-seg{grid-column:2;grid-row:1}.cp-prof>.cp-grid{grid-column:2;grid-row:2/span 6;grid-template-columns:repeat(6,1fr);max-height:180px;overflow-y:auto}
+ .cp{gap:16px}
+ .cp-prof{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto auto minmax(0,1fr);column-gap:28px;row-gap:4px;padding:20px 22px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--line) 14%,var(--paper)),var(--paper) 60%);border-color:color-mix(in srgb,var(--line) 40%,transparent)}
+ .cp-prof::before{content:'';grid-column:1;grid-row:1;width:74px;height:74px;border-radius:50%;margin-bottom:8px;background:radial-gradient(circle,var(--fill) 0 58%,var(--paper) 59% 66%,transparent 67%),conic-gradient(from 200deg,#f9b15c,#ee5a8f,#b36be6,#f9b15c)}
+ .cp-prof>.handle{grid-column:1;grid-row:2;font-size:17px}.cp-prof>.nm{grid-column:1;grid-row:3;font-size:14px}.cp-prof>textarea{grid-column:1;grid-row:4;height:64px;font-size:13.5px}.cp-prof>.note{grid-column:1;grid-row:5;align-self:end}
+ .cp-prof>.cp-seg{grid-column:2;grid-row:1;align-self:end;border:0;gap:18px;padding-bottom:4px}
+ .cp-prof>.cp-grid{grid-column:2;grid-row:2/span 4;grid-template-columns:repeat(3,1fr)!important;gap:3px;max-height:300px;overflow-y:auto;scrollbar-width:none;border-radius:6px}
+ .cp-prof>.cp-grid.reels{width:170px;justify-self:center}
  .wpgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto;overflow-y:auto}
- .dgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .tgrid:has(>.col>.dgrid){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(440px,1fr);overflow-y:auto}
+ .dgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(220px,auto)!important;overflow-y:auto}
  table.hab{table-layout:fixed;width:100%;min-width:0!important}table.hab th:first-child,table.hab td:first-child{width:104px}
  table.hab th{width:auto;font-size:9.5px;letter-spacing:-.02em}table.hab .chk{width:14px!important;height:14px!important;min-width:0}
@@ -1809,6 +1815,20 @@ input,select,textarea{min-width:0}
 :root[data-tone="afterdark"] textarea.paper.grid{background:linear-gradient(#ececec 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ececec 1px,transparent 1px) 0 0/28px 28px,#fff;background-attachment:local}
 :root[data-tone="afterdark"] textarea.paper.dots{background:radial-gradient(circle,#cfcfcf 1.1px,transparent 1.6px) 0 0/28px 28px,#fff;background-attachment:local}
 :root[data-tone="afterdark"] .nbpage input,:root[data-tone="afterdark"] .nbpage .nbtitle{color:#262626}
+
+/* v89 before and after: name on top, photos side by side, notes underneath */
+.banew{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;overflow-y:auto;margin-top:10px}
+.batitle input{font-family:var(--display);font-size:24px;width:100%;text-align:center;border:0;border-bottom:1px solid var(--rule);background:none;padding:4px 0}
+.bapair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start;flex:none;max-width:780px;width:100%;margin:0 auto}
+.bapair .baph{max-height:46vh}
+.balow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;flex:none}
+.balow .blk{min-height:150px;display:flex;flex-direction:column}
+@media (min-width:981px){.bapair .baph{max-height:33vh;margin:0 auto;width:auto;height:33vh}.banew{gap:10px}}
+@media (max-width:739px){.bapair{gap:8px}.balow{grid-template-columns:minmax(0,1fr)}.batitle input{font-size:20px}}
+
+.gpmot{flex:1;min-height:220px;border-radius:14px;background:var(--fill) center/cover no-repeat;display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--line) 45%,transparent);cursor:pointer;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+@media (min-width:981px) and (min-height:601px){.gpmot{min-height:110px}}
+.gpmot.has{border:5px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.12)}
 </style>
 
 <div class="app">
@@ -2694,7 +2714,7 @@ function vGoalPlan(k,head){
   return head+tabs+`<div class="gphero"><div class="gpmain"><span class="gpkick">My goal</span><textarea class="gpgoal" data-k="${k}" data-f="${f('goal')}" rows="1" placeholder="Run my first 5k" aria-label="My goal" data-rr>${esc(it.goal)}</textarea><label class="gpby"><span>By</span><input data-k="${k}" data-f="${f('by')}" value="${esc(it.by)}" data-date readonly placeholder="Pick a date" aria-label="Deadline"></label></div>
       <div class="gpcd"><b>${days==null?'·':days>0?days:days===0?'Today':'·'}</b><span>${days==null?'days to go':days>0?(days===1?'day to go':'days to go'):days===0?'is the day':'date passed'}</span></div>${ring(pc,Math.round(pc*100)+'%','there',78)}</div>
     <div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)">
-    <div class="col"><div class="blk"><p class="lbl">Why it matters to me</p>${area(k,f('why'),'How will life feel when you get there?','box white')}</div><div class="blk"><p class="lbl">My reward</p>${inp(k,f('reward'),'Something lovely to look forward to')}</div><div class="blk"><p class="lbl">My motivation</p>${area(k,f('motiv'),'A quote, a person or a picture that keeps me going','box white')}</div></div>
+    <div class="col"><div class="blk"><p class="lbl">Why it matters to me</p>${area(k,f('why'),'How will life feel when you get there?','box white')}</div><div class="blk"><p class="lbl">My reward</p>${inp(k,f('reward'),'Something lovely to look forward to')}</div><div class="blk grow"><p class="lbl">My motivation</p>${(()=>{ const key=`${k}-motiv-${it.id||sel}`, src=getPath(doc(key),'src'); return `<label class="gpmot${src?' has':''}" style="${src?`background-image:url(${src})`:''}">${src?'':'<span>+ Add a picture that keeps you going</span>'}<input type="file" accept="image/*" data-vimg="${key}" hidden></label>`; })()}</div></div>
     <div class="col"><div class="blk"><p class="lbl">Steps to get there <span class="hint">${t?`${d} of ${t}`:''}</span></p>${pbar(pc)}${checklist(k,f('steps'),{min:6,round:true,ph:'Buy running shoes'})}</div></div>
     <div class="col"><div class="blk"><p class="lbl">Habits that help</p>${checklist(k,f('habits'),{min:3,ph:'Run 3 times a week'})}</div><div class="blk"><p class="lbl">What might get in the way</p>${area(k,f('block'),'And what I\'ll do about it','box white')}</div><div class="blk grow"><p class="lbl">Notes</p>${area(k,f('notes'),'','box white fill')}</div></div></div>`;
 }
@@ -2996,8 +3016,9 @@ function vBefore(k,head){
   const tabs=`<div class="trtabs">${items.map((x,i)=>`<button class="pill${i===sel?' solid':''}" data-ui="${k}:b|${i}">${esc(x.title||'Progress '+(i+1))}</button>`).join('')}<button class="pill" data-push="${k}|items" data-ui="${k}:b|${items.length}">+ New comparison</button></div>`;
   const side=(s,label)=>{ const key=`${k}-ba-${id}-${s}`, src=getPath(doc(key),'src'); return `<div class="bacol"><p class="batag">${label}</p><label class="baph${src?' has':''}" style="${src?`background-image:url(${src})`:''}">${src?'':'<span>+ Add a photo</span>'}<input type="file" accept="image/*" data-vimg="${key}" hidden></label><div class="bafl"><label><span>Date</span><input data-k="${k}" data-f="${f(s+'date')}" value="${esc(it[s+'date'])}" data-date readonly aria-label="${label} date"></label><label><span>Weight</span><input data-k="${k}" data-f="${f(s+'w')}" value="${esc(it[s+'w'])}" aria-label="${label} weight" data-rr></label></div></div>`; };
   const a=num(it.bw), b=num(it.aw), diff=a&&b?b-a:null;
-  return head+tabs+`<div class="tgrid" style="grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,.8fr);margin-top:10px;align-items:start">${side('b','Before')}<div class="bamid"><span>→</span>${diff!=null?`<b>${diff>0?'+':''}${Math.round(diff*10)/10}</b><small>change</small>`:''}</div>${side('a','After')}
-    <div class="col"><div class="blk">${inp(k,f('title'),'Name this comparison, e.g. 12 week glow up')}</div><div class="blk grow"><p class="lbl">How I feel now</p>${area(k,f('feel'),'Energy, confidence, how your clothes fit...','box white fill')}</div><div class="blk"><p class="lbl">What made the difference</p>${checklist(k,f('wins'),{min:4,round:true})}</div></div></div>`;
+  return head+tabs+`<div class="banew"><div class="batitle">${inp(k,f('title'),'Name this comparison, e.g. 12 week glow up')}</div>
+    <div class="bapair">${side('b','Before')}<div class="bamid"><span>→</span>${diff!=null?`<b>${diff>0?'+':''}${Math.round(diff*10)/10}</b><small>change</small>`:''}</div>${side('a','After')}</div>
+    <div class="balow"><div class="blk"><p class="lbl">How I feel now</p>${area(k,f('feel'),'Energy, confidence, how your clothes fit...','box white fill')}</div><div class="blk"><p class="lbl">What made the difference</p>${checklist(k,f('wins'),{min:4,round:true})}</div></div></div>`;
 }
 document.addEventListener('input',e=>{ const t=e.target, tr=t.closest&&t.closest('.mtbl tr'); if(!tr) return; const ins=[...tr.querySelectorAll('input')].map(x=>num(x.value)), st=ins[0], lv=[...ins].reverse().find(v=>v)||0, c=tr.querySelector('.mch'); if(!c) return; const ch=st&&lv&&lv!==st?lv-st:null; c.textContent=ch!=null?(ch>0?'+':'')+Math.round(ch*10)/10:'·'; c.className='mch'+(ch!=null?(ch<0?' dn':' up'):''); });
 const PARTS=['Chest','Waist','Hips','Thigh','Arm','Calf','Weight'];
