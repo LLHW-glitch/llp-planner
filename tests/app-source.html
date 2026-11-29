@@ -1807,14 +1807,16 @@ input,select,textarea{min-width:0}
 @media (min-width:981px){.bk-left .bcover{width:140px}.bk-right .quotebox{max-height:130px}.bk-body{grid-template-columns:210px minmax(0,1fr)}}
 @media (max-width:739px){.bk-body{display:flex}.bk-left{display:contents}.bk-left>*{order:2;align-self:center}.bk-left .bcover{width:150px;align-self:center;order:1}.bk-right{order:3}.bk-mid{order:4;grid-template-columns:minmax(0,1fr)!important}.bk-low{order:5;grid-template-columns:minmax(0,1fr);gap:14px}.bkrm{order:6}}
 
-/* v87 notes paper readable in dark mode: white page, soft lines, dark text */
-:root[data-tone="afterdark"] .nbpage{border-color:#2a2a2a}
-:root[data-tone="afterdark"] textarea.paper{color:#262626;caret-color:#262626}
-:root[data-tone="afterdark"] textarea.paper::placeholder{color:#9a9a9a}
-:root[data-tone="afterdark"] textarea.paper.lined{background:repeating-linear-gradient(transparent 0 27px,#e6e6e6 27px 28px),#fff;background-attachment:local}
-:root[data-tone="afterdark"] textarea.paper.grid{background:linear-gradient(#ececec 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ececec 1px,transparent 1px) 0 0/28px 28px,#fff;background-attachment:local}
-:root[data-tone="afterdark"] textarea.paper.dots{background:radial-gradient(circle,#cfcfcf 1.1px,transparent 1.6px) 0 0/28px 28px,#fff;background-attachment:local}
-:root[data-tone="afterdark"] .nbpage input,:root[data-tone="afterdark"] .nbpage .nbtitle{color:#262626}
+/* v101 notes paper in dark mode: dark page, soft text, faint white lines */
+:root[data-tone="afterdark"] .nbpage{background:var(--paper);border-color:#2c2c2c}
+:root[data-tone="afterdark"] textarea.paper{background-color:var(--paper);color:#d2d2d2;caret-color:#d2d2d2}
+:root[data-tone="afterdark"] textarea.paper::placeholder{color:#6a6a6a}
+:root[data-tone="afterdark"] textarea.paper.lined{background:repeating-linear-gradient(transparent 0 27px,rgba(255,255,255,.12) 27px 28px),var(--paper);background-attachment:local}
+:root[data-tone="afterdark"] textarea.paper.grid{background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/28px 28px,var(--paper);background-attachment:local}
+:root[data-tone="afterdark"] textarea.paper.dots{background:radial-gradient(circle,rgba(255,255,255,.22) 1.1px,transparent 1.6px) 0 0/28px 28px,var(--paper);background-attachment:local}
+:root[data-tone="afterdark"] .nbpage input,:root[data-tone="afterdark"] .nbpage .nbtitle{color:#d2d2d2}
+:root[data-tone="afterdark"] .nbsw{background:#1e1e1e}
+:root[data-tone="afterdark"] .cornell textarea:first-child,:root[data-tone="afterdark"] .cornell textarea.sum{border-color:rgba(255,255,255,.14)}
 
 /* v89 before and after: name on top, photos side by side, notes underneath */
 .banew{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;overflow-y:auto;margin-top:10px}

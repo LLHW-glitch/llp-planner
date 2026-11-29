@@ -231,6 +231,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Christmas planner on tablet: countdown and totals across the top, gift list full width, then to do / menu and cards / traditions in two columns.
 - Sticker jumping found and fixed: stickers keep separate positions per device (desktop x/y, phone mx/my). v86 made portrait tablets use the desktop positions, so stickers placed on the iPad earlier moved, and moving one on the iPad moved it on the computer too. Tablets now have their own positions (tx/ty/tw), falling back to the old iPad (phone) positions so earlier placements come back. Tap-to-add on tablet drops the sticker in view.
 
+### v101 (29 Nov)
+- Notes pages in dark mode are now dark (lined, dot grid, grid, Cornell, blank, sections): soft grey text, faint white lines. Replaces the white paper from v87.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -245,7 +248,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [x] "LLP Planner Calendar" shortcut made (on her iPhone; her Mac's iCloud sync for Shortcuts is off). Shortcut receives Text from Share Sheet (it was "Nowhere", so dates were dropped). Current share link https://www.icloud.com/shortcuts/18b6c1bf58ad4eea8e5317c3667a4db4 is in `APPLE_SC_URL` (v62). If she edits the shortcut, she must share it again and the new link goes in. v62 sends the date as e.g. "January 4, 2027 at 9:00 AM": "Add the shortcut" shows in Settings and in the setup builder when Apple Calendar is picked.
 - [ ] Christina to check the v56 mobile fixes on her phone.
 - [ ] Optional: one more £0 test order to see the new email design in a real inbox.
-- [ ] **Christina: upgrade Supabase to Pro** ($25/month) for daily backups. She said she'll do it before launch.
+- [x] Supabase upgraded to Pro (confirmed 29 Nov: org plan "pro").
 - [ ] Final test: real checkout of the listing (with a 100% discount code), check the one email arrives with a working code, sign up as a new customer, then archive the order and delete the test discount.
 - [ ] **Subscriber email** for the 24-hour preview, sent from Shopify Messaging on Mon 30 Nov (draft in chat 29 Nov). Christina sends it herself.
 - [ ] Remove the unused `app_config` table in Supabase (needs Christina to approve).
