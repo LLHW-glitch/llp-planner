@@ -241,6 +241,13 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v103 (29 Nov)
 - Sign-in screen rebuilt for new buyers (Christina found the password-first screen confusing): "Welcome to your 2027 planner" with a 3-step tracker (Sign in, Enter your code, Make it yours), one email box and an "Email me my sign-in link" button; password sign-in is the second option. After sending, a "Check your email" screen. Devices that have used a password before open on the password screen. Code screen now "Enter your access code" (step 2), password screen step 3.
 
+### v104 (29 Nov): no second email for new buyers
+- New first screen: email + access code + choose a password, "Open my planner". Edge function `claim-code` (supabase/functions/claim-code) checks the code is real and unused, creates the account (email confirmed, password set), claims the code and unlocks 2027, then the app signs in with that password. The order email is the only email a buyer gets.
+- If the email already has an account, they're sent to password sign-in, then the existing code screen.
+- Emailed sign-in links are now only for forgotten passwords (and no longer create accounts). Resend is only used for those.
+- Step tracker: Unlock your planner, Make it yours.
+- Christina nearly upgraded Resend because the old design needed a sign-in email for every buyer; this removes that.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.

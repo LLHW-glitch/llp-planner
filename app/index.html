@@ -2009,6 +2009,8 @@ input,select,textarea{min-width:0}
 .gsteps span.done b{background:#e3efe9;border-color:#e3efe9;color:#548b74}
 .gsteps i{width:14px;height:1.5px;background:#d8e0dc}
 .gbig{font-size:16px;line-height:1.5}
+#gcode:placeholder-shown{text-transform:none!important}
+.glbl{display:block;text-align:left;font-size:12.5px;color:#7d8a85;margin:4px 2px -4px}
 @media (max-width:480px){.gsteps{gap:3px;flex-wrap:nowrap}.gsteps span{font-size:11px;gap:4px;white-space:nowrap}.gsteps span b{width:19px;height:19px;font-size:10.5px}.gsteps i{width:6px}}
 </style>
 
@@ -4036,24 +4038,38 @@ function startSync(){
 /* ---------- Supabase (live site) ---------- */
 
 function gate(html){ let g=document.getElementById('gate'); if(!g){ g=document.createElement('div'); g.id='gate'; document.body.appendChild(g); } g.innerHTML=`<div class="gcard"><b class="gbrand">Live Love Planners</b>${html}</div>`; return g; }
-const STEPS=n=>`<div class="gsteps">${['Sign in','Enter your code','Make it yours'].map((t,i)=>`<span class="${i+1<n?'done':i+1===n?'on':''}"><b>${i+1<n?'✓':i+1}</b>${t}</span>`).join('<i></i>')}</div>`;
-function gateSignIn(mode){ let hadPw=false; try{ hadPw=!!localStorage.getItem('llp-hadpw'); }catch(_){}
-  if(!mode) mode=hadPw?'pw':'link'; const link=mode==='link';
-  const g=gate(link?`<h2>Welcome to your 2027 planner</h2>${STEPS(1)}<p>Bought your planner? Type the email you used at checkout and we'll send you a sign-in link. Then you'll pop in your access code.</p><form id="gform"><input id="gemail" type="email" required placeholder="The email you used to buy it" autocomplete="email"><button class="pill solid" type="submit">Email me my sign-in link</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall">Already set up with a password?<br><a href="#" id="gswap">Sign in with my password</a></p>`
-    :`<h2>Sign in to your planner</h2><form id="gform"><input id="gemail" type="email" required placeholder="you@email.com" autocomplete="email"><div class="gpw"><input id="gpass" type="password" required placeholder="Password" autocomplete="current-password"><button type="button" class="gshow" aria-label="Show password">Show</button></div><button class="pill solid" type="submit">Sign in</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall">Just bought your planner, or forgotten your password?<br><a href="#" id="gswap">Email me a sign-in link</a></p>`);
-  g.querySelector('#gswap').addEventListener('click',e=>{ e.preventDefault(); gateSignIn(link?'pw':'link'); });
-  const sh=g.querySelector('.gshow'); if(sh) sh.addEventListener('click',()=>{ const i=g.querySelector('#gpass'); i.type=i.type==='password'?'text':'password'; sh.textContent=i.type==='password'?'Show':'Hide'; });
-  g.querySelector('#gform').addEventListener('submit',async e=>{ e.preventDefault(); const m=g.querySelector('#gmsg'), em=g.querySelector('#gemail').value.trim();
-    if(link){ m.textContent='Sending...'; const {error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
-      if(error){ m.textContent='That didn\'t work: '+error.message; return; }
-      g.querySelector('.gcard').innerHTML=`<b class="gbrand">Live Love Planners</b><h2>Check your email</h2>${STEPS(1)}<p class="gbig">We've sent a sign-in link to<br><b>${esc(em)}</b></p><p>Tap the link in that email and you'll come straight back here to enter your access code. It can take a minute, so have a look in your spam folder too.</p><p class="gsmall"><a href="#" id="gback">Use a different email</a></p>`;
-      g.querySelector('#gback').addEventListener('click',ev=>{ ev.preventDefault(); gateSignIn('link'); }); return; }
+const STEPS=n=>`<div class="gsteps">${['Unlock your planner','Make it yours'].map((t,i)=>`<span class="${i+1<n?'done':i+1===n?'on':''}"><b>${i+1<n?'✓':i+1}</b>${t}</span>`).join('<i></i>')}</div>`;
+function gateSignIn(mode,note){ let hadPw=false; try{ hadPw=!!localStorage.getItem('llp-hadpw'); }catch(_){}
+  if(!mode) mode=hadPw?'pw':'new';
+  const PW=(id,ph,ac)=>`<div class="gpw"><input id="${id}" type="password" required minlength="${id==='gpass'?1:8}" placeholder="${ph}" autocomplete="${ac}"><button type="button" class="gshow" aria-label="Show password">Show</button></div>`;
+  const html = mode==='new'
+    ? `<h2>Welcome to your 2027 planner</h2>${STEPS(1)}<p>Pop in the email you bought with and the access code from your order email, then choose a password.</p><form id="gform"><input id="gemail" type="email" required placeholder="Your email" autocomplete="email"><input id="gcode" required placeholder="Your access code (starts LLP27)" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase"><span class="glbl">Choose a password</span>${PW('gnew','8 characters or more','new-password')}<button class="pill solid" type="submit">Open my planner</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall">Already set up?<br><a href="#" data-go="pw">Sign in with my password</a></p>`
+    : mode==='pw'
+    ? `<h2>Sign in to your planner</h2><form id="gform"><input id="gemail" type="email" required placeholder="you@email.com" autocomplete="email">${PW('gpass','Password','current-password')}<button class="pill solid" type="submit">Sign in</button></form><p class="gmsg" id="gmsg">${note?esc(note):''}</p><p class="gsmall">Just bought your planner? <a href="#" data-go="new">Start here</a><br>Forgotten your password? <a href="#" data-go="link">Email me a sign-in link</a></p>`
+    : `<h2>Forgotten your password?</h2><p>Type your email and we'll send you a link to get back in. You can choose a new password in Settings once you're in.</p><form id="gform"><input id="gemail" type="email" required placeholder="you@email.com" autocomplete="email"><button class="pill solid" type="submit">Email me a sign-in link</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall"><a href="#" data-go="pw">Back to sign in</a></p>`;
+  const g=gate(html);
+  g.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',e=>{ e.preventDefault(); gateSignIn(x.dataset.go); }));
+  g.querySelectorAll('.gshow').forEach(sh=>sh.addEventListener('click',()=>{ const i=sh.previousElementSibling; i.type=i.type==='password'?'text':'password'; sh.textContent=i.type==='password'?'Show':'Hide'; }));
+  g.querySelector('#gform').addEventListener('submit',async e=>{ e.preventDefault(); const m=g.querySelector('#gmsg'), em=g.querySelector('#gemail').value.trim(), btn=g.querySelector('button[type=submit]');
+    if(mode==='new'){ const code=g.querySelector('#gcode').value.trim(), pw=g.querySelector('#gnew').value;
+      if(pw.length<8){ m.textContent='Please choose a password with at least 8 characters.'; return; }
+      m.textContent='Unlocking your planner...'; btn.disabled=true;
+      let res=null; try{ const r=await SB.functions.invoke('claim-code',{body:{email:em,code,password:pw}}); res=r.data; if(r.error){ try{ res=await r.error.context.json(); }catch(_){ res={error:'Something went wrong. Please try again.'}; } } }catch(_){ res={error:'Something went wrong. Check your connection and try again.'}; }
+      if(!res||!res.ok){ btn.disabled=false; if(res&&res.signin){ gateSignIn('pw',res.error); const ie=document.getElementById('gemail'); if(ie) ie.value=em; return; } m.textContent=(res&&res.error)||'Something went wrong. Please try again.'; return; }
+      m.textContent='Unlocked! Opening your planner...';
+      const {error}=await SB.auth.signInWithPassword({email:em,password:pw});
+      if(error){ gateSignIn('pw','Your planner is unlocked. Sign in with the password you just chose.'); return; }
+      try{ localStorage.setItem('llp-hadpw','1'); }catch(_){} location.reload(); return; }
+    if(mode==='link'){ m.textContent='Sending...'; const {error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
+      if(error){ m.textContent=/signups not allowed|not found/i.test(error.message)?'We couldn\'t find an account for that email. Just bought your planner? Go back and start with your access code.':'That didn\'t work: '+error.message; return; }
+      g.querySelector('.gcard').innerHTML=`<b class="gbrand">Live Love Planners</b><h2>Check your email</h2><p class="gbig">We've sent a sign-in link to<br><b>${esc(em)}</b></p><p>Tap the link in that email to get back into your planner. It can take a minute, so have a look in your spam folder too.</p><p class="gsmall"><a href="#" id="gback">Back to sign in</a></p>`;
+      g.querySelector('#gback').addEventListener('click',ev=>{ ev.preventDefault(); gateSignIn('pw'); }); return; }
     m.textContent='Signing in...'; const {error}=await SB.auth.signInWithPassword({email:em,password:g.querySelector('#gpass').value});
     if(error){ m.textContent=/invalid/i.test(error.message)?'That email and password don\'t match. Try again, or get a sign-in link below.':'That didn\'t work: '+error.message; return; }
     try{ localStorage.setItem('llp-hadpw','1'); }catch(_){} location.reload(); }); }
 /* create or change a password (shown once after the first sign in, and from Settings) */
 function gatePassword(done,change){
-  const g=gate(`<h2>${change?'Change your password':'Create your password'}</h2>${change?'':STEPS(3)}<p>${change?'Choose a new password for signing in.':'So you can sign in quickly next time, even from your phone\'s home screen.'}</p><form id="gform"><div class="gpw"><input id="gp1" type="password" required minlength="8" placeholder="New password (8+ characters)" autocomplete="new-password"><button type="button" class="gshow" aria-label="Show password">Show</button></div><input id="gp2" type="password" required minlength="8" placeholder="Type it again" autocomplete="new-password"><button class="pill solid" type="submit">${change?'Save my new password':'Save and open my planner'}</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall"><a href="#" id="gskip">${change?'Cancel':'Skip for now'}</a></p>`);
+  const g=gate(`<h2>${change?'Change your password':'Create your password'}</h2>${change?'':STEPS(2)}<p>${change?'Choose a new password for signing in.':'So you can sign in quickly next time, even from your phone\'s home screen.'}</p><form id="gform"><div class="gpw"><input id="gp1" type="password" required minlength="8" placeholder="New password (8+ characters)" autocomplete="new-password"><button type="button" class="gshow" aria-label="Show password">Show</button></div><input id="gp2" type="password" required minlength="8" placeholder="Type it again" autocomplete="new-password"><button class="pill solid" type="submit">${change?'Save my new password':'Save and open my planner'}</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall"><a href="#" id="gskip">${change?'Cancel':'Skip for now'}</a></p>`);
   const sh=g.querySelector('.gshow'); sh.addEventListener('click',()=>{ const t=g.querySelector('#gp1').type==='password'?'text':'password'; g.querySelector('#gp1').type=t; g.querySelector('#gp2').type=t; sh.textContent=t==='password'?'Show':'Hide'; });
   const close=()=>{ g.remove(); done&&done(); };
   g.querySelector('#gskip').addEventListener('click',e=>{ e.preventDefault(); if(!change) try{ localStorage.setItem('llp-pwskip:'+SBUID,'1'); }catch(_){} close(); });
@@ -4063,7 +4079,7 @@ function gatePassword(done,change){
     if(error){ m.textContent=/same/i.test(error.message)?'That\'s already your password, so nothing to change.':'That didn\'t work: '+error.message; return; }
     try{ localStorage.setItem('llp-hadpw','1'); }catch(_){} m.textContent=change?'Saved. Use your new password next time.':'Saved! Opening your planner...'; setTimeout(close,700); }); }
 window.llpChangePw=()=>{ if(SB) gatePassword(null,true); };
-function gateCode(){ const g=gate(`<h2>Enter your access code</h2>${STEPS(2)}<p>You'll find it in your order email from Live Love Planners. It starts with LLP27.</p><form id="gform"><input id="gcode" required placeholder="LLP27-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase"><button class="pill solid" type="submit">Unlock</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall">Don't have a code? <a href="https://liveloveplanners.com" target="_blank" rel="noopener">Get the 2027 planner</a> · <a href="#" id="gout">Sign out</a></p>`);
+function gateCode(){ const g=gate(`<h2>Enter your access code</h2>${STEPS(1)}<p>You'll find it in your order email from Live Love Planners. It starts with LLP27.</p><form id="gform"><input id="gcode" required placeholder="LLP27-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase"><button class="pill solid" type="submit">Unlock</button></form><p class="gmsg" id="gmsg"></p><p class="gsmall">Don't have a code? <a href="https://liveloveplanners.com" target="_blank" rel="noopener">Get the 2027 planner</a> · <a href="#" id="gout">Sign out</a></p>`);
   g.querySelector('#gout').addEventListener('click',async e=>{ e.preventDefault(); await SB.auth.signOut(); location.reload(); });
   g.querySelector('#gform').addEventListener('submit',async e=>{ e.preventDefault(); const m=g.querySelector('#gmsg'); m.textContent='Checking...'; const {error}=await SB.rpc('redeem_code',{p_code:g.querySelector('#gcode').value}); if(error){ m.textContent=error.message.replace(/^.*?: /,''); return; } m.textContent='Unlocked! Opening your planner...'; setTimeout(()=>location.reload(),600); }); }
 async function supaBoot(){
