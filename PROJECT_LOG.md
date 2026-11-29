@@ -146,6 +146,11 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Quick start guide at /guide: getting in (email, sign in, link, code, password), setup builder, finding your way (top buttons explained), planning pages, bonus templates and stickers, phone section with home screen steps for iPhone and Android, good to know. Screenshots use a made-up code (LLP27-AB12-CD34-EF56).
 - Planner order email redesigned and saved in Shopify 29 Nov: pink header with laptop and phone image, code box, Open my planner button, link to the guide, 4 numbered steps, three phone screenshots, home screen tip, order summary. Images served from app.liveloveplanners.com/guide/img/. Source `shopify/order-confirmation-planner.liquid`.
 
+### Guide extras and 24-hour preview (29 Nov, v82)
+- Guide: back-to-top button, a "Send it to your calendar" section (steps plus close-up of the calendar icon), a stickers section (tray and a decorated page), and a help section at the bottom ("Email me for help" to hello@liveloveplanners.com, "Practise in the preview").
+- `?try` = 24-hour subscriber preview: opens at the setup builder, pink pill at the bottom with a countdown and "Get my planner" (links to /products/2027-online-planner). Nothing saved (no Supabase connection), download, restore and printing blocked. Ends Tue 1 Dec 9am UK (`TRIAL_END` in the app), then a "Your free preview has ended" card covers the planner. Link: https://app.liveloveplanners.com/?try
+- Screenshots can't be blocked in any web page. Nothing she types is kept, which is the real protection.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -162,6 +167,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Optional: one more £0 test order to see the new email design in a real inbox.
 - [ ] **Christina: upgrade Supabase to Pro** ($25/month) for daily backups. She said she'll do it before launch.
 - [ ] Final test: real checkout of the listing (with a 100% discount code), check the one email arrives with a working code, sign up as a new customer, then archive the order and delete the test discount.
+- [ ] **Subscriber email** for the 24-hour preview, sent from Shopify Messaging on Mon 30 Nov (draft in chat 29 Nov). Christina sends it herself.
 - [ ] Remove the unused `app_config` table in Supabase (needs Christina to approve).
 
 ## Later
@@ -186,4 +192,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Apple Calendar: event file on iPhone/iPad (titled from the slot), shortcut on Mac (Chrome downloads event files on computers). Never the Live Love Planners shortcut (opens Goodnotes).
 - Launch 30 Nov 2026. She'll upgrade Supabase herself before then.
 - Rainbow: white background, colour in the tabs and sections, headers stay black.
+- Emails to subscribers go through Shopify Messaging (her list is there). No new email provider.
+- Subscriber preview: 24 hours from launch, nothing saved, no downloads.
 - The setup builder only asks the few things that matter. Everything else is preset and lives in settings.
