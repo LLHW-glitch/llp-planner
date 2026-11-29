@@ -1996,6 +1996,11 @@ input,select,textarea{min-width:0}
  .tgrid.xmas>.col:nth-child(3)>:nth-child(2) textarea{min-height:160px}
  .tgrid.xmas .scroll{overflow:visible!important}.tgrid.xmas table.tbl{width:100%;table-layout:fixed}
 }
+
+.anow{position:relative;height:0;border-top:2px solid #e0567a;margin:7px 0 7px 2px;z-index:2}
+.anow::before{content:'';position:absolute;left:-4px;top:-6px;width:10px;height:10px;border-radius:50%;background:#e0567a;box-shadow:0 0 0 3px color-mix(in srgb,#e0567a 25%,transparent)}
+.anow span{position:absolute;right:0;top:-10px;font-size:10.5px;font-weight:600;color:#fff;background:#e0567a;border-radius:999px;padding:1px 7px;line-height:16px}
+.arow.past:not(.done) .at{opacity:.55}
 </style>
 
 <div class="app">
@@ -2561,7 +2566,7 @@ function vDash(){
   const chips=pri.map((x,i)=>`<label class="pchip${x.c?' done':''}">${chk(dk,`pri.${i}.c`,true,'Done',true)}<span>${i+1}. </span>${x.t?esc(x.t):'<em>Add a priority</em>'}</label>`).join('');
   const agenda=`<div class="card" style="grid-column:1;grid-row:1"><h2>Today's agenda <a class="more" href="#day-${key(d)}">Daily page ›</a></h2>
     <p class="lbl" style="margin:0 0 2px">Top 3 priorities</p>${checklist(dk,'pri',{min:3,fixed:true})}<div class="pbar" style="margin-top:10px"><i style="width:${items?Math.round(done/items*100):0}%"></i></div><p class="note" style="margin:4px 0 8px">${done} of ${items} done</p>
-    <p class="lbl" style="margin:0 0 2px">Schedule</p><div class="agenda">${agendaItems.length?agendaItems.map(x=>`<label class="arow${x.done?' done':''}">${x.rec?chk(dk,'rc.'+x.rec.id,false,'Done',true):chk(dk,'schedc.'+x.k,false,'Done',true)}<span class="at">${x.t>=0?label12(x.t):'Any time'}</span><span class="av">${esc(x.v)}${x.rec?' <span class="rtag" style="display:inline">↻</span>':''}</span></label>`).join(''):`<p class="empty">Nothing on your schedule yet. <a href="#day-${key(d)}">Plan your day</a>.</p>`}</div></div>`;
+    <p class="lbl" style="margin:0 0 2px">Schedule</p><div class="agenda"${sameDay(d,today())?' data-now="1"':''}>${agendaItems.length?agendaItems.map(x=>`<label class="arow${x.done?' done':''}" data-t="${x.t}">${x.rec?chk(dk,'rc.'+x.rec.id,false,'Done',true):chk(dk,'schedc.'+x.k,false,'Done',true)}<span class="at">${x.t>=0?label12(x.t):'Any time'}</span><span class="av">${esc(x.v)}${x.rec?' <span class="rtag" style="display:inline">↻</span>':''}</span></label>`).join(''):`<p class="empty">Nothing on your schedule yet. <a href="#day-${key(d)}">Plan your day</a>.</p>`}</div></div>`;
   // habits
   const hs=s.habits.filter(x=>x&&x.t), ws=wstart(d), wk=[0,1,2,3,4,5,6].map(i=>add(ws,i));
   const tick=(hi,dd)=>getPath(doc(hbKey(dd)),`g.h${hi}.d${dd.getDate()}`)===true;
@@ -4085,6 +4090,16 @@ window.llpSignOut=async()=>{
   }catch(e){ status('Not signed in: saved in this browser only', true); }
 })();
 })();
+
+/* v102 dashboard: running "now" line through today's schedule */
+function placeNow(){ document.querySelectorAll('.agenda[data-now]').forEach(ag=>{ const n=new Date(), m=n.getHours()*60+n.getMinutes(); let ln=ag.querySelector('.anow');
+  const rows=[...ag.querySelectorAll('.arow[data-t]')].filter(r=>+r.dataset.t>=0); if(!rows.length){ if(ln) ln.remove(); return; }
+  if(!ln){ ln=document.createElement('div'); ln.className='anow'; ln.setAttribute('aria-hidden','true'); }
+  const h=n.getHours()%12||12, lbl=h+':'+String(n.getMinutes()).padStart(2,'0')+(n.getHours()<12?' am':' pm'); ln.innerHTML='<span>'+lbl+'</span>';
+  const next=rows.find(r=>+r.dataset.t>m); if(next) next.before(ln); else rows[rows.length-1].after(ln);
+  rows.forEach(r=>r.classList.toggle('past',+r.dataset.t + 59 < m)); }); }
+new MutationObserver(()=>{ const ag=document.querySelector('.agenda[data-now]'); if(ag&&!ag.querySelector('.anow')) placeNow(); }).observe(document.body,{childList:true,subtree:true});
+setInterval(placeNow,30000);
 </script>
 
 </body></html>

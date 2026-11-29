@@ -234,6 +234,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v101 (29 Nov)
 - Notes pages in dark mode are now dark (lined, dot grid, grid, Cornell, blank, sections): soft grey text, faint white lines. Replaces the white paper from v87.
 
+### v102 (29 Nov)
+- Dashboard: a pink "now" line with the current time runs through today's schedule and moves every 30 seconds; past times fade slightly.
+- Supabase: unused `app_config` table deleted (Christina approved 29 Nov; it only held an old code secret no longer used).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -251,7 +255,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [x] Supabase upgraded to Pro (confirmed 29 Nov: org plan "pro").
 - [ ] Final test: real checkout of the listing (with a 100% discount code), check the one email arrives with a working code, sign up as a new customer, then archive the order and delete the test discount.
 - [ ] **Subscriber email** for the 24-hour preview, sent from Shopify Messaging on Mon 30 Nov (draft in chat 29 Nov). Christina sends it herself.
-- [ ] Remove the unused `app_config` table in Supabase (needs Christina to approve).
+- [x] Unused `app_config` table removed (29 Nov).
 - [ ] **Vercel is on the free Hobby plan**, which is for non-commercial use only (checked 29 Nov). Christina to upgrade the Live Love Planners team to Pro ($20/month) before selling.
 - [ ] **Sign-in email capacity**: Supabase auth emails capped at 30 an hour (SMTP rate limit); Resend's free plan allows 100 a day / 3,000 a month. Raise the Supabase limit and check the Resend plan before launch day.
 - [ ] Optional: turn on leaked password protection in Supabase Auth (available now on Pro).
