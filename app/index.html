@@ -1867,7 +1867,11 @@ input,select,textarea{min-width:0}
 @media (max-width:739px){.hmood{display:none}}
 /* v92 productivity day on tablet */
 @media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
- .body:has(.dper){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto minmax(130px,.55fr)!important;grid-template-areas:"focus pri" "sched per" "sched work" "sched read" "notes notes";gap:12px 14px}
+ .body:has(.dper){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr) auto minmax(130px,.55fr)!important;grid-template-areas:"mood pri" "focus pri" "sched per" "sched work" "sched read" "notes notes";gap:12px 14px}
+ #sheet .dmood{display:flex!important;flex-direction:column}.body:has(.dper) .dmood{grid-area:mood!important}
+ .dayph:has(~ .body .dper) .hmood,.ph.dayph .hmood{display:none}
+ .body:has(.dper) .dfocus textarea{height:34px!important;min-height:0!important;max-height:34px;resize:none;overflow:hidden;white-space:nowrap;padding-top:6px;padding-bottom:4px}
+ .body:has(.dper) .dfocus{align-self:end;grid-area:focus!important}
  .body:has(.dper)>.col{display:contents}
  .body:has(.dper)>.col>*{grid-column:2;max-height:none!important;min-height:0}
  .body:has(.dper) .dfocus{grid-area:focus}.body:has(.dper) .dsched{grid-area:sched}.body:has(.dper) .dpri{grid-area:pri}
@@ -2277,7 +2281,7 @@ function vDay(d){
     const meal=(m,n)=>`<label class="d2m"><span>${n}</span><input data-k="${mkk}" data-f="days.d${di}.${m}" value="${esc(getPath(doc(mkk),`days.d${di}.${m}`))}" aria-label="${n}"></label>`;
     const c1b=c1.replace("Today's focus","Intention for the day").replace('The one thing that would make today a win','How do you want today to feel?');
     const c2b=`<div class="col">${recurBlock(k,d)}<div class="blk"><p class="lbl">Absolutely must get done <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${bdRows(d,'personal')}${bdRows(d,'work')}${checklist(k,'ptodo',{min:readBlk?5:8})}</div>${readBlk}<div class="blk grow"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div></div>`;
-    const c3b=`<div class="col">${moodBlk}<div class="blk"><p class="lbl">Meals <a class="lblic" href="#meals-${key(ws)}" data-mealfrom="${key(d)}" title="Open meal planner" aria-label="Open meal planner"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 21V3c2.5 1.5 3 4.5 3 8h-3"/></svg></a></p><div class="d2meals">${meal('b','Breakfast')}${meal('l','Lunch')}${meal('d','Dinner')}${meal('s','Snacks')}</div></div>
+    const c3b=`<div class="col">${moodBlk.replace('<div class="blk">','<div class="blk dmood">')}<div class="blk"><p class="lbl">Meals <a class="lblic" href="#meals-${key(ws)}" data-mealfrom="${key(d)}" title="Open meal planner" aria-label="Open meal planner"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 21V3c2.5 1.5 3 4.5 3 8h-3"/></svg></a></p><div class="d2meals">${meal('b','Breakfast')}${meal('l','Lunch')}${meal('d','Dinner')}${meal('s','Snacks')}</div></div>
       <div class="blk"><p class="lbl">Water</p><div class="water d2w">${Array.from({length:8},(_,j)=>`<button class="${j<w?'on':''}" data-set="${wk_}|${wf_}.water|${j+1===w?j:j+1}" aria-label="${j+1} glasses"><svg viewBox="0 0 24 24"><path d="M12 2.8c3.4 4.6 6.6 8 6.6 12a6.6 6.6 0 0 1-13.2 0c0-4 3.2-7.4 6.6-12z"/></svg></button>`).join('')}</div></div>
       <div class="blk"><p class="lbl">Movement</p><div class="row" style="gap:10px">${inp(k,'move.t','Walk, yoga, gym...')}<input class="line" style="width:70px;flex:none" data-k="${k}" data-f="move.mins" value="${esc(getPath(doc(k),'move.mins'))}" placeholder="Mins" aria-label="Minutes"></div></div>
       <div class="blk"><p class="lbl">Today I'm grateful for</p>${inp(k,'grat','')}</div>
