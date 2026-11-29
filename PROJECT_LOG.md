@@ -195,6 +195,14 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Book review: stars centred under the cover; Format on its own row so Book, eBook and Audiobook all fit; book review moved up under the progress bar (beside the summary); favourite quote and notes side by side along the bottom, filling the space.
 - Monthly page on tablet: calendar full width across the top; underneath, focus, priorities and goals on the left, important dates and notes on the right.
 
+### v92 (29 Nov)
+- Daily page (all sizes): reminders box removed; a bell button next to Journal opens reminders in a small card. Mood of the day sits in the header as five emoji (phones keep the mood box).
+- Productivity day on tablet: focus and top 3 side by side, big schedule on the left, personal to do / work to do / reading on the right, notes full width at the bottom (mini calendar hidden on tablet).
+- Monthly reflection: intentions moved to the left column under highlights. Tablet: highlights and intentions left, challenges and lessons top right, life wheel below.
+- Tablet: the whole page scrolls with your finger instead of little scroll boxes inside sections. Month page: key no longer cut off, tidier spacing.
+- Budget (all sizes): financial goal banner under the totals, new Debt payments table (counted in the totals as "Bills and debt") and Notes. Tablet: income / spending, bills / debt, savings / notes.
+- Before and after can no longer be dragged sideways on tablet.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.

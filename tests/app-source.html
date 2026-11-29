@@ -1767,11 +1767,11 @@ input,select,textarea{min-width:0}
  .yeargrid{column-gap:30px!important;row-gap:22px!important}
  .body:has(>.yeargrid)>.col{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow:visible!important}
  .body:has(>.yeargrid)>.col>*{min-height:150px;max-height:none}
- .body:has(>.col>.blk>.sched){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto}
- .body:has(>.col>.blk>.sched)>.col:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:stretch}.body:has(>.col>.blk>.sched)>.col:nth-child(3)>:nth-child(1){order:2}
- .body:has(>.col>.blk>.sched)>.col:nth-child(3)>.pmini{order:-1;align-self:start}
- .body:has(>.col>.blk>.sched)>.col:nth-child(3)>.blk{max-height:240px!important;min-height:170px}
- .body:has(>.col>.blk>.sched)>.col:nth-child(3)>.blk .fill{min-height:110px}
+ .body:has(>.col>.blk>.sched):not(:has(.dper)){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto}
+ .body:has(>.col>.blk>.sched):not(:has(.dper))>.col:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:stretch}.body:has(>.col>.blk>.sched):not(:has(.dper))>.col:nth-child(3)>:nth-child(1){order:2}
+ .body:has(>.col>.blk>.sched):not(:has(.dper))>.col:nth-child(3)>.pmini{order:-1;align-self:start}
+ .body:has(>.col>.blk>.sched):not(:has(.dper))>.col:nth-child(3)>.blk{max-height:240px!important;min-height:170px}
+ .body:has(>.col>.blk>.sched):not(:has(.dper))>.col:nth-child(3)>.blk .fill{min-height:110px}
  .dash3{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.8fr)!important}
  .dash3>:nth-child(1){grid-column:1!important;grid-row:1!important}.dash3>:nth-child(2){grid-column:2!important;grid-row:1!important}
  .dash3>:nth-child(3){grid-column:1!important;grid-row:2!important}.dash3>:nth-child(5){grid-column:2!important;grid-row:2!important}
@@ -1791,7 +1791,7 @@ input,select,textarea{min-width:0}
  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(220px,auto)!important;overflow-y:auto}
  table.hab{table-layout:fixed;width:100%;min-width:0!important}table.hab th:first-child,table.hab td:first-child{width:104px}
  table.hab th{width:auto;font-size:9.5px;letter-spacing:-.02em}table.hab .chk{width:14px!important;height:14px!important;min-width:0}
- .body:has(>.col>.blk>.sched)>.col:nth-child(3) select{min-width:86px}
+ .body:has(>.col>.blk>.sched):not(:has(.dper))>.col:nth-child(3) select{min-width:86px}
 }
 
 /* v87 book review layout + neon spines */
@@ -1853,6 +1853,67 @@ input,select,textarea{min-width:0}
  .body:has(>.blk>.mcal)>.col>:nth-child(1){grid-column:1;grid-row:1}.body:has(>.blk>.mcal)>.col>:nth-child(2){grid-column:1;grid-row:2}.body:has(>.blk>.mcal)>.col>:nth-child(3){grid-column:1;grid-row:3;overflow-y:auto}
  .body:has(>.blk>.mcal)>.col>:nth-child(4){grid-column:2;grid-row:1/3;overflow-y:auto}.body:has(>.blk>.mcal)>.col>:nth-child(5){grid-column:2;grid-row:3}
 }
+
+/* v92 day header: mood + reminders bell + popover */
+.dayph{position:relative}
+.hmood{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px 6px;align-items:center}
+.hmood button{border:0;background:none;font-size:17px;line-height:1;padding:3px 3px;border-radius:50%;filter:grayscale(1);opacity:.5;cursor:pointer}
+.hmood button.on{filter:none;opacity:1;background:var(--fill)}
+.rbell{display:inline-grid;place-items:center;padding:0!important;width:34px;height:34px}
+.rbell svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rempop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(380px,92vw);background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),0 18px 40px rgba(0,0,0,.18);padding:12px 14px}
+.rempoph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.rempoph b{font-weight:600}
+@media (min-width:740px){.dmood{display:none}}
+@media (max-width:739px){.hmood{display:none}}
+/* v92 productivity day on tablet */
+@media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
+ .body:has(.dper){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto minmax(130px,.55fr)!important;grid-template-areas:"focus pri" "sched per" "sched work" "sched read" "notes notes";gap:12px 14px}
+ .body:has(.dper)>.col{display:contents}
+ .body:has(.dper)>.col>*{grid-column:2;max-height:none!important;min-height:0}
+ .body:has(.dper) .dfocus{grid-area:focus}.body:has(.dper) .dsched{grid-area:sched}.body:has(.dper) .dpri{grid-area:pri}
+ .body:has(.dper) .dper{grid-area:per}.body:has(.dper) .dwork{grid-area:work}.body:has(.dper) .rdb{grid-area:read}
+ .body:has(.dper) .dnotes{grid-area:notes}.body:has(.dper) .dmini{display:none}
+ .body:has(.dper) .dfocus textarea{min-height:0}
+}
+/* v92 reflection on tablet: bigger wheel */
+@media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
+ .body:has(>.lwcol){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .body:has(>.lwcol)>.col:nth-child(1){grid-row:1/3}
+ .body:has(>.lwcol)>.lwcol{grid-column:2;grid-row:2;justify-content:center}
+ .body:has(>.lwcol)>.col:nth-child(2){grid-column:2;grid-row:1}
+}
+
+/* v92 tablet: the whole page scrolls with your finger, no scroll boxes inside sections */
+@media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
+ html,body{height:auto}
+ .app{height:auto;min-height:100dvh}
+ .planner{flex:none;min-height:calc(100dvh - 90px)}
+ .sheet{overflow:visible;min-height:calc(100dvh - 120px)}
+ #sheet .body,#sheet .scroll,#sheet .body>.col,#sheet .col,#sheet .blk,#sheet .blk.scroll,#sheet .cp-grid,#sheet .tgrid,#sheet .sgrid,#sheet .wpgrid,#sheet .banew,#sheet .bk-body,#sheet .nbpages{overflow:visible!important}
+ #sheet .blk{max-height:none!important}
+ .body:has(>.blk>.mcal)>.blk{display:flex;flex-direction:column;min-height:0}
+ .body:has(>.blk>.mcal) .mcal{flex:1;height:auto}
+ .body:has(>.blk>.mcal){grid-template-rows:minmax(560px,auto) auto!important}
+ .body:has(>.blk>.mcal)>.col{grid-template-rows:auto auto auto!important;align-content:start}
+ .body:has(>.blk>.mcal)>.col>:nth-child(4){grid-row:1/3!important}
+ .body:has(>.blk>.mcal)>.col textarea.fill{min-height:110px}
+}
+
+/* v92 budget: financial goal banner, debt and notes */
+.mgoal{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;background:var(--fill);padding:8px 16px;margin:0 0 12px;flex:none}
+.mgoal .mgl{font-family:var(--display);font-size:18px;white-space:nowrap;color:var(--ink)}
+.mgoal input{flex:1;border:0;background:none;font-size:14px;min-width:0}
+.mnotes textarea{min-height:70px}
+@media (max-width:739px){.mgoal{flex-direction:column;align-items:stretch;gap:4px}}
+@media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
+ .body:has(.minc){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"inc spend" "bills debt" "save notes";grid-template-rows:auto auto auto;gap:14px}
+ .body:has(.minc)>.col{display:contents}
+ .body:has(.minc) .minc{grid-area:inc}.body:has(.minc) .mbills{grid-area:bills}.body:has(.minc) .msave{grid-area:save}
+ .body:has(.minc) .mspend{grid-area:spend}.body:has(.minc) .mdebt{grid-area:debt}.body:has(.minc) .mnotes{grid-area:notes}
+ .body:has(.minc) .mnotes textarea{min-height:150px}
+}
+/* before and after never wider than the screen */
+.banew,.bapair,.bacol,.balow{min-width:0;max-width:100%}.bafl input{min-width:0;width:100%}.bafl label{min-width:0}
 </style>
 
 <div class="app">
@@ -2195,19 +2256,23 @@ function vReview(ws){
 }
 function vDay(d){
   const k='d'+key(d), s=set(), wk=wstart(d);
-  const head=`<div class="ph"><h1>${fmtLong(d)}</h1>${nav('day-'+key(add(d,-1)),'day-'+key(add(d,1)),`${s.journal?`<a class="pill" href="#journal-${key(d)}">Journal</a>`:''}<a class="pill" href="#week-${key(wk)}">Week ${weekNo(wk)}</a>`)}</div>`;
+  const wk0='wellness'+(d.getMonth()+1), wf0='days.d'+d.getDate(), mood0=getPath(doc(wk0),wf0+'.mood'), remOpen=UI.dayrem==='1';
+  const hmood = s.mood && d.getFullYear()===YEAR ? `<span class="hmood" role="group" aria-label="Mood of the day">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood0===x?'on':''}" data-set="${wk0}|${wf0}.mood|${mood0===x?'':x}" title="${x}" aria-label="Mood: ${x}">${e}</button>`).join('')}</span>` : '';
+  const rbtn = s.reminders ? `<button class="pill rbell${remOpen?' solid':''}" data-ui="dayrem|${remOpen?'':'1'}" title="Reminders" aria-label="Reminders"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>` : '';
+  const rpop = s.reminders && remOpen ? `<div class="rempop"><div class="rempoph"><b>Reminders</b><button class="add" data-ui="dayrem|">Close</button></div>${reminders(k,d,false)}</div>` : '';
+  const head=`<div class="ph dayph"><h1>${fmtLong(d)}</h1>${nav('day-'+key(add(d,-1)),'day-'+key(add(d,1)),`${hmood}${rbtn}${s.journal?`<a class="pill" href="#journal-${key(d)}">Journal</a>`:''}<a class="pill" href="#week-${key(wk)}">Week ${weekNo(wk)}</a>`)}${rpop}</div>`;
   const st=stepOf(s), slots=[]; for(let t=s.from*60; t<s.to*60; t+=st) slots.push(t);
   let sched=`<div class="sched" style="--sr:repeat(${slots.length},minmax(0,1fr));grid-template-rows:var(--sr)">`;
   slots.forEach(t=>{ const v=getPath(doc(k),'sched.t'+hm(t))||'';
     const dn_=getPath(doc(k),'schedc.t'+hm(t))===true;
     sched+=`<div class="slot${st<60&&t%60===0?' mid':''}${dn_?' done':''}${v?' filled':''}"><span class="t${t%60?' h':''}">${label12(t)}</span><span class="sc">${chk(k,'schedc.t'+hm(t),false,'Done '+label12(t),true)}</span><input data-k="${k}" data-f="sched.t${hm(t)}" value="${esc(v)}" aria-label="${label12(t)}"><a class="gcal${v?' has':''}" data-gs="${k}|${key(d)}|${t}|${st}" href="${calLink(v,d,t,st)}" ${set().cal==='apple'?'':'target="_blank" '}rel="noopener" title="Add to my calendar" aria-label="Add ${label12(t)} to my calendar">${icoCal}</a></div>`; });
   sched+='</div>';
-  const c1=`<div class="col"><div class="blk"><p class="lbl">Today's focus</p>${area(k,'focus','The one thing that would make today a win')}</div><div class="blk grow"><p class="lbl">Schedule<button class="add r" style="padding:0;margin-left:auto" data-copytom="${key(d)}">Copy to tomorrow ›</button></p><p class="schint">Type your event, then tap the calendar to add it</p>${sched}</div></div>`;
-  const c2=`<div class="col">${recurBlock(k,d)}<div class="blk"><p class="lbl">Top 3 priorities <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">Personal to do</p>${bdRows(d,'personal')}${checklist(k,'ptodo',{min:6})}</div><div class="blk grow scroll"><p class="lbl">Work to do</p>${bdRows(d,'work')}${checklist(k,'wtodo',{min:6})}</div></div>`;
+  const c1=`<div class="col"><div class="blk dfocus"><p class="lbl">Today's focus</p>${area(k,'focus','The one thing that would make today a win')}</div><div class="blk grow dsched"><p class="lbl">Schedule<button class="add r" style="padding:0;margin-left:auto" data-copytom="${key(d)}">Copy to tomorrow ›</button></p><p class="schint">Type your event, then tap the calendar to add it</p>${sched}</div></div>`;
+  const c2=`<div class="col">${recurBlock(k,d)}<div class="blk dpri"><p class="lbl">Top 3 priorities <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll dper"><p class="lbl">Personal to do</p>${bdRows(d,'personal')}${checklist(k,'ptodo',{min:6})}</div><div class="blk grow scroll dwork"><p class="lbl">Work to do</p>${bdRows(d,'work')}${checklist(k,'wtodo',{min:6})}</div></div>`;
   const wk_='wellness'+(d.getMonth()+1), wf_='days.d'+d.getDate(), mood=getPath(doc(wk_),wf_+'.mood');
   const moodBlk = s.mood && d.getFullYear()===YEAR ? `<div class="blk"><p class="lbl">Mood of the day</p><div class="moodpick">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood===x?'on':''}" data-set="${wk_}|${wf_}.mood|${mood===x?'':x}" aria-label="${x}"><span>${e}</span>${x}</button>`).join('')}</div></div>` : '';
   const readBlk = s.reading ? readCard(k,d) : '';
-  const c3=`<div class="col">${moodBlk}${readBlk}${s.reminders?`<div class="blk scroll" style="max-height:34%"><p class="lbl">Reminders</p>${reminders(k,d,false)}</div>`:''}<div class="blk grow"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div><div class="blk">${miniCal(d.getFullYear()<YEAR?-1:d.getFullYear()>YEAR?11:d.getMonth())}</div></div>`;
+  const c3=`<div class="col">${moodBlk.replace('<div class="blk">','<div class="blk dmood">')}${readBlk}<div class="blk grow dnotes"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div><div class="blk dmini">${miniCal(d.getFullYear()<YEAR?-1:d.getFullYear()>YEAR?11:d.getMonth())}</div></div>`;
   if(s.dayLayout==='d2'){ const ws=wstart(d), mkk='meals'+key(ws), di=Math.round((d-ws)/864e5), w=+getPath(doc(wk_),wf_+'.water')||0;
     const meal=(m,n)=>`<label class="d2m"><span>${n}</span><input data-k="${mkk}" data-f="days.d${di}.${m}" value="${esc(getPath(doc(mkk),`days.d${di}.${m}`))}" aria-label="${n}"></label>`;
     const c1b=c1.replace("Today's focus","Intention for the day").replace('The one thing that would make today a win','How do you want today to feel?');
@@ -2305,17 +2370,17 @@ const num = v => parseFloat(String(v||'').replace(/[^0-9.\-]/g,''))||0;
 function money(m){
   const d=doc('money'+(m+1)), c=set().cur;
   const sum = f => (Array.isArray(d[f])?d[f]:[]).reduce((a,r)=>a+(parseFloat(String((r||{}).amt||'').replace(/[^0-9.\-]/g,''))||0),0);
-  const inc=sum('inc'), bills=sum('bills'), spend=sum('spend'), sav=sum('save');
-  return {inc,bills,spend,sav,left:inc-bills-spend-sav,c};
+  const inc=sum('inc'), bills=sum('bills'), debt=sum('debt'), spend=sum('spend'), sav=sum('save');
+  return {inc,bills,debt,spend,sav,left:inc-bills-debt-spend-sav,c};
 }
 const fmtMoney = (v,c) => (v<0?'-':'')+c+Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
-function moneyTiles(m){ const x=money(m); return `<div class="tile"><span>Money in</span><b>${fmtMoney(x.inc,x.c)}</b></div><div class="tile"><span>Bills</span><b>${fmtMoney(x.bills,x.c)}</b></div><div class="tile"><span>Spending</span><b>${fmtMoney(x.spend,x.c)}</b></div><div class="tile ${x.left<0?'neg':''}"><span>Left after saving ${fmtMoney(x.sav,x.c)}</span><b>${fmtMoney(x.left,x.c)}</b></div>`; }
+function moneyTiles(m){ const x=money(m); return `<div class="tile"><span>Money in</span><b>${fmtMoney(x.inc,x.c)}</b></div><div class="tile"><span>${x.debt?'Bills and debt':'Bills'}</span><b>${fmtMoney(x.bills+x.debt,x.c)}</b></div><div class="tile"><span>Spending</span><b>${fmtMoney(x.spend,x.c)}</b></div><div class="tile ${x.left<0?'neg':''}"><span>Left after saving ${fmtMoney(x.sav,x.c)}</span><b>${fmtMoney(x.left,x.c)}</b></div>`; }
 function vMoney(m){
   const k='money'+(m+1);
-  const head=`<div class="ph"><h1>${MONTHS[m]} budget</h1><span class="sub">Income, bills, spending and savings</span>${nav(m>-1?'money-'+m:'',m<11?'money-'+(m+2):'',micons(m,'money'))}</div><div class="tiles" id="mtiles">${moneyTiles(m)}</div>`;
-  const c1=`<div class="col"><div class="blk grow"><p class="lbl">Income</p>${tbl(k,'inc',['Source','Expected','Amount'],[['src'],['exp','num'],['amt','num']],3)}</div><div class="blk grow"><p class="lbl">Savings and sinking funds</p>${tbl(k,'save',['Saving for','Amount'],[['goal'],['amt','num']],4)}</div><div class="blk"><p class="lbl">Financial goal this month</p>${area(k,'goal','','box white')}</div></div>`;
-  const c2=`<div class="col"><div class="blk grow"><p class="lbl">Bills</p>${tbl(k,'bills',['Bill','Due','Amount','Paid'],[['name'],['due','date'],['amt','num'],['paid','chk']],10)}</div></div>`;
-  const c3=`<div class="col"><div class="blk grow"><p class="lbl">Spending</p>${tbl(k,'spend',['Date','What','Amount'],[['date','date'],['what'],['amt','num']],10)}</div></div>`;
+  const head=`<div class="ph"><h1>${MONTHS[m]} budget</h1><span class="sub">Income, bills, spending and savings</span>${nav(m>-1?'money-'+m:'',m<11?'money-'+(m+2):'',micons(m,'money'))}</div><div class="tiles" id="mtiles">${moneyTiles(m)}</div><div class="mgoal"><span class="mgl">Financial goal this month</span>${inp(k,'goal','Pay off the credit card, save £200 for Christmas...')}</div>`;
+  const c1=`<div class="col"><div class="blk grow minc"><p class="lbl">Income</p>${tbl(k,'inc',['Source','Expected','Amount'],[['src'],['exp','num'],['amt','num']],3)}</div><div class="blk grow msave"><p class="lbl">Savings and sinking funds</p>${tbl(k,'save',['Saving for','Amount'],[['goal'],['amt','num']],4)}</div></div>`;
+  const c2=`<div class="col"><div class="blk grow mbills"><p class="lbl">Bills</p>${tbl(k,'bills',['Bill','Due','Amount','Paid'],[['name'],['due','date'],['amt','num'],['paid','chk']],8)}</div><div class="blk mdebt"><p class="lbl">Debt payments</p>${tbl(k,'debt',['Debt','Paid this month','Left to pay'],[['name'],['amt','num'],['left','num']],3)}</div></div>`;
+  const c3=`<div class="col"><div class="blk grow mspend"><p class="lbl">Spending</p>${tbl(k,'spend',['Date','What','Amount'],[['date','date'],['what'],['amt','num']],8)}</div><div class="blk mnotes"><p class="lbl">Notes</p>${area(k,'notes','','box white')}</div></div>`;
   return page(head,'repeat(3,minmax(0,1fr))', c1+c2+c3);
 }
 function hring(pct,sz,inner,cls=''){ const r=(sz-8)/2, c=2*Math.PI*r, v=Math.max(0,Math.min(100,pct));
@@ -2558,9 +2623,9 @@ function vMReflect(m){
   const k='ref'+(m+1);
   const head=`<div class="ph"><h1>${MONTHS[m]} reflection</h1><span class="sub">Look back before you plan the next month</span>${nav(m>-1?'reflect-'+m:'',m<11?'reflect-'+(m+2):'',micons(m,'reflect'))}</div>`;
   const c1=`<div class="col"><div class="blk"><p class="lbl">How would I rate this month?</p>${stars(k,'rate',10)}</div>
-    <div class="blk grow"><p class="lbl">Highlights this month</p><div class="rfhi">${[0,1,2].map(i=>`<div class="rfh"><svg class="rfsp" viewBox="0 0 24 24"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg>${area(k,'hi.'+i,i?'':'A moment I loved','')}</div>`).join('')}</div></div></div>`;
-  const c2=`<div class="col"><div class="blk grow"><p class="lbl">Biggest challenges</p>${area(k,'chal','','box white fill')}</div><div class="blk grow"><p class="lbl">Lessons learnt</p>${area(k,'less','','box white fill')}</div>
+    <div class="blk grow"><p class="lbl">Highlights this month</p><div class="rfhi">${[0,1,2].map(i=>`<div class="rfh"><svg class="rfsp" viewBox="0 0 24 24"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg>${area(k,'hi.'+i,i?'':'A moment I loved','')}</div>`).join('')}</div></div>
     <div class="blk"><p class="lbl">Intentions next month</p><div class="rfint">${[['start','To start'],['cont','To continue'],['stop','To stop']].map(([f,n])=>`<label class="rfi"><span>${n}</span>${inp(k,'int.'+f,'')}</label>`).join('')}</div></div></div>`;
+  const c2=`<div class="col"><div class="blk grow"><p class="lbl">Biggest challenges</p>${area(k,'chal','','box white fill')}</div><div class="blk grow"><p class="lbl">Lessons learnt</p>${area(k,'less','','box white fill')}</div></div>`;
   const c3=`<div class="col lwcol"><p class="lbl" style="align-self:flex-start">Areas of my life</p><p class="note" style="margin:0;align-self:flex-start">Tap each slice to score it out of 10 for ${MONTHS[m]}.</p>${wheelSvg(k)}</div>`;
   return page(head,'minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr)',c1+c2+c3);
 }
