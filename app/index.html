@@ -1829,6 +1829,11 @@ input,select,textarea{min-width:0}
 .gpmot{flex:1;min-height:220px;border-radius:14px;background:var(--fill) center/cover no-repeat;display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--line) 45%,transparent);cursor:pointer;color:var(--muted);font-size:13px;text-align:center;padding:12px}
 @media (min-width:981px) and (min-height:601px){.gpmot{min-height:110px}}
 .gpmot.has{border:5px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+
+/* v90 wedding mood board: square photo boxes */
+.wdmood .vgrid{grid-template-rows:none!important;grid-auto-rows:auto!important;height:auto!important;align-content:start;overflow-y:auto}
+.wdmood .vtile{aspect-ratio:1;min-height:0!important}
+@media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){.wdmood{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.wdmood .vgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 
 <div class="app">

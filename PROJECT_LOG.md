@@ -188,6 +188,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Before and after (all sizes): comparison name on top, before and after photos side by side, then How I feel now and What made the difference side by side (stacked on phones).
 - Goal planner: My motivation is now a picture box (tap to add a photo), tall on tablet and phone, shorter on desktop so it fits.
 
+### v90 (29 Nov)
+- Wedding planner mood board: photo boxes are square (4 across on desktop, 3 on tablet, 2 on phones).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
