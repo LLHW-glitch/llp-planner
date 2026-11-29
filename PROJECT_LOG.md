@@ -179,6 +179,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Book review re-laid out: cover, stars and book summary on the left; details, progress and favourite quote on the right; book review and notes side by side along the bottom; "Remove this book" at the very bottom. Phones: cover, stars, details, summary, review, notes.
 - Notes pages in dark mode: dark text on the white page, much lighter lines, grid and dots.
 
+### v88 (29 Nov)
+- Goal planner: "My motivation" box under My reward, and a Notes box filling the third column under "What might get in the way".
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
