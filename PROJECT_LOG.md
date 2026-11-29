@@ -238,6 +238,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Dashboard: a pink "now" line with the current time runs through today's schedule and moves every 30 seconds; past times fade slightly.
 - Supabase: unused `app_config` table deleted (Christina approved 29 Nov; it only held an old code secret no longer used).
 
+### v103 (29 Nov)
+- Sign-in screen rebuilt for new buyers (Christina found the password-first screen confusing): "Welcome to your 2027 planner" with a 3-step tracker (Sign in, Enter your code, Make it yours), one email box and an "Email me my sign-in link" button; password sign-in is the second option. After sending, a "Check your email" screen. Devices that have used a password before open on the password screen. Code screen now "Enter your access code" (step 2), password screen step 3.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
