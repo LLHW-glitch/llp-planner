@@ -209,6 +209,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v94 (29 Nov)
 - Tablet: side month tabs keep a fixed size and stay in view while the page scrolls (they were stretching on long pages). Dashboard rows size to their content, no dead space; deadlines and vision board row capped at 300px.
 
+### v95 (29 Nov)
+- Month tabs the same size on every page at every size. Phones: all 13 tabs (2027 + months) fit across the screen with no sideways scrolling and stay pinned to the bottom while you scroll. Tablet: fixed size and stays in view. Desktop unchanged (fits the screen).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
