@@ -191,6 +191,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v90 (29 Nov)
 - Wedding planner mood board: photo boxes are square (4 across on desktop, 3 on tablet, 2 on phones).
 
+### v91 (29 Nov)
+- Book review: stars centred under the cover; Format on its own row so Book, eBook and Audiobook all fit; book review moved up under the progress bar (beside the summary); favourite quote and notes side by side along the bottom, filling the space.
+- Monthly page on tablet: calendar full width across the top; underneath, focus, priorities and goals on the left, important dates and notes on the right.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
