@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 29 Nov 2026 (23:30)
+Last updated: 29 Nov 2026 (23:50)
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -247,6 +247,11 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Emailed sign-in links are now only for forgotten passwords (and no longer create accounts). Resend is only used for those.
 - Step tracker: Unlock your planner, Make it yours.
 - Christina nearly upgraded Resend because the old design needed a sign-in email for every buyer; this removes that.
+
+### v106 (29 Nov, 23:50): free preview is per person
+- `?try` preview now gives each person 24 hours from their first click (start time saved in their browser, key `llp-trial-start`), instead of everyone ending Tue 1 Dec 9am. Clearing browser data would restart it; accepted.
+- Order email: fits small phones (code 22px, 19px under 480px, tighter padding via a <style> media query), code is select-all on press, line "Press and hold the code to copy it". Real copy buttons aren't possible in email (no scripts). Saved in Shopify 23:46.
+- Launch email redesigned 23:50 after Christina's feedback (KDigitalStudio-style impact): friendly opening, hero with "FREE for 24 hours" sticker under the intro, dark "24 hours" banner (email-banner-24h2.jpg, "your 24 hours start when you click"), "The two bits I'm most proud of" cards (calendar email-feat-calendar.jpg, stickers email-feat-stickers.jpg), dark "Buy it once. Use it everywhere." strip (pay once, no app, phone/tablet/laptop, all of 2027) with £17/£37 and button, P.S. Previous version kept as `shopify/launch-email-everyone-v2.html`. Test sent to hoyte_20 and liveloveplanners21.
 
 ### v105 (29 Nov, late): small phones + matching email and guide
 - Sign-in card no longer runs off the right edge on 360-390px phones (`.gcard{min-width:0}`).
