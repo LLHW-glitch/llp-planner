@@ -159,6 +159,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Preview pill: "Get my planner" is pink so it shows in dark mode.
 - Guide: small icon next to every button it mentions (picture, settings, calendar, +, undo, share, menu), Mac shortcut linked directly (iCloud link 085790ce...), and a little drawing on each "The little things" card.
 
+### v84 (29 Nov)
+- Dark mode text softened from bright white to soft grey (#d2d2d2) so it's easier on the eyes; lines and accents dimmed to match.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
