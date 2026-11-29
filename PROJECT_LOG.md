@@ -167,6 +167,13 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Guide: new Bonus templates walkthrough (find them, use one straight away, save a copy to a month, find copies in the + menu, Organise my pages), a Notes section (papers, Cornell explained) and a Custom sections section (name, cover, paper, page tabs). Close-ups with "Tap here" pointers. Screenshots in `app/guide/img/tpl-*.jpg`.
 - Guide: contents now sit in a fixed side menu on desktop (1180px and wider), highlighting where you are, with an Open my planner button. Phones and tablets keep the sticky row at the top.
 
+### v86 tablet view (29 Nov)
+- Portrait tablets (740px+ wide, 900px+ tall, portrait) now get the framed desktop-style layout: full height, month tabs down the side. Before, iPads under 980px wide got the stacked phone layout with tabs at the bottom. Landscape small windows and phones are unchanged.
+- Tablet-only tweaks: year (3 month columns, goals/word/quarters/vision in a 2x2 grid below), day (2 columns, bottom row: mini calendar, notes, reminders), dashboard (2 columns, 3 rows), templates list (4 columns), content planner (profile strip on top, calendar full width), workout plan (4 per row), cleaning (3 per row), movie/series (2 per row), habit and self-care tables fit all 31 days.
+- Desktop and tablet: notes pages fill the full length (each page a full sheet), water tracker rows stretch to full length.
+- Meal planner has a "Back to templates" button.
+- QA sweep now includes a tablet size (834x1100).
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
