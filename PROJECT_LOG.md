@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 28 Nov 2026
+Last updated: 29 Nov 2026
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -13,6 +13,8 @@ Launch date: **Monday 30 November 2026**
 |---|---|
 | Live planner | https://app.liveloveplanners.com (live 28 Nov). https://llp-planner-app.vercel.app still works too. |
 | Try-it preview (no login, saves in the browser only) | https://app.liveloveplanners.com/?demo#builder-1 |
+| Sample-filled preview for photos and videos (Emma, blush, a full week) | https://app.liveloveplanners.com/?demo&sample |
+| Quick start guide (real screenshots, phone section) | https://app.liveloveplanners.com/guide (`app/guide/`, images in `app/guide/img/`) |
 | Code | GitHub `LLHW-glitch/llp-planner`. The app is one file, `app/index.html`, plus `app/api/ics.js` (Apple Calendar event file). Vercel deploys `main` automatically. |
 | Working copy of the app | `dash-app/index.html` in the Claude scratchpad, versioned `index-vNN.html`. Deploy = first 4 lines of `vercel-app/index.html` (Supabase config) + `dash-app/index.html` + `</body></html>`, copied to `app/index.html` and `tests/app-source.html`. |
 | Vercel | Team "Live Love Planners", project `llp-planner-app` (the Vercel connector can't see this project, so use the dashboard in Chrome) |
@@ -138,6 +140,12 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Year at a glance: moderate gaps between months.
 - Opens like an app: web app manifest, home screen icon ("my 2027"), full screen from the home screen. Instructions in Settings > My planner on this device. Note: emailed sign-in links open in the browser, not the home screen app (password sign-in works in the app).
 
+### v81 and launch extras (29 Nov)
+- Goal planner moved to Organisation; goal and countdown in a full-width banner, three panels below.
+- `?demo&sample` fills the preview with sample data (Emma, blush): day, week, habits with streaks, month, year goals, Q1 goals, December budget, meal plan. Nothing saved. Built by `seedSample()` in the app.
+- Quick start guide at /guide: getting in (email, sign in, link, code, password), setup builder, finding your way (top buttons explained), planning pages, bonus templates and stickers, phone section with home screen steps for iPhone and Android, good to know. Screenshots use a made-up code (LLP27-AB12-CD34-EF56).
+- Planner order email redesigned and saved in Shopify 29 Nov: pink header with laptop and phone image, code box, Open my planner button, link to the guide, 4 numbered steps, three phone screenshots, home screen tip, order summary. Images served from app.liveloveplanners.com/guide/img/. Source `shopify/order-confirmation-planner.liquid`.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -151,6 +159,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [x] **app.liveloveplanners.com** live (28 Nov): DNS added, Vercel valid, Supabase Site URL switched, "Open my planner" in the Shopify email switched. (`shopify-order` only mentions the URL in its switched-off email; repo updated, not redeployed.)
 - [x] "LLP Planner Calendar" shortcut made (on her iPhone; her Mac's iCloud sync for Shortcuts is off). Shortcut receives Text from Share Sheet (it was "Nowhere", so dates were dropped). Current share link https://www.icloud.com/shortcuts/18b6c1bf58ad4eea8e5317c3667a4db4 is in `APPLE_SC_URL` (v62). If she edits the shortcut, she must share it again and the new link goes in. v62 sends the date as e.g. "January 4, 2027 at 9:00 AM": "Add the shortcut" shows in Settings and in the setup builder when Apple Calendar is picked.
 - [ ] Christina to check the v56 mobile fixes on her phone.
+- [ ] Optional: one more £0 test order to see the new email design in a real inbox.
 - [ ] **Christina: upgrade Supabase to Pro** ($25/month) for daily backups. She said she'll do it before launch.
 - [ ] Final test: real checkout of the listing (with a 100% discount code), check the one email arrives with a working code, sign up as a new customer, then archive the order and delete the test discount.
 - [ ] Remove the unused `app_config` table in Supabase (needs Christina to approve).
