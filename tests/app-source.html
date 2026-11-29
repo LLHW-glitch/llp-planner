@@ -1,5 +1,5 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My 2027"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#faf8f7">
-<script>if(!/[?&]demo\b/.test(location.search))window.LLP_SUPA={url:"https://hanqpldjcegadyrrxzvw.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhbnFwbGRqY2VnYWR5cnJ4enZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0Njc2NzIsImV4cCI6MjExMTA0MzY3Mn0.UyO5sI9K6DkklneT6NAGw2MruRoLXGOegYGiFLY3YXM"};</script>
+<script>if(!/[?&](demo|try)\b/.test(location.search))window.LLP_SUPA={url:"https://hanqpldjcegadyrrxzvw.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhbnFwbGRqY2VnYWR5cnJ4enZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0Njc2NzIsImV4cCI6MjExMTA0MzY3Mn0.UyO5sI9K6DkklneT6NAGw2MruRoLXGOegYGiFLY3YXM"};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>html,body{margin:0;height:100%}body{background:#faf8f7}</style></head><body>
 <script>try{var t=localStorage.getItem("llp27-tone");if(t)document.documentElement.dataset.tone=t;}catch(e){}</script>
@@ -1650,6 +1650,19 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
   .hdots button{width:26px;height:26px;font-size:10.5px}
   .hname b{font-size:16px}
 }
+/* v82 24-hour preview */
+#trialbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 8px 8px 18px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.2);white-space:nowrap}
+#trialbar .tbt{opacity:.75}
+#trialbar a{background:var(--line);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:7px 14px}
+#trialend{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(14px);display:grid;place-items:center;padding:20px}
+.tecard{max-width:440px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px 30px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.12)}
+.tek{margin:0 0 6px;color:var(--line);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.tecard h2{font-family:var(--display);font-weight:400;font-size:34px;margin:0 0 10px}
+.tecard p{color:var(--muted);margin:0 0 20px;line-height:1.55}
+.tebtn{display:inline-block;background:var(--line);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:14px 28px}
+.tecard .tesm{font-size:12.5px;margin:18px 0 0}
+@media print{html.trial body *{display:none!important}html.trial body:after{content:'This is a free preview. Printing comes with your own planner.';display:block;padding:40px;font:16px sans-serif}}
+@media (max-width:760px){#trialbar{bottom:10px;font-size:12.5px;gap:8px;padding:7px 7px 7px 14px}#trialbar .tbl{display:none}}
 /* v56 mobile pass */
 .wknotes{flex:none}.wknotes .box{min-height:70px;height:70px}
 .fmts input.chk{border:1.5px solid var(--line);flex:none}
@@ -2668,6 +2681,17 @@ function seedSample(){
   Object.keys(docs).forEach(x=>{ docs[x]=arr(docs[x]); });
 }
 
+/* ---------- 24-hour preview for subscribers (?try) ---------- */
+function trialStart(){
+  document.documentElement.classList.add('trial');
+  const bar=document.createElement('div'); bar.id='trialbar'; document.body.appendChild(bar);
+  const end=()=>{ const g=document.createElement('div'); g.id='trialend'; g.innerHTML=`<div class="tecard"><p class="tek">✦ Your free preview has ended ✦</p><h2>Thank you for trying it</h2><p>I hope you loved planning in it. Get your own 2027 planner and everything you set up is yours to keep, on every device.</p><a class="tebtn" href="${BUY_URL}" target="_blank" rel="noopener">Get my 2027 planner</a><p class="tesm">Questions? Email <a href="mailto:hello@liveloveplanners.com">hello@liveloveplanners.com</a></p></div>`; document.body.appendChild(g); };
+  let t=null; const tick=()=>{ const ms=TRIAL_END-Date.now(); if(ms<=0){ bar.remove(); if(t) clearInterval(t); if(!document.getElementById('trialend')) end(); return; }
+    const h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4);
+    bar.innerHTML=`<span class="tbl">✦ Free 24-hour preview</span><span class="tbt">${h>=24?'until Tue 9am':(h?h+'h ':'')+m+'m left'}</span><a href="${BUY_URL}" target="_blank" rel="noopener">Get my planner</a>`; };
+  tick(); t=setInterval(tick,30000);
+}
+
 /* ---------- weekly workout plan ---------- */
 const WTYPES=[['strength','Strength','<path d="M8 12h8"/><rect x="4" y="8" width="4" height="8" rx="1"/><rect x="16" y="8" width="4" height="8" rx="1"/><path d="M2 10v4M22 10v4"/>','Legs and glutes'],
  ['cardio','Cardio','<path d="M3 12h4l2-5 4 10 2-5h6"/>','30 min run'],['yoga','Yoga','<circle cx="12" cy="5" r="2"/><path d="M12 8v6M5 11l7 2 7-2M8 20l4-6 4 6"/>','Morning flow'],
@@ -3362,7 +3386,8 @@ function vBuilder(step){
   const foot=`<div class="bfoot">${step>1?`<a class="pill" href="#builder-${step-1}">‹ Back</a>`:'<span></span>'}<span class="note">${step} of ${N}</span>${step<N?`<a class="pill solid big" href="#builder-${step+1}">${step===1?'Let\'s go':'Next'} ›</a>`:`<button class="pill solid big" data-bdone>Take me to my planner ›</button>`}</div>`;
   return `<div class="builder">${dots}<div class="bq"><h1>${q}</h1><p class="sub">${sub}</p></div><div class="bbody scroll">${body}</div>${foot}${step<N?'<button class="bskip" data-bdone>Skip, I\'ll set it up later</button>':''}</div>`;
 }
-function llpDownload(){
+const PREVIEW=/[?&](demo|try)\b/.test(location.search), TRIAL=/[?&]try\b/.test(location.search), TRIAL_END=new Date('2026-12-01T09:00:00Z'), BUY_URL='https://liveloveplanners.com/products/2027-online-planner';
+function llpDownload(){ if(PREVIEW){ toast('Downloading comes with your own planner'); return; }
   let src=SRC0.replace(/<script>[^<]*LLP_SUPA=[\s\S]*?<\/script>/,'').replace(/<script src="[^"]*supabase[^"]*"><\/script>/,'').replace(/<script>window\.LLP_OFFLINE=\{[\s\S]*?\};<\/script>/,'');
   const data={at:Date.now(),docs:JSON.parse(JSON.stringify(docs))};
   const inj='<scr'+'ipt>window.LLP_'+'OFFLINE='+JSON.stringify(data).replace(/</g,'\\u003c')+';<\/script>';
@@ -3372,7 +3397,7 @@ function llpDownload(){
   toast('Your planner is downloading. Open the file any time, even without internet.');
 }
 window.llpDownload=llpDownload;
-async function llpRestore(file){
+async function llpRestore(file){ if(PREVIEW){ toast('This comes with your own planner'); return; }
   try{ const txt=await file.text(); const m=/window\.LLP_OFFLINE=(\{[\s\S]*?\});<\/script>/.exec(txt); if(!m) throw 0; const data=JSON.parse(m[1]);
     const when=new Date(data.at||Date.now()); if(!confirm(`Bring in your planner copy from ${fmtLong(when)}? Anything you've written online since then on the same pages will be replaced.`)) return;
     Object.entries(data.docs||{}).forEach(([k,v])=>{ if(!v||typeof v!=='object') return; docs[k]=JSON.parse(JSON.stringify(v)); delete docs[k]._at; queue(k, flat(docs[k])); });
@@ -3797,7 +3822,7 @@ window.llpSignOut=async()=>{
   try{
     if(window.LLP_SUPA){ await supaBoot(); return; }
     if(window.LLP_OFFLINE){ status('Offline copy: changes save on this device'); if(!location.hash) location.hash='dashboard'; return; }
-    if(/[?&]demo\b/.test(location.search)){ if(/[?&]sample\b/.test(location.search)){ try{ seedSample(); }catch(e){ console.error(e); } status('Preview with sample pages: nothing is saved', true); if(!location.hash||/^#builder/.test(location.hash)) location.hash='dashboard'; else rerender(); return; } status('Preview: nothing is saved to an account', true); if(!location.hash) location.hash='builder-1'; return; }
+    if(PREVIEW){ if(TRIAL){ trialStart(); status('Preview: nothing is saved', true); if(Date.now()<TRIAL_END && !location.hash) location.hash='builder-1'; return; } if(/[?&]sample\b/.test(location.search)){ try{ seedSample(); }catch(e){ console.error(e); } status('Preview with sample pages: nothing is saved', true); if(!location.hash||/^#builder/.test(location.hash)) location.hash='dashboard'; else rerender(); return; } status('Preview: nothing is saved to an account', true); if(!location.hash) location.hash='builder-1'; return; }
     if(!window.claude || !window.claude.use){ status('Not signed in: saved in this browser only', true); return; }
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
     if(!db || !user){ status('Not signed in: saved in this browser only', true); return; }
