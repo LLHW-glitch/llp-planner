@@ -1787,6 +1787,28 @@ input,select,textarea{min-width:0}
  table.hab th{width:auto;font-size:9.5px;letter-spacing:-.02em}table.hab .chk{width:14px!important;height:14px!important;min-width:0}
  .body:has(>.col>.blk>.sched)>.col:nth-child(3) select{min-width:86px}
 }
+
+/* v87 book review layout + neon spines */
+.bk-body{grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(150px,1fr) auto;gap:16px 26px;overflow-y:auto}
+.bk-left{align-items:stretch}.bk-left .bcover{width:170px;align-self:center}.bk-left .stars{align-self:center}
+.bksum{display:flex;flex-direction:column;flex:1;min-height:150px;width:100%}
+.bk-right .quotebox{flex:1;min-height:110px;max-height:190px}
+.bk-low{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;min-height:0}
+.bk-low .blk{display:flex;flex-direction:column;min-height:150px}
+.bkrm{grid-column:1/-1;justify-self:start;color:var(--warn)!important;margin:0!important}
+.spine.neon{box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.3),0 0 12px color-mix(in srgb,var(--bg) 55%,transparent),0 0 2px var(--bg)}
+.spine.neon span{color:#151515;font-weight:600}.spine.neon::before,.spine.neon::after{background:rgba(0,0,0,.22)}
+@media (min-width:981px){.bk-left .bcover{width:140px}.bk-right .quotebox{max-height:130px}.bk-body{grid-template-columns:210px minmax(0,1fr)}}
+@media (max-width:739px){.bk-body{display:flex}.bk-left{display:contents}.bk-left>*{order:2;align-self:center}.bk-left .bcover{width:150px;align-self:center;order:1}.bk-right{order:3}.bksum{order:4;min-height:170px}.bk-low{order:5;grid-template-columns:minmax(0,1fr);gap:14px}.bkrm{order:6}}
+
+/* v87 notes paper readable in dark mode: white page, soft lines, dark text */
+:root[data-tone="afterdark"] .nbpage{border-color:#2a2a2a}
+:root[data-tone="afterdark"] textarea.paper{color:#262626;caret-color:#262626}
+:root[data-tone="afterdark"] textarea.paper::placeholder{color:#9a9a9a}
+:root[data-tone="afterdark"] textarea.paper.lined{background:repeating-linear-gradient(transparent 0 27px,#e6e6e6 27px 28px),#fff;background-attachment:local}
+:root[data-tone="afterdark"] textarea.paper.grid{background:linear-gradient(#ececec 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ececec 1px,transparent 1px) 0 0/28px 28px,#fff;background-attachment:local}
+:root[data-tone="afterdark"] textarea.paper.dots{background:radial-gradient(circle,#cfcfcf 1.1px,transparent 1.6px) 0 0/28px 28px,#fff;background-attachment:local}
+:root[data-tone="afterdark"] .nbpage input,:root[data-tone="afterdark"] .nbpage .nbtitle{color:#262626}
 </style>
 
 <div class="app">
@@ -2380,8 +2402,9 @@ function vBooks(k){
   if(bkView==='spines'){
     const hash=str=>{ let h=0; for(const ch of String(str)) h=(h*31+ch.charCodeAt(0))>>>0; return h; };
     const tones=['var(--line)','color-mix(in srgb,var(--line) 55%,var(--paper))','color-mix(in srgb,var(--line) 75%,#000)','var(--light)','#e9dccb','color-mix(in srgb,var(--line) 35%,var(--paper))','#d8c3b0','color-mix(in srgb,var(--line) 85%,#fff)'];
-    const spine=b=>{ const h=hash(b.id), w=Math.max(22,Math.min(46,Math.round((+b.pages||300)/11))), ht=128+h%42, bg=tones[h%tones.length], dark=/75%,#000|var\(--line\)$/.test(bg)||bg==='var(--line)';
-      return `<button class="spine${dark?' dk':''}" data-bksel="${b.id}" style="width:${w}px;height:${ht}px;--bg:${bg}" title="${esc(b.title||'Untitled')}${b.author?' by '+esc(b.author):''}"><span>${esc(b.title||'Untitled')}</span>${(+b.prog||0)>=100?'<i class="rib"></i>':''}${(+b.rating||0)>=4?'<b>★</b>':''}</button>`; };
+    const NEON=['#ff5fa2','#a66bff','#3fd9ff','#b6ff5c','#ff9f43','#ffe45c','#4dffc3','#ff6b8b'], neon=document.documentElement.dataset.tone==='afterdark';
+    const spine=b=>{ const h=hash(b.id), w=Math.max(22,Math.min(46,Math.round((+b.pages||300)/11))), ht=128+h%42, bg=neon?NEON[h%NEON.length]:tones[h%tones.length], dark=!neon&&(/75%,#000|var\(--line\)$/.test(bg)||bg==='var(--line)');
+      return `<button class="spine${dark?' dk':''}${neon?' neon':''}" data-bksel="${b.id}" style="width:${w}px;height:${ht}px;--bg:${bg}" title="${esc(b.title||'Untitled')}${b.author?' by '+esc(b.author):''}"><span>${esc(b.title||'Untitled')}</span>${(+b.prog||0)>=100?'<i class="rib"></i>':''}${(+b.rating||0)>=4?'<b>★</b>':''}</button>`; };
     const perShelf=Math.max(8,Math.floor((innerWidth-340)/36)), shelves=[];
     for(let i=0;i<Math.max(books.length,1);i+=perShelf) shelves.push(books.slice(i,i+perShelf));
     while(shelves.length<3) shelves.push([]);
@@ -2403,16 +2426,17 @@ function vBooks(k){
     pop=`<div class="bkpop"><div class="bkcard" role="dialog" aria-label="Book review">
       <div class="bk-head"><h2>Book review</h2><div class="nav"><button class="pill" data-bkquotes>Go to favourite quotes</button><button class="pill solid" data-bkclose>Back to my library</button></div></div>
       <div class="bk-body"><div class="bk-left"><label class="bcover${c?' has':''}" style="${c?`background-image:url(${c})`:''}">${c?'':'+ Add the cover'}<input type="file" accept="image/*" data-vimg="${ck}" hidden></label>
-        ${stars(f('rating'),+b.rating||0)}<button class="add" data-bkdel="${b.id}" style="color:var(--warn);margin-top:auto">Remove this book</button></div>
+        ${stars(f('rating'),+b.rating||0)}<div class="bksum"><p class="blbl">Book summary</p>${area(k,f('summary'),'','lined2')}</div></div>
         <div class="bk-right">
           <div class="bkgrid">${fld('title','Title')}${fld('author','Author')}${fld('genre','Genre')}
             <label class="bf"><span>Format</span><span class="fmts">${[['book','Book'],['ebook','eBook'],['audio','Audiobook']].map(([v,n])=>`<label>${chk(k,f('fmt.'+v),false,n)} ${n}</label>`).join('')}</span></label>
             ${fld('pub','Published on','','data-date readonly')}${fld('pages','No. of pages','','inputmode="numeric"')}${fld('rec','Recommended by')}<span></span>
             ${fld('start','Start date','','data-date readonly')}${fld('end','Finished on','','data-date readonly')}</div>
           <p class="blbl">Book progress</p><div class="bkprog">${[10,20,30,40,50,60,70,80,90,100].map(n=>`<button class="${(+b.prog||0)>=n?'on':''}" data-set="${k}|${f('prog')}|${+b.prog===n?0:n}">${n}%</button>`).join('')}</div>
-          <div class="bcols"><div class="blk"><p class="blbl">Book summary</p>${area(k,f('summary'),'','lined2')}<p class="blbl">Book review</p>${area(k,f('review'),'','lined2')}</div>
-            <div class="blk"><p class="blbl">Favourite quote</p><div class="quotebox"><i>❤</i>${area(k,f('quote'),'Type a line you loved','')}</div><p class="blbl">Notes</p>${area(k,f('notes'),'','box white fill')}</div></div>
-        </div></div></div></div>`; }
+          <p class="blbl">Favourite quote</p><div class="quotebox"><i>❤</i>${area(k,f('quote'),'Type a line you loved','')}</div>
+        </div>
+        <div class="bk-low"><div class="blk"><p class="blbl">Book review</p>${area(k,f('review'),'','lined2')}</div><div class="blk"><p class="blbl">Notes</p>${area(k,f('notes'),'','box white fill')}</div></div>
+        <button class="add bkrm" data-bkdel="${b.id}">Remove this book</button></div></div></div>`; }
   return pop; }
 }
 

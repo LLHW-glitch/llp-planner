@@ -174,6 +174,11 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Meal planner has a "Back to templates" button.
 - QA sweep now includes a tablet size (834x1100).
 
+### v87 (29 Nov)
+- Book library: in dark mode the bookshelf spines are neon (pink, violet, cyan, lime, orange, yellow, mint, coral) with a soft glow and dark titles. Light colourways keep their soft spines.
+- Book review re-laid out: cover, stars and book summary on the left; details, progress and favourite quote on the right; book review and notes side by side along the bottom; "Remove this book" at the very bottom. Phones: cover, stars, details, summary, review, notes.
+- Notes pages in dark mode: dark text on the white page, much lighter lines, grid and dots.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
