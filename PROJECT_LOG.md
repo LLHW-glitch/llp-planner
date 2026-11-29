@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 29 Nov 2026
+Last updated: 29 Nov 2026 (23:30)
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -248,6 +248,11 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Step tracker: Unlock your planner, Make it yours.
 - Christina nearly upgraded Resend because the old design needed a sign-in email for every buyer; this removes that.
 
+### v105 (29 Nov, late): small phones + matching email and guide
+- Sign-in card no longer runs off the right edge on 360-390px phones (`.gcard{min-width:0}`).
+- Order confirmation in Shopify now has 3 steps: Tap Open my planner; Type your email and access code, then choose a password; Make it yours. Saved 29 Nov 23:20.
+- Guide "Getting in" rewritten for the new flow: 1 find email, 2 open planner and pop in email + code + password, 3 next time just sign in. New screenshots unlock.jpg, signin.jpg, phone-signin.jpg.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
@@ -272,7 +277,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Optional: refresh the guide's daily page screenshot (it still shows the old reminders box) and fix two tiny tablet overflows (meal planner + button, travel accommodation table).
 
 ## Launch email
-- Draft "My 2027 planner is here (try it free today)" saved in Shopify Messaging (Code your own, plain-letter style with hero image and 3 phone screens). Source `shopify/launch-email-everyone.html`. Test sent to hoyte_20@yahoo.co.uk 29 Nov 23:10. Not scheduled; no segment chosen. Thank-you version for feedback repliers still to build.
+- Draft "My 2027 planner is here (try it free today)" saved in Shopify Messaging (Code your own). Restyled 29 Nov 23:30 to match the pink order email (Christina prefers that look): pink frame, "it's here" header, hero, love-list card, 3 phones, dashed "Try it free" box, £17/£37 line, signature. Source `shopify/launch-email-everyone.html` (old plain version kept as `launch-email-everyone-plain.html`). Test sent to hoyte_20@yahoo.co.uk 29 Nov 23:30. Not scheduled; no segment chosen. Thank-you version for feedback repliers still to build.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov.
