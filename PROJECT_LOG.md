@@ -265,6 +265,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov.
 - [ ] Product page badges under Add to cart say "Instant download / Fully hyperlinked / Goodnotes, Notability & more" (PDF planner features). Change or hide them for the Online Planner.
 
+- [ ] Suggested (waiting for Christina's yes): put the access code in the order email's "Open my planner" link (?code=...) so it is filled in after sign-in. 29 Nov test: email arrived (not spam) with code; the button goes to sign-in first, by design. Test code not redeemed yet because her account already had a planner.
+- Email setup recommended 29 Nov: keep Shopify Messaging for newsletters (10,000 free a month, then $1 per 1,000) and Resend for planner sign-in emails (upgrade to Pro $20/month for launch, 100 a day on Free). Flodesk Email plan ($46/month, $38 annual, unlimited) worth a look in January for freebie funnels. Not SMTP2GO (switching the day before launch, smaller free tier).
+
 ## Later
 
 - Nightly backup to outside storage (GitHub Action with `pg_dump`). Needs the database connection string added as a GitHub secret by Christina.
