@@ -2633,7 +2633,7 @@ function vGoalPlan(k,head){
 /* ---------- sample planner for the preview link (?demo&sample) ---------- */
 function seedSample(){
   const T=curDay(), ws=wstart(T), dk='d'+key(T), wk='w'+key(ws), mi=mIdx(T)+1, put=(k,f,v)=>setPath(doc(k),f,v);
-  put('settings','name','Emma'); put('settings','built',true);
+  put('settings','name','Emma'); put('settings','built',true); put('settings','tone','blush');
   put(dk,'focus','Get Christmas organised without the panic');
   [['Order Mia\'s birthday cake',true],['Book the dentist',false],['Finish the client proposal',false]].forEach(([t,c],i)=>{ put(dk,`pri.${i}.t`,t); put(dk,`pri.${i}.c`,c); });
   [['t0700','Gym class',true],['t0900','School run',true],['t1000','Client call',false],['t1200','Lunch with Sophie',false],['t1500','School pick up',false],['t1700','Swimming lessons',false],['t1900','Wrap presents',false]].forEach(([s_,v,c])=>{ put(dk,'sched.'+s_,v); if(c) put(dk,'schedc.'+s_,true); });
