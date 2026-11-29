@@ -227,6 +227,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v99 (29 Nov)
 - Book review: book summary and book review side by side in one row with more lines that line up exactly; favourite quote and notes boxes half the height.
 
+### v100 (29 Nov)
+- Christmas planner on tablet: countdown and totals across the top, gift list full width, then to do / menu and cards / traditions in two columns.
+- Sticker jumping found and fixed: stickers keep separate positions per device (desktop x/y, phone mx/my). v86 made portrait tablets use the desktop positions, so stickers placed on the iPad earlier moved, and moving one on the iPad moved it on the computer too. Tablets now have their own positions (tx/ty/tw), falling back to the old iPad (phone) positions so earlier placements come back. Tap-to-add on tablet drops the sticker in view.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
