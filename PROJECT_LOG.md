@@ -162,6 +162,11 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### v84 (29 Nov)
 - Dark mode text softened from bright white to soft grey (#d2d2d2) so it's easier on the eyes; lines and accents dimmed to match.
 
+### v85 and guide walkthrough (29 Nov)
+- App: "Add a copy to my planner" files the copy in January if it's made before 2027 (it was going into November 2027 because of today's date), and in December if made after 2027.
+- Guide: new Bonus templates walkthrough (find them, use one straight away, save a copy to a month, find copies in the + menu, Organise my pages), a Notes section (papers, Cornell explained) and a Custom sections section (name, cover, paper, page tabs). Close-ups with "Tap here" pointers. Screenshots in `app/guide/img/tpl-*.jpg`.
+- Guide: contents now sit in a fixed side menu on desktop (1180px and wider), highlighting where you are, with an Open my planner button. Phones and tablets keep the sticky row at the top.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.

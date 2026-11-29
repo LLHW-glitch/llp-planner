@@ -87,6 +87,22 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
 .gk svg{width:28px;height:28px;fill:none;stroke:var(--pinkd);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .good{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .good .card h3{font-size:23px}
+.side{display:none}
+@media (min-width:1180px){
+ body{padding-left:250px}
+ .toc{display:none}
+ .side{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:250px;padding:26px 16px 20px;background:#fff;border-right:1px solid var(--line);overflow-y:auto;z-index:30;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .side a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--soft);font-size:14.5px;font-weight:500;padding:8px 10px;border-radius:12px;transition:background .2s,color .2s}
+ .side a b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--blush2);color:var(--pink);font-size:13px;font-weight:600}
+ .side a:hover{background:var(--blush2);color:var(--ink)}
+ .side a.on{background:var(--blush);color:var(--ink)}.side a.on b{background:#fff}
+ .side a.sub{padding:5px 10px 5px 46px;font-size:13.5px}
+ .side .sbrand{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);padding:0 10px 14px;margin-bottom:6px;border-bottom:1px solid var(--line);border-radius:0}
+ .side .sbrand:hover{background:none}
+ .side .sopen{margin-top:auto;justify-content:center;background:var(--pink);color:#fff;border-radius:999px;padding:11px;font-weight:600}
+ .side .sopen:hover{background:var(--pinkd);color:#fff}
+}
 .foot{margin:70px 0 0;background:var(--blush);padding:50px 0 60px;text-align:center}
 .foot h2{font-size:clamp(32px,5vw,44px);margin-bottom:8px}
 .foot p{color:var(--soft);margin:0 0 22px}
@@ -122,7 +138,10 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
 }
 </style></head><body>
 
-<header class="hero">
+<nav class="side" aria-label="Guide contents"><a class="sbrand" href="#top">Your 2027 guide</a>
+<a href="#getting-in"><b>1</b>Getting in</a><a href="#make-it-yours"><b>2</b>Make it yours</a><a href="#find-your-way"><b>3</b>Finding your way</a><a href="#planning"><b>4</b>Planning</a><a href="#calendar"><b>★</b>Calendar</a><a href="#stickers"><b>♡</b>Stickers</a><a href="#templates"><b>✿</b>Bonus templates</a><a class="sub" href="#notes">Notes</a><a class="sub" href="#sections">Custom sections</a><a href="#phone"><b>5</b>On your phone</a><a href="#good-to-know"><b>6</b>Good to know</a><a href="#help"><b>?</b>Help</a>
+<a class="sopen" href="/">Open my planner</a></nav>
+<header class="hero" id="top">
   <div class="wrap">
     <div class="brand">Live Love Planners</div>
     <h1>Welcome to your <em>2027</em> planner</h1>
@@ -133,7 +152,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
 </header>
 
 <nav class="toc" aria-label="Guide sections"><div class="wrap">
-  <a href="#getting-in"><b>1</b>Getting in</a><a href="#make-it-yours"><b>2</b>Make it yours</a><a href="#find-your-way"><b>3</b>Finding your way</a><a href="#planning"><b>4</b>Planning</a><a href="#calendar"><b>★</b>Calendar</a><a href="#stickers"><b>♡</b>Stickers</a><a href="#phone"><b>5</b>On your phone</a><a href="#good-to-know"><b>6</b>Good to know</a><a href="#help"><b>?</b>Help</a>
+  <a href="#getting-in"><b>1</b>Getting in</a><a href="#make-it-yours"><b>2</b>Make it yours</a><a href="#find-your-way"><b>3</b>Finding your way</a><a href="#planning"><b>4</b>Planning</a><a href="#calendar"><b>★</b>Calendar</a><a href="#stickers"><b>♡</b>Stickers</a><a href="#templates"><b>✿</b>Bonus templates</a><a href="#notes"><b>✎</b>Notes</a><a href="#sections"><b>❏</b>Sections</a><a href="#phone"><b>5</b>On your phone</a><a href="#good-to-know"><b>6</b>Good to know</a><a href="#help"><b>?</b>Help</a>
 </div></nav>
 
 <section class="part" id="getting-in"><div class="wrap">
@@ -213,7 +232,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
     <ul><li>Your plans show up on the month calendar by themselves.</li><li>Tap any date to open that day, or a week number to open that week.</li><li>Set your goals, word of the year and quarterly goals on the Year page.</li></ul></div>
     <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/month-0.jpg" alt="A monthly page" loading="lazy"></div></div>
   <div class="grid4">
-    <div class="card"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/templates.jpg" alt="Bonus templates" loading="lazy"></div><span class="chip">Bonus templates</span><h3>Over 50 extra pages</h3><p>Budgets, meal plans, recipes, fitness, projects, goals, Christmas and more. Tap <span class="nw"><b>+</b> <span class="ki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span></span> then <b>Bonus templates</b>, and <b>Add a copy to my planner</b> to keep one in a month.</p></div>
+    <div class="card"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/templates.jpg" alt="Bonus templates" loading="lazy"></div><span class="chip">Bonus templates</span><h3>Over 50 extra pages</h3><p>Budgets, meal plans, recipes, fitness, projects, goals, Christmas and more. Tap <span class="nw"><b>+</b> <span class="ki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span></span> then <b>Bonus templates</b>, and <b>Add a copy to my planner</b> to keep one in a month. <a href="#templates">See the full walkthrough</a>.</p></div>
     <div class="card"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/year.jpg" alt="The year at a glance" loading="lazy"></div><span class="chip">Year at a glance</span><h3>Your whole year on one page</h3><p>Tap a month, a week number or a single day to jump straight there. Your 2027 goals and word of the year sit right beside it.</p></div>
   </div>
 </div></section>
@@ -237,6 +256,58 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
     <div class="howto"><div><b>1</b><span>Tap the <span class="nw"><b>picture button</b> <span class="ki"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.8 16.5l4.6-4.6 3.4 3.4 2.6-2.6 5.8 5.8"/></svg></span></span> at the top. Your sticker book slides open.</span></div><div><b>2</b><span>Pick a tab: <b>Everyday, Labels, Icons, Notes, tape and quotes, Shapes</b> or <b>Widgets</b>. Or search, for example “coffee”.</span></div><div><b>3</b><span><b>Drag</b> a sticker onto your page, or <b>tap</b> it to drop it in the middle.</span></div><div><b>4</b><span>Drag to move it. Pull the <b>corner</b> to resize and tap <b>⟳</b> to turn it. Tap <b>Done</b> when you're happy.</span></div></div>
     <div class="tip"><b>Add your own:</b> tap <b>Upload your own image</b> at the top of the sticker book. Photos of the kids, your dog, a holiday, a screenshot or a sticker you've bought. On your vision board, <b>+ Add photos</b> adds several at once.</div></div>
     <div class="stkpics"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/stickers-page.jpg" alt="A daily page decorated with a rainbow, books, a jar and a puppy" loading="lazy"></div><img class="trayimg" src="/guide/img/stickers-tray.jpg" alt="The sticker book" loading="lazy"></div></div>
+</div></section>
+
+<section class="part" id="templates"><div class="wrap">
+  <span class="kick"><i>✿</i>Bonus templates</span>
+  <h2>Over 50 extra pages, right where you need them</h2>
+  <p class="intro">Budgets, meal plans, fitness, cleaning, business, travel, Christmas and lots more. Use any of them as they are, or add copies into the months you need them so they sit right next to your plans.</p>
+
+  <div class="step c1"><div class="txt"><div class="num">1</div><h3>Find your templates</h3>
+    <div class="howto"><div><b>1</b><span>Tap <span class="nw"><b>+</b> <span class="ki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span></span> at the top of any page.</span></div><div><b>2</b><span>Tap <b>Bonus templates</b>.</span></div><div><b>3</b><span>Pick from seven groups: <b>Finance, Health &amp; fitness, Wellness, Business, Lifestyle, Organisation</b> and <b>Seasonal</b>.</span></div></div>
+    <div class="tip"><b>Hopping around?</b> Every template has <b>← Back to templates</b> at the top, so you're always one tap from the full list.</div></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/tpl-hub.jpg" alt="All the bonus templates, grouped into Finance, Health and fitness, Wellness, Business, Lifestyle, Organisation and Seasonal" loading="lazy"></div></div>
+
+  <div class="step flip c2"><div class="txt"><div class="num">2</div><h3>Use one straight away</h3>
+    <p>Open any template and just start typing. It saves as you go, like the rest of your planner.</p>
+    <ul><li>Perfect for pages you keep all year, like <b>passwords, contacts</b> or your <b>book library</b>.</li><li>Want it inside a month instead? Tap <b>+ Add a copy to my planner</b>. That's the next step.</li></ul></div>
+    <div class="zoom"><img src="/guide/img/tpl-addcopy.jpg" alt="Close-up of the Add a copy to my planner button" loading="lazy"><span class="pin" style="right:69%;top:57%">Tap here</span></div></div>
+
+  <div class="step c3"><div class="txt"><div class="num">3</div><h3>Save a copy to a month</h3>
+    <div class="howto"><div><b>1</b><span>Open a template and tap <b>+ Add a copy to my planner</b>.</span></div><div><b>2</b><span>Your copy opens, already saved in the month you're in. Before 2027 starts, it goes into <b>January</b>.</span></div><div><b>3</b><span>Tap the <b>title</b> to rename it, for example “Summer holiday fund”.</span></div><div><b>4</b><span>To move it, tap <b>In January</b> and pick another month, or <b>Year</b> for a page you use every month.</span></div></div>
+    <div class="tip"><b>Add as many as you like:</b> a budget in every month, a meal planner for each season, a project planner per project. Anything you'd already typed into the template comes with the copy, so set one up once and copy it.</div></div>
+    <div class="zoom"><img src="/guide/img/tpl-incopy.jpg" alt="Close-up of a saved copy with the In January month picker" loading="lazy"><span class="pin" style="right:72%;top:57%">Move it</span></div></div>
+
+  <div class="step flip c4"><div class="txt"><div class="num">4</div><h3>Find your copies again</h3>
+    <div class="howto"><div><b>1</b><span>Go to that month with the <b>Month</b> tab or the month tabs down the side.</span></div><div><b>2</b><span>Tap <span class="nw"><b>+</b> <span class="ki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span></span>. Your copies are listed under <b>January pages</b> (or whichever month you're in).</span></div><div><b>3</b><span>Pages saved to the <b>Year</b> show under <b>My pages</b>, whichever month you're in.</span></div></div>
+    <div class="tip"><b>On your phone</b> it's exactly the same: tap <b>+</b> and your month's pages are right there.</div></div>
+    <div class="pair"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/tpl-menu.jpg" alt="The + menu with January pages listed, including a savings goals and cleaning schedule copy" loading="lazy"></div><div class="phone"><div class="sb"></div><img src="/guide/img/tpl-m-menu.jpg" alt="The + menu on a phone" loading="lazy"></div></div></div>
+
+  <div class="card" style="margin:0 0 22px"><span class="chip">Organise my pages</span><h3>See every copy at once</h3><p style="margin-bottom:14px">Tap <b>+</b> then <b>Organise my pages</b>. Every copy is laid out by month. <b>Drag</b> one into another month to move it, or tap it to open it. Don't need a copy any more? Open it and tap <b>Delete page</b>.</p><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/tpl-organise.jpg" alt="Organise my pages, with copies sorted into the Year, January, February and December" loading="lazy"></div></div>
+</div></section>
+
+<section class="part" id="notes"><div class="wrap">
+  <span class="kick"><i>✎</i>Notes</span>
+  <h2>Notes on your favourite paper</h2>
+  <p class="intro">At the bottom of Bonus templates you'll find <b>Notes</b>. Pick the paper you love and make as many notebooks as you need.</p>
+  <div class="step c5"><div class="txt">
+    <div class="howto"><div><b>1</b><span>Tap <span class="nw"><b>+</b> <span class="ki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span></span>, then <b>Bonus templates</b>, and scroll to <b>Notes</b>.</span></div><div><b>2</b><span>Pick a paper: <b>Lined, Dot grid, Grid, Cornell</b> or <b>Blank</b>.</span></div><div><b>3</b><span>Tap <b>+ Add a copy to my planner</b> and give it a name, like “Book club notes”.</span></div><div><b>4</b><span>Tap <b>+ Add a page</b> whenever you need more room.</span></div></div>
+    <div class="tip"><b>What's Cornell paper?</b> A way of taking notes with questions down the left, your notes on the right and a short summary at the bottom. Brilliant for courses, meetings and books.</div>
+    <p style="margin-top:14px">Your notebooks are saved and moved just like any other copy, and they're listed under <b>My notes</b> on the templates page.</p></div>
+    <div style="display:grid;gap:16px"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/tpl-hub-notes.jpg" alt="The Notes, Custom sections and Journal cards" loading="lazy"></div><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/tpl-notes.jpg" alt="Cornell notes for a book club" loading="lazy"></div></div></div>
+</div></section>
+
+<section class="part" id="sections"><div class="wrap">
+  <span class="kick"><i>❏</i>Custom sections</span>
+  <h2>Make a section for anything</h2>
+  <p class="intro">The kids, a side hustle, a course, the house renovation. Give it a name and a pretty cover, and add as many pages as you like.</p>
+  <div class="step c2"><div class="txt">
+    <div class="howto"><div><b>1</b><span>Tap <span class="nw"><b>+</b> <span class="ki"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span></span>, then <b>Bonus templates</b>, and tap <b>Open my sections</b>.</span></div><div><b>2</b><span>Type a name next to a number on the left. You start with eight, and <b>+ Add a section</b> gives you more.</span></div><div><b>3</b><span>Choose a <b>cover</b> (there are five designs) and the <b>paper</b> you want inside.</span></div><div><b>4</b><span>Tap <b>Open section</b> and start writing.</span></div></div></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/tpl-sections.jpg" alt="My sections, with a named list on the left and a cover for Side hustle" loading="lazy"></div></div>
+  <div class="step flip c3"><div class="txt"><h3>Inside a section</h3>
+    <ul><li>Give each page a <b>title</b>. Your titles become tabs across the top, so you can jump straight to any page.</li><li>Tap <b>+ Add a page</b> for a fresh one, and the arrows to flip between pages.</li><li><b>‹ All sections</b> takes you back to your list.</li></ul>
+    <div class="tip"><b>Journal too:</b> next to Custom sections there's a <b>Journal</b> card, with today's entry and every entry you've written in one place.</div></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/img/tpl-secpage.jpg" alt="A section called Side hustle with page tabs for Product ideas and Launch plan" loading="lazy"></div></div>
 </div></section>
 
 <section class="part" id="phone"><div class="wrap">
@@ -284,4 +355,5 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
 </div></footer>
 <a href="#" class="totop" id="totop" aria-label="Back to the top">↑<span>Top</span></a>
 <script>(function(){var b=document.getElementById('totop');function f(){b.classList.toggle('show',scrollY>700)}addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script>
+<script>(function(){var L=[].slice.call(document.querySelectorAll('.side a[href^="#"]:not(.sbrand)'));var S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});function f(){var y=scrollY+innerHeight*.3,k=-1;S.forEach(function(s,i){if(s&&s.offsetTop<=y)k=i});L.forEach(function(a,i){a.classList.toggle('on',i===k)})}addEventListener('scroll',f,{passive:true});f()})();</script>
 </body></html>

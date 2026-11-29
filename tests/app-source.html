@@ -3611,7 +3611,7 @@ document.addEventListener('input', e=>{ const t=e.target.closest&&e.target.close
 document.addEventListener('focusin', e=>{ const t=e.target.closest&&e.target.closest('[data-secfocus]'); if(!t) return; const n=+t.dataset.secfocus; if(n!==secSel){ secSel=n; document.querySelectorAll('.secrow').forEach((r,i)=>r.classList.toggle('on',i+1===n)); const c=document.querySelector('.secright'); if(c){ const x=secList()[n-1]; c.querySelector('.seccover').outerHTML=secCover(n,x,Math.max(1,list('sec'+n,'pp',0).length)); const sel=c.querySelector('select'); sel.dataset.f=`list.${n-1}.paper`; sel.value=x.paper||'lined'; c.querySelector('a.big').setAttribute('href',`#sec-${n}-1`); } } });
 document.addEventListener('click', e=>{ const g=e.target.closest('[data-nbgo]'); if(!g) return; e.preventDefault(); const el=document.getElementById(g.dataset.nbgo); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); });
 document.addEventListener('click', e=>{
-  const c=e.target.closest('[data-copytpl]'); if(c){ const id=c.dataset.copytpl, pid='p'+Date.now().toString(36); const b=listSnap('pages','list'); const fm=curDay().getMonth();
+  const c=e.target.closest('[data-copytpl]'); if(c){ const id=c.dataset.copytpl, pid='p'+Date.now().toString(36); const b=listSnap('pages','list'); const cd=curDay(), fm=cd.getFullYear()<YEAR?0:cd.getFullYear()>YEAR?11:cd.getMonth();
     list('pages','list').push({id:pid,tpl:id,title:tplName(id),loc:'m'+(fm+1)}); saveList('pages','list',b);
     const src=docs['tpl-'+id]; if(src){ docs['pg-'+pid]=JSON.parse(JSON.stringify(src)); delete docs['pg-'+pid]._at; queue('pg-'+pid, flat(docs['pg-'+pid])); }
     location.hash='page-'+pid; return; }
