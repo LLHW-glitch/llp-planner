@@ -257,7 +257,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] **Subscriber email** for the 24-hour preview, sent from Shopify Messaging on Mon 30 Nov (draft in chat 29 Nov). Christina sends it herself.
 - [x] Unused `app_config` table removed (29 Nov).
 - [x] Vercel upgraded to Pro by Christina (29 Nov).
-- [ ] **Sign-in email capacity** (Resend confirmed on Free 29 Nov; Pro is $20/month for 50,000 a month, no daily limit): Supabase auth emails capped at 30 an hour (SMTP rate limit); Resend's free plan allows 100 a day / 3,000 a month. Raise the Supabase limit and check the Resend plan before launch day.
+- [x] Supabase sign-in email limit raised from 30 to 200 an hour (29 Nov, Christina approved). Resend stays on Free for now (Christina's choice): 100 a day, upgrade when daily sends get near 100. Original note: Supabase auth emails capped at 30 an hour (SMTP rate limit); Resend's free plan allows 100 a day / 3,000 a month. Raise the Supabase limit and check the Resend plan before launch day.
 - [ ] Optional: turn on leaked password protection in Supabase Auth (available now on Pro).
 - [ ] Optional: refresh the guide's daily page screenshot (it still shows the old reminders box) and fix two tiny tablet overflows (meal planner + button, travel accommodation table).
 
@@ -265,7 +265,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov.
 - [ ] Product page badges under Add to cart say "Instant download / Fully hyperlinked / Goodnotes, Notability & more" (PDF planner features). Change or hide them for the Online Planner.
 
-- [ ] Suggested (waiting for Christina's yes): put the access code in the order email's "Open my planner" link (?code=...) so it is filled in after sign-in. 29 Nov test: email arrived (not spam) with code; the button goes to sign-in first, by design. Test code not redeemed yet because her account already had a planner.
+- Decided 29 Nov: no code in the email link; customers copy and paste the code. 29 Nov test: email arrived (not spam) with code; the button goes to sign-in first, by design. Test code not redeemed yet because her account already had a planner.
 - Email setup recommended 29 Nov: keep Shopify Messaging for newsletters (10,000 free a month, then $1 per 1,000) and Resend for planner sign-in emails (upgrade to Pro $20/month for launch, 100 a day on Free). Flodesk Email plan ($46/month, $38 annual, unlimited) worth a look in January for freebie funnels. Not SMTP2GO (switching the day before launch, smaller free tier).
 
 ## Later
