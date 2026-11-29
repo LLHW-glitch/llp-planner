@@ -151,6 +151,14 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - `?try` = 24-hour subscriber preview: opens at the setup builder, pink pill at the bottom with a countdown and "Get my planner" (links to /products/2027-online-planner). Nothing saved (no Supabase connection), download, restore and printing blocked. Ends Tue 1 Dec 9am UK (`TRIAL_END` in the app), then a "Your free preview has ended" card covers the planner. Link: https://app.liveloveplanners.com/?try
 - Screenshots can't be blocked in any web page. Nothing she types is kept, which is the real protection.
 
+### v83 (29 Nov)
+- Water on the balanced day page and the wellness tracker is now teardrops you fill in.
+- Dark mode is darker: panels #131313, background #0a0a0a.
+- Habits can be added again. The settings page scrolls, so the "page is full" check was hiding every + Add button there. Scrolling pages are now skipped by that check.
+- Phone: the balanced day Meals box no longer runs off the edge.
+- Preview pill: "Get my planner" is pink so it shows in dark mode.
+- Guide: small icon next to every button it mentions (picture, settings, calendar, +, undo, share, menu), Mac shortcut linked directly (iCloud link 085790ce...), and a little drawing on each "The little things" card.
+
 ### Behind the scenes
 - Supabase: tables, row level security, `apply_patch`, `redeem_code`, history table, storage for images, PDF job queue (for the parked PDF product).
 - Resend set up (API key `LLP Planner`, sending only). Supabase auth emails use custom SMTP through Resend, 30 emails an hour.
