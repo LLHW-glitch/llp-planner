@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 12:10
+Last updated: 30 Nov 12:15
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -309,6 +309,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ### v110 (30 Nov)
 - Changed v109 per Christina: the fade runs down each day's whole column (top stronger, bottom faint), so a filled slot takes its shade from where it sits in the day. Top 3 boxes use the top shade. Empty slots stay white.
+
+### v111 (30 Nov)
+- Rainbow week schedule fade, final version per Christina's screenshot: each run of back-to-back filled slots in a day is one block that fades from almost white at the top to the day colour (same as the day heading) at the bottom. A single slot fades within itself. Blocks rejoin after you leave a slot. Top 3 filled boxes use a soft day colour.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
