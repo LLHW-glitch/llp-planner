@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get your planner code | Live Love Planners</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2430;--text:#3a3236;--muted:#8a7c83;--pink:#d9718f;--pinkd:#b0506f;--soft:#fdf1f5;--line:#f1dde4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Figtree,system-ui,sans-serif;color:var(--text);background:linear-gradient(150deg,#fde7ef 0%,#efe6fd 55%,#e3f1fb 100%);display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{width:min(480px,100%);background:#fff;border-radius:26px;box-shadow:0 30px 70px rgba(59,36,48,.16);padding:34px 28px 28px}
+.brand{text-align:center;font-family:Forum,Georgia,serif;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--pinkd);margin:0 0 18px}
+h1{font-family:Forum,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;color:var(--ink);margin:0 0 8px;text-align:center}
+.sub{text-align:center;margin:0 0 22px;line-height:1.55;font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px;color:var(--ink)}
+input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;outline:none;background:#fff}
+input:focus{border-color:var(--pink)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+button,.btn{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:700 16px Figtree,sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px rgba(217,113,143,.3)}
+button[disabled]{opacity:.6;cursor:wait}
+.err{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fdecef;color:#a3324f;font-size:14px;line-height:1.45;display:none}
+.code{margin:18px 0 6px;padding:16px;border-radius:16px;background:var(--soft);border:1.5px dashed #eab3c4;text-align:center}
+.code b{display:block;font-size:24px;letter-spacing:.08em;color:var(--ink);user-select:all;-webkit-user-select:all}
+.code small{display:block;margin-top:6px;color:var(--muted)}
+.copy{margin-top:10px;width:auto;display:inline-block;padding:8px 16px;font-size:13px;box-shadow:none;background:#fff;color:var(--pinkd);border:1.5px solid var(--pink)}
+ol{margin:18px 0 0;padding-left:20px;line-height:1.6;font-size:14.5px}
+.foot{text-align:center;font-size:12.5px;color:var(--muted);margin:18px 0 0}
+.foot a{color:var(--pinkd)}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="brand">Live Love Planners</p>
+  <section id="ask">
+    <h1>Get your planner code</h1>
+    <p class="sub">Thanks so much for your order! Pop in your Etsy order number and email and your access code appears straight away.</p>
+    <form id="f" novalidate>
+      <label for="order">Etsy order number</label>
+      <input id="order" inputmode="numeric" autocomplete="off" placeholder="e.g. 3456789012" required>
+      <p class="hint">On Etsy go to You, then Purchases and reviews. It's the long number on your order.</p>
+      <label for="email">Your email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="The email on your Etsy account" required>
+      <p class="hint">You'll use this email to sign in to your planner.</p>
+      <button id="go" type="submit">Get my code</button>
+      <p class="err" id="err"></p>
+    </form>
+  </section>
+  <section id="done" hidden>
+    <h1>You're all set</h1>
+    <p class="sub">Here's your access code. Keep it somewhere safe.</p>
+    <div id="codes"></div>
+    <ol>
+      <li>Tap <b>Open my planner</b> below.</li>
+      <li>Type <b id="em"></b>, your code, then choose a password.</li>
+      <li>Pick your colour and pages, and you're planning.</li>
+    </ol>
+    <a class="btn" href="https://app.liveloveplanners.com/" target="_blank" rel="noopener">Open my planner</a>
+    <p class="foot">New to it? <a href="https://app.liveloveplanners.com/guide/" target="_blank" rel="noopener">Here's the quick guide</a></p>
+  </section>
+  <p class="foot">Stuck? Message me on Etsy and I'll sort it for you. Christina x</p>
+</main>
+<script>
+const FN='https://hanqpldjcegadyrrxzvw.supabase.co/functions/v1/etsy-claim';
+const $=id=>document.getElementById(id);
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault(); const err=$('err'); err.style.display='none';
+  const order=$('order').value.trim(), email=$('email').value.trim();
+  if(!order||!/^\S+@\S+\.\S+$/.test(email)){ err.textContent='Please check your order number and email.'; err.style.display='block'; return; }
+  const b=$('go'); b.disabled=true; b.textContent='Checking your order...';
+  try{
+    const r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({order,email})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.codes){ throw new Error(j.message||'Something went wrong. Please message me on Etsy.'); }
+    $('codes').innerHTML=j.codes.map((c,i)=>`<div class="code"><b>${c}</b>${j.codes.length>1?`<small>Planner ${i+1} of ${j.codes.length}</small>`:''}<button class="copy" type="button" data-c="${c}">Copy code</button></div>`).join('');
+    $('em').textContent=j.email; $('ask').hidden=true; $('done').hidden=false;
+  }catch(x){ err.textContent=x.message; err.style.display='block'; }
+  finally{ b.disabled=false; b.textContent='Get my code'; }
+});
+document.addEventListener('click',e=>{ const c=e.target.closest('.copy'); if(!c) return; navigator.clipboard&&navigator.clipboard.writeText(c.dataset.c).then(()=>{ c.textContent='Copied'; setTimeout(()=>c.textContent='Copy code',1500); }); });
+</script>
+</body>
+</html>
