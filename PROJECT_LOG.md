@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 29 Nov 2026 (23:50)
+Last updated: 30 Nov 08:35
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -286,7 +286,8 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
-- [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov.
+- [ ] Local currencies: show prices in each visitor's own currency (Shopify Markets), asked 29 Nov. 30 Nov 08:30 check: not started. The Shopify connector is signed in to a different store (Her Sunday Society), not Live Love Planners (uxu71y-mr), and Chrome wasn't connected. Nothing was changed. Do it via the admin in Chrome, or switch the connector's store.
+- [x] Order #1013's code was redeemed at 23:40 on 29 Nov, so the sign-up-with-code flow works end to end. LLPLAUNCHTEST can be deleted once Christina OKs it.
 - [ ] Product page badges under Add to cart say "Instant download / Fully hyperlinked / Goodnotes, Notability & more" (PDF planner features). Change or hide them for the Online Planner.
 
 - Decided 29 Nov: no code in the email link; customers copy and paste the code. 29 Nov test: email arrived (not spam) with code; the button goes to sign-in first, by design. Test code not redeemed yet because her account already had a planner.
