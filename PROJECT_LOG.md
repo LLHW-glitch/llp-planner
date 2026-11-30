@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 2026, v117
+Last updated: 30 Nov 2026, v117 (planner) / budget v1 (branch budget-system)
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -372,3 +372,30 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 30 Nov 19:00: Etsy listing in progress. Christina chose the claim page. Edge functions etsy-auth (one-time OAuth, tokens in private table public.etsy_auth) and etsy-claim (checks the Etsy receipt includes the Online Planner, matches the buyer email when Etsy provides it, codes = LLP27 + HMAC(ETSY_SHARED_SECRET, 'etsy-<receipt>-<n>'), saved in access_codes with shopify_order_id 'etsy:<receipt>'). Claim page at app.liveloveplanners.com/etsy. Delivery PDF and listing copy in etsy/. WAITING ON: Christina to create an Etsy app (redirect URI https://hanqpldjcegadyrrxzvw.supabase.co/functions/v1/etsy-auth) and paste ETSY_KEYSTRING and ETSY_SHARED_SECRET into Supabase Edge Function secrets, then open .../etsy-auth?start=1 to connect.
 - 30 Nov 20:00: Etsy work PARKED by Christina part way through creating the Etsy developer app (form filled: Seller Tools, just myself, not commercial, read sales data). Next: approval, callback URL, secrets, connect, test, draft listing.
 - 30 Nov 20:00: Christina's next project is an online Budget Planner system (first of a range of online systems, aimed to take off in January), to be built in a new chat. Handover written: BUDGET_SYSTEM_HANDOVER.md, starter prompt BUDGET_SYSTEM_PROMPT.md, screenshots in design-reference/.
+
+---
+
+# Online Budget Planner (started 30 Nov 2026, branch `budget-system`)
+
+## Decisions Christina made (30 Nov)
+- Two products, one app: **Budget Planner 2027** (dated) £12 / $12, and **Budget Planner, undated** (use every year) £17 / $17. Undated includes the dated 2027 pages.
+- Same login as the 2027 Online Planner: one Live Love Planners account, each product unlocks inside it.
+- Lives at **app.liveloveplanners.com/budget** (same Vercel project, planner customers already signed in).
+
+## Built so far (budget v1, preview only, nothing live)
+- Shared core for every future system: `app/core/llp-core.css` (the planner's CSS, copied, planner untouched) and `app/core/llp-core.js` (store, field-by-field saving with a swappable adapter, undo/redo, colours, shell, tables, donut, jars, builder helpers).
+- `app/budget/index.html` (copy kept as `index-v1.html`): dashboard, monthly budget (12 months per year, kept), year at a glance, bills, savings goals, sinking funds, debt payoff (snowball/avalanche), subscriptions, paycheck budget, no spend, Start here, settings, 6-step setup builder with live page previews.
+- Set once, fills every month: regular pay, regular bills (monthly / every 3 months / yearly) and subscriptions. Each month keeps its own amounts and paid ticks.
+- Everything links: savings rows fill goal/fund jars, debt rows come off debts and move the debt-free date, spending categories (with line icons and a monthly plan) feed the spending plan bars, dashboard and year page add it all up.
+- Undated: pick a start month; years stack. `?edition=2027` previews the dated version.
+- Preview: `/budget/?demo` (setup builder) and `/budget/?demo&sample` (Emma, Jan and Feb 2027 filled). Saves in the browser only for now.
+- Screenshots: local server on app/, Playwright with system Chrome and @fontsource fonts (Google Fonts blocked in the sandbox). Script lived in the chat scratchpad (`tools/shoot.js`).
+
+## Budget to do
+- [ ] Christina reviews screenshots and the flow.
+- [ ] Database (ask first, live project): add `product` to `entitlements`, `access_codes` and `planner_docs` (default 'planner-2027'), products `budget-2027` and `budget-undated`; budget docs saved per product. Then the Supabase adapter in the core + sign-in screen (reuse claim-code with a product).
+- [ ] Shopify: two products; `shopify-order` and the order email pick the product from the title ("Budget Planner"), code prefix e.g. LLPB-.
+- [ ] `?try` 24-hour preview for the budget, visitor tracking.
+- [ ] Desktop month page: long months scroll inside each column; consider the planner's row-fitting so it fits without scrolling.
+- [ ] Phone/tablet sweep of every page, dark mode (Afterdark) check, iPhone SE.
+- [ ] Later: investments, Christmas, wedding, challenges, stickers/photos, offline download, Etsy, bring budget pages across from the planner, Planner + Budget bundle.
