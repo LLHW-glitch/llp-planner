@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 2026, v115
+Last updated: 30 Nov 2026, v116, launch emails sent
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -357,3 +357,5 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - v114 (30 Nov): The daily swap box (Food & water / Exercise / Spending) is now on both daily layouts. On Productivity day it sits above Notes. The Settings label is now 'Daily swap box' and the guide is updated. Default colour is now Rainbow instead of Linen. Existing users keep the colour they chose.
 - 30 Nov 12:4x: Launch emails set up, not sent. Personal email 'I wanted you to see this' (draft 82279091) goes to segment 'Planner launch - replied to me' (tag planner-replied, 15 people). Main email 'I made something for you (and it's free to try)' (draft 82328985) goes to 'Planner launch - everyone except replied' (2,534). The two lists don't overlap. A duplicate segment 'Planner launch - replied to me (2)' was created by mistake and can be deleted. Christina sends both herself.
 - v115 (30 Nov): New Q4 '26 quarter page (#quarter-0) for December 2026. It has a focus, a 2026 review, 'what I'm taking into 2027', 3 goals, and December cards for the month, finances (budget totals) and vision board, with links to the calendar, reflection, habits and wellness. It's reachable from the Q4 '26 pill on December 2026 pages, the Year page, the Quarter tab while in December, and Q1's back arrow.
+- v116 (30 Nov): Visitor tracking for ?try and ?demo. Supabase table public.trial_events (insert-only for anon, nothing readable from the browser) logs visitor (random id per browser, localStorage llp-vid), cid (Shopify customer id from the email link ?c=, kept in llp-cid), src (try/demo plus utm source and campaign), event (open, page, buy = clicked a link to the product page), page (hash) and device (phone, tablet or desktop). Normal buyer mode logs nothing. One test row has visitor 'claude-test-0001' and event 'test'; leave it out of reports.
+- 30 Nov 12:50: BOTH LAUNCH EMAILS SENT (Christina said go). The personal one went to 15 people, the main one to 2,535 (Shopify smart delivery is on). The try links now carry &amp;c={{ customer.id }} so each trial can be matched to a subscriber.
