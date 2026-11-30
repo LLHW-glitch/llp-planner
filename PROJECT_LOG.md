@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 11:55
+Last updated: 30 Nov 12:05
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -303,6 +303,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Launch email v7 images (em7-*.jpg): everything rendered at 3x with zoomed-in planner crops, real sticker book in the sticker card. HTML in shopify/launch-email-everyone.html points to em7. Pasted into the Shopify draft 30 Nov 11:45 and test sent to both addresses.
 
 - 30 Nov 11:55: email banner now uses Christina's own iPad week-schedule mockup, filled with a sample week and stickers (em8-banner.jpg, source scratch em3/usched.html); price block tablet shows her week-list screenshot (em8-price.jpg). Draft updated, test sent.
+
+### v109 (30 Nov)
+- Rainbow theme, week schedule: any cell with something typed in (time slots and top 3) fills with a faint left-to-right gradient of that day's colour, live as you type.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
