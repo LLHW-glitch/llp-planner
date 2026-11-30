@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 11:40
+Last updated: 30 Nov 11:45
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -300,7 +300,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Daily spending is added to that month's budget "Spending" (money(m) includes daySpend). The budget page shows "£X logged on your daily pages, included in your total".
 - Search opens with "Pick up where you left off": the last 5 pages opened on this device (localStorage `llp27-recent`).
 - Guide: new "Track what matters to you each day" and "Pick up where you left off" sections with screenshots (box-food/exercise/spending, budget-daily, search-recent).
-- Launch email v7 images (em7-*.jpg): everything rendered at 3x with zoomed-in planner crops, real sticker book in the sticker card. HTML in shopify/launch-email-everyone.html points to em7. NOT yet pasted into the Shopify draft (Chrome disconnected 30 Nov ~11:35); draft still has the v6 images.
+- Launch email v7 images (em7-*.jpg): everything rendered at 3x with zoomed-in planner crops, real sticker book in the sticker card. HTML in shopify/launch-email-everyone.html points to em7. Pasted into the Shopify draft 30 Nov 11:45 and test sent to both addresses.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
