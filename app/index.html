@@ -2023,7 +2023,8 @@ input,select,textarea{min-width:0}
 .d2tot span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.d2tot b{font-size:16px;color:var(--accent)}.d2tot small{font-size:12px;color:var(--muted)}.d2tot small a{color:var(--accent)}
 .d2from{display:block;font-size:12.5px;color:var(--accent);background:var(--fill);border:1px solid var(--rule);border-radius:10px;padding:6px 10px;margin:0 0 8px;text-decoration:none}
 .search .srec h4{margin:4px 4px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-:root[data-tone="rainbow"] .wsg .has,:root[data-tone="rainbow"] .wsg .p3.has{background:linear-gradient(90deg,color-mix(in srgb,var(--dc,var(--line)) 22%,#fff),color-mix(in srgb,var(--dl,var(--light)) 55%,#fff))!important}
+:root[data-tone="rainbow"] .wsg .p3.has{background:color-mix(in srgb,var(--dc,var(--line)) 24%,#fff)!important}
+:root[data-tone="rainbow"] .wsg .hr.has{background-image:linear-gradient(to bottom,color-mix(in srgb,var(--dc,var(--line)) 26%,#fff),color-mix(in srgb,var(--dl,var(--light)) 35%,#fff));background-size:100% calc(var(--rn) * 100%);background-position:0 calc(var(--ri) / (var(--rn) - 1) * 100%);background-repeat:no-repeat}
 </style>
 
 <div class="app">
@@ -2337,7 +2338,7 @@ function vWSched(ws){
   let g=`<div class="wsg" style="grid-template-rows:auto repeat(${hours.length+3},minmax(0,1fr))"><div></div>${days.map((d,di)=>`<a class="wh${sameDay(d,t)?' today':''}"${RBDAY(di)} href="#day-${key(d)}"><span>${DAYS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b></a>`).join('')}`;
   days.forEach(d=>list('d'+key(d),'pri',3));
   [0,1,2].forEach(i=>{ g+=(i===0?`<div class="tl p3l" style="grid-row:span 3"><span>Top 3</span></div>`:'')+days.map(d=>{ const k='d'+key(d), on=getPath(doc(k),`pri.${i}.c`)===true, di=days.indexOf(d), hv=String(getPath(doc(k),`pri.${i}.t`)||'').trim(); return `<div class="p3${i===2?' last':''}${on?' done':''}${hv?' has':''}"${RBDAY(di)}>${chk(k,`pri.${i}.c`,false,'Done')}<input class="cellin" data-k="${k}" data-f="pri.${i}.t" value="${esc(getPath(doc(k),`pri.${i}.t`))}" aria-label="${DAYS[d.getDay()]} priority ${i+1}"></div>`; }).join(''); });
-  hours.forEach(tm=>{ g+=`<div class="tl">${label12(tm)}</div>${days.map(d=>{ const k='d'+key(d), f='sched.t'+hm(tm), dn=getPath(doc(k),'schedc.t'+hm(tm))===true, di=days.indexOf(d), hv=String(getPath(doc(k),f)||'').trim(); return `<div class="${dn?'done':''}${hv?' has':''}"${RBDAY(di)}><input class="cellin" data-k="${k}" data-f="${f}" value="${esc(getPath(doc(k),f))}" aria-label="${DAYS[d.getDay()]} ${label12(tm)}"></div>`; }).join('')}`; });
+  hours.forEach((tm,ri)=>{ g+=`<div class="tl">${label12(tm)}</div>${days.map(d=>{ const k='d'+key(d), f='sched.t'+hm(tm), dn=getPath(doc(k),'schedc.t'+hm(tm))===true, di=days.indexOf(d), hv=String(getPath(doc(k),f)||'').trim(); return `<div class="${dn?'done':''}${hv?' has':''} hr"${RBDAY(di).replace(/"$/,`;--ri:${ri};--rn:${hours.length}"`)}><input class="cellin" data-k="${k}" data-f="${f}" value="${esc(getPath(doc(k),f))}" aria-label="${DAYS[d.getDay()]} ${label12(tm)}"></div>`; }).join('')}`; });
   return head+g+'</div>';
 }
 function habitTable(k,ws){

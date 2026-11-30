@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 12:05
+Last updated: 30 Nov 12:10
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -306,6 +306,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ### v109 (30 Nov)
 - Rainbow theme, week schedule: any cell with something typed in (time slots and top 3) fills with a faint left-to-right gradient of that day's colour, live as you type.
+
+### v110 (30 Nov)
+- Changed v109 per Christina: the fade runs down each day's whole column (top stronger, bottom faint), so a filled slot takes its shade from where it sits in the day. Top 3 boxes use the top shade. Empty slots stay white.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
