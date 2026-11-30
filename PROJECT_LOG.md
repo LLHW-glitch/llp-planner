@@ -352,3 +352,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 - v112 (30 Nov): Rainbow week schedule. Only typed slots are coloured, in that day's colour. The shade follows the time of day: faint at 6am, strongest at 8pm. Empty slots stay white. Replaces the v109 to v111 attempts.
 - v113 (30 Nov): Week schedule colours now stop at the day's header colour at 8pm, so they never go darker than it. v112 went too dark.
+- 30 Nov: Personal version of the launch email for people who replied to her (shopify/launch-email-replied.html). Same as the main email, with a personal note at the top. Plan to avoid double sends: tag repliers 'planner-replied'; send this email to that tag; main launch segment excludes it. Waiting on her list of who replied.
