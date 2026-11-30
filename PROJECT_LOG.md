@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 2026, v113
+Last updated: 30 Nov 2026, v114
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -354,3 +354,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - v113 (30 Nov): Week schedule colours now stop at the day's header colour at 8pm, so they never go darker than it. v112 went too dark.
 - 30 Nov: Personal version of the launch email for people who replied to her (shopify/launch-email-replied.html). Same as the main email, with a personal note at the top. Plan to avoid double sends: tag repliers 'planner-replied'; send this email to that tag; main launch segment excludes it. Waiting on her list of who replied.
 - 30 Nov 12:2x: Test of the personal version sent to her two addresses. The Shopify Messaging draft 82279091 now holds the personal version (subject 'I wanted you to see this'). The main launch email is saved in shopify/launch-email-everyone.html and needs pasting into a new draft before the main send.
+- v114 (30 Nov): The daily swap box (Food & water / Exercise / Spending) is now on both daily layouts. On Productivity day it sits above Notes. The Settings label is now 'Daily swap box' and the guide is updated. Default colour is now Rainbow instead of Linen. Existing users keep the colour they chose.
