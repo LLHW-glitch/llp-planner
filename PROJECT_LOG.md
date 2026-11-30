@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 09:40
+Last updated: 30 Nov 11:00
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -283,6 +283,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ## Launch email
 - Draft "My 2027 planner is here (try it free today)" saved in Shopify Messaging (Code your own). Restyled 29 Nov 23:30 to match the pink order email (Christina prefers that look): pink frame, no headline (a "planner is ready" heading confused non-buyers, removed), hero with a "try it FREE for 24 hours" sticker (email-hero-free2.jpg, says "FREE for 24 hours"), love-list card, 3 phones, dashed "Try it free" box, £17/£37 line, signature. Source `shopify/launch-email-everyone.html` (old plain version kept as `launch-email-everyone-plain.html`). Test sent to hoyte_20@yahoo.co.uk 29 Nov 23:30. Not scheduled; no segment chosen. Thank-you version for feedback repliers still to build.
+
+
+- 30 Nov: launch email moved to Canva for design (design DAHcYcS_y_c, "2027 Online Planner launch email (full length)"). Christina edited the top half herself. Bottom half redesigned twice; v4 is in Canva: hero "Your whole 2027 in one place" (iPad + phone, Rainbow), original calendar and sticker cards, 16:9 "Make it yours" banner, price block with week page + pink £17 heart, dark feature bands, buttons "Get my planner" / "Try it free first". Images in app/guide/img/em4-*.jpg (em3-* is the superseded version). Shopify HTML still needs rebuilding from the approved Canva design before sending.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
