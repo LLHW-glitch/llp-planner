@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 2026, v116, launch emails sent
+Last updated: 30 Nov 2026, v117
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -359,3 +359,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - v115 (30 Nov): New Q4 '26 quarter page (#quarter-0) for December 2026. It has a focus, a 2026 review, 'what I'm taking into 2027', 3 goals, and December cards for the month, finances (budget totals) and vision board, with links to the calendar, reflection, habits and wellness. It's reachable from the Q4 '26 pill on December 2026 pages, the Year page, the Quarter tab while in December, and Q1's back arrow.
 - v116 (30 Nov): Visitor tracking for ?try and ?demo. Supabase table public.trial_events (insert-only for anon, nothing readable from the browser) logs visitor (random id per browser, localStorage llp-vid), cid (Shopify customer id from the email link ?c=, kept in llp-cid), src (try/demo plus utm source and campaign), event (open, page, buy = clicked a link to the product page), page (hash) and device (phone, tablet or desktop). Normal buyer mode logs nothing. One test row has visitor 'claude-test-0001' and event 'test'; leave it out of reports.
 - 30 Nov 12:50: BOTH LAUNCH EMAILS SENT (Christina said go). The personal one went to 15 people, the main one to 2,535 (Shopify smart delivery is on). The try links now carry &amp;c={{ customer.id }} so each trial can be matched to a subscriber.
+- v117 (30 Nov): Saved-copy loophole closed. The free preview (?try/?demo) only runs on app.liveloveplanners.com, *.vercel.app or localhost; a saved copy (file://) shows 'This preview only works online'. If the planner can't reach Supabase it shows a 'Can't connect' screen with Try again, instead of falling back to a usable local planner. The old 'saved in this browser only' fallback is gone. Buyers' downloaded offline copies (LLP_OFFLINE) still work. Note: someone who edits the code could still get round it; this stops casual saving.
+- v117: Guide link added. Settings has a 'How to use my planner' pill, and the dashboard shows a 'New here? See how everything works' note until it's closed (settings.guideSeen).
+- Testing note: file:// tests of ?demo now show the block screen. Test by routing https://app.liveloveplanners.com/** to the local file in Playwright (see em3/t117.js).

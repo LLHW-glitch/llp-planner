@@ -449,6 +449,7 @@ input[data-date]{cursor:pointer}
 
 /* dashboard v3 */
 .dhead{flex:none;margin-bottom:12px}
+.gnote{display:inline-flex;align-items:center;gap:10px;margin:8px 0 0;padding:5px 6px 5px 14px;border-radius:999px;background:var(--fill);border:1px solid var(--rule);font-size:13px}.gnote a{color:var(--accent,var(--ink));font-weight:600;text-decoration:none}.gnote button{border:0;background:none;font-size:16px;line-height:1;color:var(--muted);cursor:pointer;padding:0 6px}
 .dhead h1{font-family:var(--display);font-weight:400;font-size:32px;margin:0;line-height:1.1}
 .dsub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 2px;font-weight:600}
 .dsub2{color:var(--muted);margin:2px 0 0;font-size:13.5px}
@@ -2629,7 +2630,7 @@ function vDash(){
   const recs=recurOn(d).map(r=>({rec:r, t:r.time?tmins(r.time):-1, v:r.t, done:getPath(doc(dk),'rc.'+r.id)===true}));
   const agendaItems=[...recs,...sched].sort((a,b)=>a.t-b.t);
   const items=pri.filter(x=>x.t).length+agendaItems.length, done=pri.filter(x=>x.t&&x.c).length+agendaItems.filter(x=>x.done).length, left=items-done;
-  const head=`<div class="dhead"><div><p class="dsub">${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</p><h1>${hello}${s.name?', '+esc(s.name):''}</h1><p class="dsub2">${items?(left?`You have ${left} thing${left>1?'s':''} left today.`:'Everything for today is done.'):'Add your top 3 and schedule to see your day here.'}</p></div></div>`;
+  const head=`<div class="dhead"><div><p class="dsub">${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</p><h1>${hello}${s.name?', '+esc(s.name):''}</h1><p class="dsub2">${items?(left?`You have ${left} thing${left>1?'s':''} left today.`:'Everything for today is done.'):'Add your top 3 and schedule to see your day here.'}</p>${s.guideSeen?'':`<p class="gnote">New here? <a href="https://app.liveloveplanners.com/guide/" target="_blank" rel="noopener">See how everything works ›</a><button type="button" data-set="settings|guideSeen|1" aria-label="Hide this">×</button></p>`}</div></div>`;
   // agenda
   const chips=pri.map((x,i)=>`<label class="pchip${x.c?' done':''}">${chk(dk,`pri.${i}.c`,true,'Done',true)}<span>${i+1}. </span>${x.t?esc(x.t):'<em>Add a priority</em>'}</label>`).join('');
   const agenda=`<div class="card" style="grid-column:1;grid-row:1"><h2>Today's agenda <a class="more" href="#day-${key(d)}">Daily page ›</a></h2>
@@ -3752,7 +3753,7 @@ function vSetup(){
   const hours=Array.from({length:24},(_,i)=>i);
   const sic=p=>`<span class="sic"><svg viewBox="0 0 24 24">${p}</svg></span>`;
   const card=(icon,title,sub,body)=>`<section class="stcard"><h3>${sic(icon)}<span>${title}${sub?`<small>${sub}</small>`:''}</span></h3>${body}</section>`;
-  const head=`<div class="ph"><h1>Make it yours</h1><span class="sub">Change these any time. Your pages update straight away and nothing you've written is lost.</span><div class="nav"><a class="pill" href="#builder-1">Use the step by step setup</a><a class="pill solid" href="#year">Go to my planner</a></div></div>`;
+  const head=`<div class="ph"><h1>Make it yours</h1><span class="sub">Change these any time. Your pages update straight away and nothing you've written is lost.</span><div class="nav"><a class="pill" href="https://app.liveloveplanners.com/guide/" target="_blank" rel="noopener">How to use my planner</a><a class="pill" href="#builder-1">Use the step by step setup</a><a class="pill solid" href="#year">Go to my planner</a></div></div>`;
   const tog=(f,on,label)=>`<label class="tog"><input type="checkbox" class="chk" data-k="settings" data-f="${f}" ${on?'checked':''} data-rr> ${label}</label>`;
   const c1=`<div class="col scroll setc">
     ${card('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>','You and your colours','',`<div class="field"><label for="s-name">Your name</label><input type="text" id="s-name" data-k="settings" data-f="name" value="${esc(s.name)}" placeholder="Shown at the top of your planner"></div>
@@ -4191,10 +4192,19 @@ window.llpSignOut=async()=>{
   try{ Object.keys(localStorage).filter(k=>k.startsWith('sb-')||(SBUID&&k.startsWith('llp27:'+SBUID+':'))).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   location.replace(location.origin+location.pathname);
 };
+const LIVEHOST=/^(app\.liveloveplanners\.com|[a-z0-9-]+\.vercel\.app|localhost|127\.0\.0\.1)$/.test(location.hostname);
+function noConnect(kind){ const BUY='https://liveloveplanners.com/products/2027-online-planner';
+  const g=gate(kind==='preview'
+    ? `<h2>This preview only works online</h2><p>The free preview opens at app.liveloveplanners.com, so saved copies of it don't work.</p><p><a class="pill solid" href="https://app.liveloveplanners.com/?try">Open the free preview</a></p><p class="gsmall">Want to keep it? <a href="${BUY}" target="_blank" rel="noopener">Get my planner</a></p>`
+    : `<h2>Can't connect to your planner</h2><p>Check you're online, then try again. Everything you've written is saved in your account.</p><p><button class="pill solid" type="button" onclick="location.reload()">Try again</button></p><p class="gsmall">Downloaded your planner to use offline? Open that file instead. Still stuck? Email hello@liveloveplanners.com</p>`);
+  g.classList.add('nocon'); status(kind==='preview'?'Preview not available':'Not connected', true); }
 (async()=>{
   try{
-    if(window.LLP_SUPA){ await supaBoot(); return; }
+    if(window.LLP_SUPA){ try{ await supaBoot(); }catch(e){ console.error(e); noConnect(); } return; }
     if(window.LLP_OFFLINE){ status('Offline copy: changes save on this device'); if(!location.hash) location.hash='dashboard'; return; }
+    /* v117: the free preview only runs on the real site, so a saved copy of it can't be kept and used */
+    if(PREVIEW && !LIVEHOST){ noConnect('preview'); return; }
+    if(!PREVIEW){ noConnect(); return; }
     if(PREVIEW){ if(TRIAL){ trialStart(); status('Preview: nothing is saved', true); if(Date.now()<TRIAL_END && !location.hash) location.hash='builder-1'; return; } if(/[?&]sample\b/.test(location.search)){ try{ seedSample(); }catch(e){ console.error(e); } status('Preview with sample pages: nothing is saved', true); if(!location.hash||/^#builder/.test(location.hash)) location.hash='dashboard'; else rerender(); return; } status('Preview: nothing is saved to an account', true); if(!location.hash) location.hash='builder-1'; return; }
     if(!window.claude || !window.claude.use){ status('Not signed in: saved in this browser only', true); return; }
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
