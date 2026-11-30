@@ -8,17 +8,17 @@
 {%- if bfp and bf_owned == false and template.name != 'cart' and template.name != 'customers/account' and template.name != 'customers/order' -%}
 {%- assign bf_now = bfp.price | times: 0.8 | round -%}
 <script>window.LLP_BF_UNTIL = Date.UTC(2026, 10, 30, 23, 59, 0);</script>
-<style>.llpbf .llpbf__sticker{gap:0;font-family:inherit;font-size:11px;font-weight:700;line-height:1;letter-spacing:.16em;padding-top:2px}.llpbf .llpbf__sticker b{display:block;font-size:30px;font-weight:800;line-height:.85;letter-spacing:-.03em;margin:0 0 4px}@media (max-width:720px){.llpbf .llpbf__sticker{font-size:9.5px}.llpbf .llpbf__sticker b{font-size:24px;margin-bottom:3px}}.llpbf .llpbf__p strong{font-weight:700;color:#3b2430}@media (max-width:720px){.llpbf{align-items:center!important;padding:14px!important}.llpbf .llpbf__card{border-radius:22px!important;max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important}}@media (max-width:720px){.llpbf .llpbf__pic{padding:14px 16px 8px}.llpbf .llpbf__pic>img{max-height:150px;object-fit:cover;object-position:top}.llpbf .llpbf__body{padding:12px 18px 16px}.llpbf .llpbf__tag{margin-bottom:8px;font-size:10px}.llpbf .llpbf__h{font-size:23px;margin-bottom:6px}.llpbf .llpbf__p{font-size:13.5px;line-height:1.45;margin-bottom:8px}.llpbf .llpbf__price{margin-bottom:8px}.llpbf .llpbf__clock{padding:7px 12px;margin-bottom:10px}.llpbf .llpbf__clock b{font-size:17px}.llpbf .llpbf__btn{padding:13px 16px}}@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__pic>img{max-height:84px}.llpbf .llpbf__sticker{transform:rotate(-12deg) scale(.8)}.llpbf .llpbf__p{font-size:12.5px}.llpbf .llpbf__h{font-size:21px}}@media (max-width:720px){.llpbf .llpbf__pic{padding:20px 22px 12px;align-items:center}.llpbf .llpbf__pic>img{max-height:none;width:86%;object-fit:contain;transform:none;border-radius:10px}.llpbf .llpbf__sticker{width:64px;height:64px;top:8px;left:8px}.llpbf .llpbf__sticker b{font-size:20px}.llpbf .llpbf__body{text-align:center;align-items:center;padding:14px 20px 18px}.llpbf .llpbf__tag{align-self:center}.llpbf .llpbf__clock{width:100%}.llpbf .llpbf__btn{width:100%}}@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__pic>img{width:58%}}.llpbf .llpbf__h{font-size:clamp(32px,3.8vw,42px);line-height:1.08}@media (max-width:720px){.llpbf .llpbf__h{font-size:30px}}@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__h{font-size:26px}}</style>
+<style>.llpbf .llpbf__sticker{gap:0;font-family:inherit;font-size:11px;font-weight:700;line-height:1;letter-spacing:.16em;padding-top:2px}.llpbf .llpbf__sticker b{display:block;font-size:30px;font-weight:800;line-height:.85;letter-spacing:-.03em;margin:0 0 4px}@media (max-width:720px){.llpbf .llpbf__sticker{font-size:9.5px}.llpbf .llpbf__sticker b{font-size:24px;margin-bottom:3px}}.llpbf .llpbf__p strong{font-weight:700;color:#3b2430}@media (max-width:720px){.llpbf{align-items:center!important;padding:14px!important}.llpbf .llpbf__card{border-radius:22px!important;max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important}}@media (max-width:720px){.llpbf .llpbf__pic{padding:14px 16px 8px}.llpbf .llpbf__body{padding:12px 18px 16px}.llpbf .llpbf__tag{margin-bottom:8px;font-size:10px}.llpbf .llpbf__h{font-size:23px;margin-bottom:6px}.llpbf .llpbf__p{font-size:13.5px;line-height:1.45;margin-bottom:8px}.llpbf .llpbf__price{margin-bottom:8px}.llpbf .llpbf__clock{padding:7px 12px;margin-bottom:10px}.llpbf .llpbf__clock b{font-size:17px}.llpbf .llpbf__btn{padding:13px 16px}}@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__sticker{transform:rotate(-12deg) scale(.8)}.llpbf .llpbf__p{font-size:12.5px}.llpbf .llpbf__h{font-size:21px}}@media (max-width:720px){.llpbf .llpbf__pic{padding:20px 22px 12px;align-items:center}.llpbf .llpbf__sticker{width:64px;height:64px;top:8px;left:8px}.llpbf .llpbf__sticker b{font-size:20px}.llpbf .llpbf__body{text-align:center;align-items:center;padding:14px 20px 18px}.llpbf .llpbf__tag{align-self:center}.llpbf .llpbf__clock{width:100%}.llpbf .llpbf__btn{width:100%}}@media (max-width:720px) and (max-height:700px){}.llpbf .llpbf__h{font-size:clamp(32px,3.8vw,42px);line-height:1.08}@media (max-width:720px){.llpbf .llpbf__h{font-size:30px}}@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__h{font-size:26px}}</style>
 <div class="llpbf" id="llpbf" role="dialog" aria-modal="true" aria-labelledby="llpbf-h" hidden>
   <div class="llpbf__scrim" data-llpbf-close> </div>
   <div class="llpbf__card">
     <button type="button" class="llpbf__x" data-llpbf-close aria-label="Close">&times;</button>
     <div class="llpbf__pic">
-      <img src="{{ bfp.featured_image | image_url: width: 1100 }}" alt="The 2027 Online Planner monthly page in Rainbow" width="1100" height="657" loading="lazy">
+      <div class="llpbf__slides"><div class="llpbf__track" data-llpbf-track>
+        {%- for img in bfp.images limit: 6 -%}<img src="{{ img | image_url: width: 1200 }}" alt="Inside the 2027 Online Planner, page {{ forloop.index }}" width="1200" height="717"{% unless forloop.first %} loading="lazy"{% endunless %}>{%- endfor -%}
+      </div></div>
       <span class="llpbf__sticker"><b>20%</b>off</span>
-      <div class="llpbf__thumbs">
-        {%- for img in bfp.images offset: 1 limit: 2 -%}<img src="{{ img | image_url: width: 400 }}" alt="Inside the 2027 Online Planner" width="400" height="239" loading="lazy">{%- endfor -%}
-      </div>
+      <div class="llpbf__dots" data-llpbf-dots>{%- for img in bfp.images limit: 6 -%}<i{% if forloop.first %} class="on"{% endif %}></i>{%- endfor -%}</div>
     </div>
     <div class="llpbf__body">
       <p class="llpbf__tag">Black Friday &middot; today only</p>
@@ -62,6 +62,14 @@
 .llpbf__try{text-align:center;font-size:13.5px;color:#b0506f!important;font-weight:600;text-decoration:none!important}
 .llpbf-pill{position:fixed;left:16px;bottom:16px;z-index:2147482999;border:0;border-radius:999px;padding:10px 16px 10px 10px;background:#3b2430;color:#fff;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 10px 24px rgba(43,22,34,.3)}
 .llpbf-pill span{display:inline-block;margin-right:8px;padding:6px 9px;border-radius:999px;background:#d9718f}
+.llpbf .llpbf__slides{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 18px 40px rgba(59,36,48,.22);transform:rotate(-1.5deg);background:#fff}
+.llpbf .llpbf__track{display:flex;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.llpbf .llpbf__track img{flex:0 0 100%;width:100%;height:auto;display:block;aspect-ratio:1.674;object-fit:cover;object-position:left top}
+.llpbf .llpbf__dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.llpbf .llpbf__dots i{cursor:pointer;width:8px;height:8px;border-radius:99px;background:rgba(59,36,48,.18);transition:all .3s}
+.llpbf .llpbf__dots i.on{width:22px;background:#d9718f}
+@media (max-width:720px){.llpbf .llpbf__pic{padding:14px 12px 10px}.llpbf .llpbf__slides{transform:none;border-radius:12px}.llpbf .llpbf__track img{aspect-ratio:auto;height:clamp(190px,30vh,250px);object-position:4% 0}.llpbf .llpbf__dots{margin-top:10px}.llpbf .llpbf__sticker{top:4px;left:4px}}
+@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__track img{height:150px}}
 @keyframes llpbfF{from{opacity:0}}@keyframes llpbfU{from{opacity:0;transform:translateY(24px) scale(.97)}}
 @media (max-width:720px){
   .llpbf{align-items:flex-end;padding:0}
@@ -88,6 +96,13 @@
   function open(){ pill.hidden = true; pop.hidden = false; document.documentElement.style.overflow = 'hidden'; }
   function close(){ pop.hidden = true; pill.hidden = false; document.documentElement.style.overflow = ''; set(); }
   tick(); setInterval(tick, 1000);
+  var track = pop.querySelector('[data-llpbf-track]'), dots = pop.querySelectorAll('[data-llpbf-dots] i'), n = dots.length, cur = 0, sl;
+  function go(i){ cur = (i + n) % n; track.style.transform = 'translateX(' + (-cur * 100) + '%)'; for (var d = 0; d < n; d++) dots[d].classList.toggle('on', d === cur); }
+  function play(){ clearInterval(sl); if (n > 1) sl = setInterval(function(){ if (!pop.hidden) go(cur + 1); }, 2600); }
+  for (var d = 0; d < n; d++) (function(d){ dots[d].addEventListener('click', function(){ go(d); play(); }); })(d);
+  var tx = null; track.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 30) { go(cur + (dx < 0 ? 1 : -1)); play(); } tx = null; });
+  play();
   pop.addEventListener('click', function(e){ if (e.target.closest('[data-llpbf-close]')) close(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pop.hidden) close(); });
   pill.addEventListener('click', open);
