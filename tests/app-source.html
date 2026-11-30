@@ -3712,6 +3712,21 @@ function vBuilder(step){
   const foot=`<div class="bfoot">${step>1?`<a class="pill" href="#builder-${step-1}">‹ Back</a>`:'<span></span>'}<span class="note">${step} of ${N}</span>${step<N?`<a class="pill solid big" href="#builder-${step+1}">${step===1?'Let\'s go':'Next'} ›</a>`:`<button class="pill solid big" data-bdone>Take me to my planner ›</button>`}</div>`;
   return `<div class="builder">${dots}<div class="bq"><h1>${q}</h1><p class="sub">${sub}</p></div><div class="bbody scroll">${body}</div>${foot}${step<N?'<button class="bskip" data-bdone>Skip, I\'ll set it up later</button>':''}</div>`;
 }
+/* v116: track visitors in the free try and demo previews (anonymous id per browser, plus the subscriber id from the email link). Insert-only table, nothing readable from the browser. */
+const TRK=(()=>{ const q=location.search; if(!/[?&](try|demo)\b/.test(q)) return ()=>{};
+  let vid=''; try{ vid=localStorage.getItem('llp-vid')||''; if(!vid){ vid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)); localStorage.setItem('llp-vid',vid); } }catch(e){ vid='ns-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+  const sp=new URLSearchParams(q); let cid=(sp.get('c')||'').replace(/[^0-9A-Za-z_-]/g,''); try{ if(cid) localStorage.setItem('llp-cid',cid); else cid=localStorage.getItem('llp-cid')||''; }catch(e){}
+  const src=[/[?&]try\b/.test(q)?'try':'demo',sp.get('utm_source'),sp.get('utm_campaign')].filter(Boolean).join(':');
+  const dev=Math.min(screen.width,innerWidth)<700?'phone':Math.min(screen.width,innerWidth)<1100?'tablet':'desktop';
+  const U='https://hanqpldjcegadyrrxzvw.supabase.co/rest/v1/trial_events', K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhbnFwbGRqY2VnYWR5cnJ4enZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0Njc2NzIsImV4cCI6MjExMTA0MzY3Mn0.UyO5sI9K6DkklneT6NAGw2MruRoLXGOegYGiFLY3YXM';
+  let last='';
+  return (event,page)=>{ try{ const pg=page==null?null:String(page).slice(0,80); if(event==='page'){ if(pg===last) return; last=pg; }
+    fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({visitor:vid.slice(0,64),cid:cid.slice(0,40)||null,src:src.slice(0,120),event,page:pg,device:dev})}).catch(()=>{}); }catch(e){} };
+})();
+const trkPage=()=>{ const h=(location.hash||'#').slice(1); TRK('page',h.replace(/-\d{8}$/,'').replace(/-\d{1,2}$/,m=>m)||'start'); };
+try{ TRK('open',(location.hash||'#start').slice(1)); }catch(e){}
+addEventListener('hashchange',()=>{ try{ trkPage(); }catch(e){} });
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href*="2027-online-planner"]'); if(a) TRK('buy',(location.hash||'#').slice(1)); },true);
 const PREVIEW=/[?&](demo|try)\b/.test(location.search), TRIAL=/[?&]try\b/.test(location.search), TRIAL_END=(()=>{ let t0=0; try{ t0=+localStorage.getItem('llp-trial-start')||0; if(!t0&&/[?&]try\b/.test(location.search)){ t0=Date.now(); localStorage.setItem('llp-trial-start',String(t0)); } }catch(e){} return new Date((t0||Date.now())+864e5); })(), BUY_URL='https://liveloveplanners.com/products/2027-online-planner';
 function llpDownload(){ if(PREVIEW){ toast('Downloading comes with your own planner'); return; }
   let src=SRC0.replace(/<script>[^<]*LLP_SUPA=[\s\S]*?<\/script>/,'').replace(/<script src="[^"]*supabase[^"]*"><\/script>/,'').replace(/<script>window\.LLP_OFFLINE=\{[\s\S]*?\};<\/script>/,'');
