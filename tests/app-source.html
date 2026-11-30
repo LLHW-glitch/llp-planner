@@ -2013,6 +2013,16 @@ input,select,textarea{min-width:0}
 .glbl{display:block;text-align:left;font-size:12.5px;color:#7d8a85;margin:4px 2px -4px}
 @media (max-width:480px){.gsteps{gap:3px;flex-wrap:nowrap}.gsteps span{font-size:11px;gap:4px;white-space:nowrap}.gsteps span b{width:19px;height:19px;font-size:10.5px}.gsteps i{width:6px}}
 .gcard input{min-width:0}
+
+.d2pick{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:3px;margin:0 0 6px;flex:none}
+.d2pick button{flex:1;border:0;background:none;font:inherit;font-size:12px;padding:5px 4px;border-radius:999px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.d2pick button.on{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.d2rows .d2r{gap:10px;align-items:flex-end}.d2rows .d2n{width:74px;flex:none;text-align:right}
+.d2tot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.d2tot>div{background:var(--fill);border:1px solid var(--rule);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.d2tot span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.d2tot b{font-size:16px;color:var(--accent)}.d2tot small{font-size:12px;color:var(--muted)}.d2tot small a{color:var(--accent)}
+.d2from{display:block;font-size:12.5px;color:var(--accent);background:var(--fill);border:1px solid var(--rule);border-radius:10px;padding:6px 10px;margin:0 0 8px;text-decoration:none}
+.search .srec h4{margin:4px 4px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 </style>
 
 <div class="app">
@@ -2358,6 +2368,24 @@ function vReview(ws){
   const c4=`<div class="col">${b('Things to improve next week','rv.improve')}<div class="blk"><p class="lbl">Main priorities next week</p>${checklist(k,'rv.next',{min:3,numbered:true,fixed:true})}</div></div>`;
   return page(head,'repeat(4,minmax(0,1fr))', c1+c2+c3+c4);
 }
+
+/* v108: Balanced day box people can swap: food & water, exercise or spending. Daily entries add themselves up. */
+const D2BOX=[['food','Food & water'],['move','Exercise'],['spend','Spending']];
+const numv=v=>parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''))||0;
+function dayDocsIn(y,m){ const out=[]; const last=m==null?11:m, first=m==null?0:m; for(let mm=first;mm<=last;mm++){ const n=new Date(y,mm+1,0).getDate(); for(let i=1;i<=n;i++){ const dd=new Date(y,mm,i,12); const o=docs['d'+key(dd)]; if(o) out.push([dd,o]); } } return out; }
+function exStats(y,m){ let ses=0,mins=0; dayDocsIn(y,m).forEach(([dd,o])=>{ (Array.isArray(o.ex)?o.ex:[]).forEach(r=>{ if(r&&(String(r.t||'').trim()||numv(r.mins))){ ses++; mins+=numv(r.mins); } }); const mv=o.move||{}; if(String(mv.t||'').trim()||numv(mv.mins)){ ses++; mins+=numv(mv.mins); } }); return {ses,mins}; }
+function daySpend(y,m){ let t=0; dayDocsIn(y,m).forEach(([dd,o])=>{ (Array.isArray(o.spend)?o.spend:[]).forEach(r=>{ if(r) t+=numv(r.amt); }); }); return t; }
+function d2box(k,d,food){ const s=set(), v=D2BOX.some(x=>x[0]===s.d2box)?s.d2box:'food';
+  const pick=`<div class="d2pick" role="group" aria-label="Choose this box">${D2BOX.map(([id,n])=>`<button class="${v===id?'on':''}" data-set="settings|d2box|${id}">${n}</button>`).join('')}</div>`;
+  if(v==='food') return pick+food;
+  const y=d.getFullYear(), m=d.getMonth(), c=s.cur||'£';
+  if(v==='move'){ const ex=list(k,'ex',3), mo=exStats(y,m), yr=exStats(y);
+    return pick+`<div class="blk d2ex"><p class="lbl">Exercise</p><div class="d2rows">${ex.map((r,i)=>`<div class="row d2r"><input class="line" data-k="${k}" data-f="ex.${i}.t" value="${esc(r.t)}" placeholder="${i===0?'Walk, yoga, gym...':''}" aria-label="What you did"><input class="line d2n" data-k="${k}" data-f="ex.${i}.mins" value="${esc(r.mins)}" placeholder="Mins" inputmode="numeric" aria-label="Minutes"></div>`).join('')}</div><button class="add" data-add="${k}|ex">+ Add</button>
+      <div class="d2tot"><div><span>${MONTHS[m]}</span><b>${mo.ses} session${mo.ses===1?'':'s'}</b><small>${mo.mins.toLocaleString('en-GB')} mins</small></div><div><span>${y}</span><b>${yr.ses} session${yr.ses===1?'':'s'}</b><small>${yr.mins.toLocaleString('en-GB')} mins</small></div></div></div>`; }
+  const sp=list(k,'spend',3), today=sp.reduce((a,r)=>a+numv(r&&r.amt),0), mo=daySpend(y,m);
+  return pick+`<div class="blk d2sp"><p class="lbl">Spending <a class="lblic" href="#money-${m+1}" title="Open my budget" aria-label="Open my budget"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></a></p><div class="d2rows">${sp.map((r,i)=>`<div class="row d2r"><input class="line" data-k="${k}" data-f="spend.${i}.t" value="${esc(r.t)}" placeholder="${i===0?'Coffee, petrol, food shop...':''}" aria-label="What you bought"><input class="line d2n" data-k="${k}" data-f="spend.${i}.amt" value="${esc(r.amt)}" placeholder="${c}0" inputmode="decimal" aria-label="Amount"></div>`).join('')}</div><button class="add" data-add="${k}|spend">+ Add</button>
+    <div class="d2tot"><div><span>Today</span><b>${fmtMoney(today,c)}</b></div><div><span>${MONTHS[m]}</span><b>${fmtMoney(mo,c)}</b><small><a href="#money-${m+1}">in your budget ›</a></small></div></div></div>`;
+}
 function vDay(d){
   const k='d'+key(d), s=set(), wk=wstart(d);
   const wk0='wellness'+(d.getMonth()+1), wf0='days.d'+d.getDate(), mood0=getPath(doc(wk0),wf0+'.mood');
@@ -2380,9 +2408,11 @@ function vDay(d){
     const meal=(m,n)=>`<label class="d2m"><span>${n}</span><input data-k="${mkk}" data-f="days.d${di}.${m}" value="${esc(getPath(doc(mkk),`days.d${di}.${m}`))}" aria-label="${n}"></label>`;
     const c1b=c1.replace("Today's focus","Intention for the day").replace('The one thing that would make today a win','How do you want today to feel?');
     const c2b=`<div class="col">${recurBlock(k,d)}<div class="blk"><p class="lbl">Absolutely must get done <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${bdRows(d,'personal')}${bdRows(d,'work')}${checklist(k,'ptodo',{min:readBlk?5:8})}</div>${readBlk}<div class="blk grow"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div></div>`;
-    const c3b=`<div class="col">${moodBlk.replace('<div class="blk">','<div class="blk dmood">')}<div class="blk"><p class="lbl">Meals <a class="lblic" href="#meals-${key(ws)}" data-mealfrom="${key(d)}" title="Open meal planner" aria-label="Open meal planner"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 21V3c2.5 1.5 3 4.5 3 8h-3"/></svg></a></p><div class="d2meals">${meal('b','Breakfast')}${meal('l','Lunch')}${meal('d','Dinner')}${meal('s','Snacks')}</div></div>
+    const food_=`<div class="blk"><p class="lbl">Meals <a class="lblic" href="#meals-${key(ws)}" data-mealfrom="${key(d)}" title="Open meal planner" aria-label="Open meal planner"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 21V3c2.5 1.5 3 4.5 3 8h-3"/></svg></a></p><div class="d2meals">${meal('b','Breakfast')}${meal('l','Lunch')}${meal('d','Dinner')}${meal('s','Snacks')}</div></div>
       <div class="blk"><p class="lbl">Water</p><div class="water d2w">${Array.from({length:8},(_,j)=>`<button class="${j<w?'on':''}" data-set="${wk_}|${wf_}.water|${j+1===w?j:j+1}" aria-label="${j+1} glasses"><svg viewBox="0 0 24 24"><path d="M12 2.8c3.4 4.6 6.6 8 6.6 12a6.6 6.6 0 0 1-13.2 0c0-4 3.2-7.4 6.6-12z"/></svg></button>`).join('')}</div></div>
       <div class="blk"><p class="lbl">Movement</p><div class="row" style="gap:10px">${inp(k,'move.t','Walk, yoga, gym...')}<input class="line" style="width:70px;flex:none" data-k="${k}" data-f="move.mins" value="${esc(getPath(doc(k),'move.mins'))}" placeholder="Mins" aria-label="Minutes"></div></div>
+      `;
+    const c3b=`<div class="col">${moodBlk.replace('<div class="blk">','<div class="blk dmood">')}${d2box(k,d,food_)}
       <div class="blk"><p class="lbl">Today I'm grateful for</p>${inp(k,'grat','')}</div>
       <div class="blk"><p class="lbl">One thing just for me</p><div class="row" style="gap:8px">${chk(k,'care.c',true,'Done',true)}${inp(k,'care.t','A bath, a walk, a chapter of my book')}</div></div>
       <div class="blk">${miniCal(d.getFullYear()<YEAR?-1:d.getFullYear()>YEAR?11:d.getMonth())}</div></div>`;
@@ -2473,8 +2503,8 @@ const num = v => parseFloat(String(v||'').replace(/[^0-9.\-]/g,''))||0;
 function money(m){
   const d=doc('money'+(m+1)), c=set().cur;
   const sum = f => (Array.isArray(d[f])?d[f]:[]).reduce((a,r)=>a+(parseFloat(String((r||{}).amt||'').replace(/[^0-9.\-]/g,''))||0),0);
-  const inc=sum('inc'), bills=sum('bills'), debt=sum('debt'), spend=sum('spend'), sav=sum('save');
-  return {inc,bills,debt,spend,sav,left:inc-bills-debt-spend-sav,c};
+  const inc=sum('inc'), bills=sum('bills'), debt=sum('debt'), daily=daySpend(YEAR,m), spend=sum('spend')+daily, sav=sum('save');
+  return {inc,bills,debt,spend,daily,sav,left:inc-bills-debt-spend-sav,c};
 }
 const fmtMoney = (v,c) => (v<0?'-':'')+c+Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 function moneyTiles(m){ const x=money(m); return `<div class="tile"><span>Money in</span><b>${fmtMoney(x.inc,x.c)}</b></div><div class="tile"><span>${x.debt?'Bills and debt':'Bills'}</span><b>${fmtMoney(x.bills+x.debt,x.c)}</b></div><div class="tile"><span>Spending</span><b>${fmtMoney(x.spend,x.c)}</b></div><div class="tile ${x.left<0?'neg':''}"><span>Left after saving ${fmtMoney(x.sav,x.c)}</span><b>${fmtMoney(x.left,x.c)}</b></div>`; }
@@ -2483,7 +2513,7 @@ function vMoney(m){
   const head=`<div class="ph"><h1>${MONTHS[m]} budget</h1><span class="sub">Income, bills, spending and savings</span>${nav(m>-1?'money-'+m:'',m<11?'money-'+(m+2):'',micons(m,'money'))}</div><div class="tiles" id="mtiles">${moneyTiles(m)}</div><div class="mgoal"><span class="mgl">Financial goal this month</span>${inp(k,'goal','Pay off the credit card, save £200 for Christmas...')}</div>`;
   const c1=`<div class="col"><div class="blk grow minc"><p class="lbl">Income</p>${tbl(k,'inc',['Source','Expected','Amount'],[['src'],['exp','num'],['amt','num']],3)}</div><div class="blk grow msave"><p class="lbl">Savings and sinking funds</p>${tbl(k,'save',['Saving for','Amount'],[['goal'],['amt','num']],4)}</div></div>`;
   const c2=`<div class="col"><div class="blk grow mbills"><p class="lbl">Bills</p>${tbl(k,'bills',['Bill','Due','Amount','Paid'],[['name'],['due','date'],['amt','num'],['paid','chk']],8)}</div><div class="blk mdebt"><p class="lbl">Debt payments</p>${tbl(k,'debt',['Debt','Paid this month','Left to pay'],[['name'],['amt','num'],['left','num']],3)}</div></div>`;
-  const c3=`<div class="col"><div class="blk grow mspend"><p class="lbl">Spending</p>${tbl(k,'spend',['Date','What','Amount'],[['date','date'],['what'],['amt','num']],8)}</div><div class="blk mnotes"><p class="lbl">Notes</p>${area(k,'notes','','box white')}</div></div>`;
+  const c3=`<div class="col"><div class="blk grow mspend"><p class="lbl">Spending</p>${(()=>{ const ds=daySpend(YEAR,m); return ds?`<a class="d2from" href="#day-${key(curDay().getMonth()===m&&curDay().getFullYear()===YEAR?curDay():mk(YEAR,m,1))}">${fmtMoney(ds,set().cur)} logged on your daily pages, included in your total ›</a>`:''; })()}${tbl(k,'spend',['Date','What','Amount'],[['date','date'],['what'],['amt','num']],8)}</div><div class="blk mnotes"><p class="lbl">Notes</p>${area(k,'notes','','box white')}</div></div>`;
   return page(head,'repeat(3,minmax(0,1fr))', c1+c2+c3);
 }
 function hring(pct,sz,inner,cls=''){ const r=(sz-8)/2, c=2*Math.PI*r, v=Math.max(0,Math.min(100,pct));
@@ -3690,7 +3720,7 @@ function vSetup(){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="s-from">Day starts at</label><select id="s-from" data-k="settings" data-f="from" data-num>${hours.map(x=>`<option value="${x}" ${s.from===x?'selected':''}>${label12(x*60)}</option>`).join('')}</select></div>
     <div class="field"><label for="s-to">Day ends at</label><select id="s-to" data-k="settings" data-f="to" data-num>${hours.slice(1).concat([24]).map(x=>`<option value="${x}" ${s.to===x?'selected':''}>${x===24?'Midnight':label12(x*60)}</option>`).join('')}</select></div></div>
     <div class="field"><label>Schedule blocks</label><div class="seg">${[[60,'Hourly'],[30,'Half-hourly']].map(([v,n])=>`<button class="${stepOf(s)===v?'on':''}" data-set="settings|step|${v}" ${v===30&&s.to-s.from>12?'disabled':''}>${n}</button>`).join('')}</div>${s.to-s.from>12?'<p class="note">Half-hour blocks are available when your day is 12 hours or less.</p>':''}</div>`)}
-    ${card('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/>','Page layouts','How your daily and weekly pages are laid out',`<div class="field"><label>Daily page layout</label><div class="seg">${[['d1','Productivity day'],['d2','Balanced day']].map(([v,n])=>`<button class="${(s.dayLayout||'d1')===v?'on':''}" data-set="settings|dayLayout|${v}">${n}</button>`).join('')}</div><p class="note">${(s.dayLayout||'d1')==='d2'?'Schedule and must-dos, plus meals, water, movement, gratitude and one thing just for you.':'Schedule, top 3, and separate personal and work to do lists.'}</p></div>
+    ${card('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/>','Page layouts','How your daily and weekly pages are laid out',`<div class="field"><label>Daily page layout</label><div class="seg">${[['d1','Productivity day'],['d2','Balanced day']].map(([v,n])=>`<button class="${(s.dayLayout||'d1')===v?'on':''}" data-set="settings|dayLayout|${v}">${n}</button>`).join('')}</div><p class="note">${(s.dayLayout||'d1')==='d2'?'Schedule and must-dos, plus gratitude, one thing just for you, and a box you choose below.':'Schedule, top 3, and separate personal and work to do lists.'}</p></div>${(s.dayLayout||'d1')==='d2'?`<div class="field"><label>Balanced day box</label><div class="seg">${D2BOX.map(([v,n])=>`<button class="${(D2BOX.some(x=>x[0]===s.d2box)?s.d2box:'food')===v?'on':''}" data-set="settings|d2box|${v}">${n}</button>`).join('')}</div><p class="note">Exercise adds up your sessions and minutes for the month and year. Spending goes straight into that month's budget.</p></div>`:''}
     <div class="field"><label>Weekly page layout</label><div class="seg">${[['list','Week list'],['sched','Week schedule']].map(([v,n])=>`<button class="${(s.weekLayout||'list')===v?'on':''}" data-set="settings|weekLayout|${v}">${n}</button>`).join('')}</div></div>`)}
     ${card(MIC.cal,'Calendar','Where the calendar buttons send your plans',`<div class="field"><label>Add events to</label><div class="seg">${[['google','Google Calendar'],['apple','Apple Calendar']].map(([v,n])=>`<button class="${(s.cal||'google')===v?'on':''}" data-set="settings|cal|${v}">${n}</button>`).join('')}</div>${s.cal==='apple'?`<p class="note">Tap the calendar on a block and Apple Calendar opens the event at that day and time. On iPhone and iPad it's named with what you wrote and there's nothing to install. On a Mac, <a href="${APPLE_SC_URL}" target="_blank" rel="noopener">add the free shortcut</a> once.</p>`:''}</div>`)}
     ${card('<rect x="3.5" y="6.5" width="17" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/>','Money','Used on your budget pages',`<div class="field"><label>Currency</label><div class="seg">${['£','$','€'].map(v=>`<button class="${s.cur===v?'on':''}" data-set="settings|cur|${v}">${v}</button>`).join('')}</div></div>`)}
@@ -3954,11 +3984,22 @@ function searchAll(q){
   Object.keys(docs).filter(k=>k!=='settings'&&!k.startsWith('hb')).sort().forEach(k=>walk(k,docs[k],''));
   return out.slice(0,60);
 }
+/* v108: "where was I" - the last pages you opened on this device, shown when search opens */
+const RECENT_K='llp27-recent';
+function recentGet(){ try{ const l=JSON.parse(localStorage.getItem(RECENT_K)||'[]'); return Array.isArray(l)?l:[]; }catch(e){ return []; } }
+function recentAdd(){ const h=(location.hash||'#dashboard').split('?')[0]; if(/^#(setup|settings|try)?$/.test(h)&&h!=='#dashboard'&&h!=='') return;
+  let t=h==='#dashboard'||h==='#'?'Dashboard':((sheet&&sheet.querySelector('.ph h1'))||{}).textContent; if(!t) return; t=String(t).trim().slice(0,60);
+  let l=recentGet().filter(x=>x&&x.h!==h); l.unshift({h,t,at:Date.now()}); l=l.slice(0,8); try{ localStorage.setItem(RECENT_K,JSON.stringify(l)); }catch(e){} }
+addEventListener('hashchange',()=>setTimeout(recentAdd,350)); setTimeout(recentAdd,1800);
+function agoTxt(t){ const m=Math.round((Date.now()-t)/6e4); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' day'+(Math.round(m/1440)>1?'s':'')+' ago'; }
+function recentHtml(){ const cur=(location.hash||'#dashboard').split('?')[0]; const l=recentGet().filter(x=>x.h!==cur).slice(0,5);
+  return l.length?`<div class="srec"><h4>Pick up where you left off</h4>${l.map((x,i)=>`<a href="${esc(x.h)}" class="${i===0?'sel':''}"><b>${esc(x.t)}</b><span>${agoTxt(x.at)}</span></a>`).join('')}</div>`:'<p class="empty">Type a word, like a name, a place or a goal.</p>'; }
+document.addEventListener('change',e=>{ const t=e.target; if(t&&t.dataset&&/^(ex|spend)\.\d+\.(mins|amt|t)$/.test(t.dataset.f||'')&&t.closest('.d2ex,.d2sp')) setTimeout(()=>{ if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('.d2ex,.d2sp')) rerender(); },60); });
 function openSearch(){
-  const L=document.getElementById('layer'); L.innerHTML=`<div class="search" id="search"><div role="dialog" aria-label="Search my planner"><div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><input id="sq" placeholder="Search everything in your planner" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div><div class="res" id="sres"><p class="empty">Type a word, like a name, a place or a goal.</p></div></div></div>`;
+  const L=document.getElementById('layer'); L.innerHTML=`<div class="search" id="search"><div role="dialog" aria-label="Search my planner"><div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><input id="sq" placeholder="Search everything in your planner" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div><div class="res" id="sres">${recentHtml()}</div></div></div>`;
   const inpEl=document.getElementById('sq'), res=document.getElementById('sres'); inpEl.focus(); let sel=0, hits=[];
   const draw=()=>{ hits=searchAll(inpEl.value); sel=0;
-    res.innerHTML = inpEl.value.trim().length<2 ? '<p class="empty">Type a word, like a name, a place or a goal.</p>' : hits.length ? hits.map((h,i)=>`<a href="${h.href}" class="${i===0?'sel':''}"><b>${esc(h.label)}</b><span>${esc(h.snip).replace('\u0000','<mark>').replace('\u0001','</mark>')}</span></a>`).join('') : `<p class="empty">Nothing found for "${esc(inpEl.value)}".</p>`; };
+    res.innerHTML = inpEl.value.trim().length<2 ? recentHtml() : hits.length ? hits.map((h,i)=>`<a href="${h.href}" class="${i===0?'sel':''}"><b>${esc(h.label)}</b><span>${esc(h.snip).replace('\u0000','<mark>').replace('\u0001','</mark>')}</span></a>`).join('') : `<p class="empty">Nothing found for "${esc(inpEl.value)}".</p>`; };
   inpEl.addEventListener('input',draw);
   inpEl.addEventListener('keydown',e=>{ const as=res.querySelectorAll('a'); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!as.length) return; as[sel].classList.remove('sel'); sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length; as[sel].classList.add('sel'); as[sel].scrollIntoView({block:'nearest'}); } if(e.key==='Enter'&&as[sel]){ location.hash=as[sel].getAttribute('href').slice(1); closeSearch(); } if(e.key==='Escape') closeSearch(); });
   document.getElementById('search').addEventListener('click',e=>{ if(e.target.id==='search') closeSearch(); if(e.target.closest('.res a')) setTimeout(closeSearch,0); });
