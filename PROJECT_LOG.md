@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 12:15
+Last updated: 30 Nov 2026, v112
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -349,3 +349,5 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Emails to subscribers go through Shopify Messaging (her list is there). No new email provider.
 - Subscriber preview: 24 hours from launch, nothing saved, no downloads.
 - The setup builder only asks the few things that matter. Everything else is preset and lives in settings.
+
+- v112 (30 Nov): Rainbow week schedule. Only typed slots are coloured, in that day's colour. The shade follows the time of day: faint at 6am, strongest at 8pm. Empty slots stay white. Replaces the v109 to v111 attempts.

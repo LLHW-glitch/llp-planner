@@ -2024,7 +2024,7 @@ input,select,textarea{min-width:0}
 .d2from{display:block;font-size:12.5px;color:var(--accent);background:var(--fill);border:1px solid var(--rule);border-radius:10px;padding:6px 10px;margin:0 0 8px;text-decoration:none}
 .search .srec h4{margin:4px 4px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 :root[data-tone="rainbow"] .wsg .p3.has{background:color-mix(in srgb,var(--dl,var(--light)) 60%,#fff)!important}
-:root[data-tone="rainbow"] .wsg .hr.has{background-image:linear-gradient(to bottom,color-mix(in srgb,var(--dl,var(--light)) 12%,#fff),var(--dl,var(--light)));background-size:100% calc(var(--rn,1) * 100%);background-position:0 calc(var(--ri,0) / max(var(--rn,1) - 1, 1) * 100%);background-repeat:no-repeat}
+:root[data-tone="rainbow"] .wsg .hr.has{background:color-mix(in srgb,color-mix(in srgb,var(--dc,var(--line)) 28%,var(--dl,var(--light))) calc(14% + 86% * var(--ri,0) / max(var(--rn,1) - 1, 1)),#fff)}
 </style>
 
 <div class="app">
@@ -2340,7 +2340,7 @@ function vWSched(ws){
   [0,1,2].forEach(i=>{ g+=(i===0?`<div class="tl p3l" style="grid-row:span 3"><span>Top 3</span></div>`:'')+days.map(d=>{ const k='d'+key(d), on=getPath(doc(k),`pri.${i}.c`)===true, di=days.indexOf(d), hv=String(getPath(doc(k),`pri.${i}.t`)||'').trim(); return `<div class="p3${i===2?' last':''}${on?' done':''}${hv?' has':''}"${RBDAY(di)}>${chk(k,`pri.${i}.c`,false,'Done')}<input class="cellin" data-k="${k}" data-f="pri.${i}.t" value="${esc(getPath(doc(k),`pri.${i}.t`))}" aria-label="${DAYS[d.getDay()]} priority ${i+1}"></div>`; }).join(''); });
   const filled=days.map(d=>hours.map(tm=>!!String(getPath(doc('d'+key(d)),'sched.t'+hm(tm))||'').trim()));
   const runOf=(di,ri)=>{ let a=ri,b=ri; while(a>0&&filled[di][a-1]) a--; while(b<hours.length-1&&filled[di][b+1]) b++; return [ri-a,b-a+1]; };
-  hours.forEach((tm,ri)=>{ g+=`<div class="tl">${label12(tm)}</div>${days.map(d=>{ const k='d'+key(d), f='sched.t'+hm(tm), dn=getPath(doc(k),'schedc.t'+hm(tm))===true, di=days.indexOf(d), hv=String(getPath(doc(k),f)||'').trim(); return `<div class="${dn?'done':''}${hv?' has':''} hr"${hv?RBDAY(di).replace(/"$/,(()=>{ const [j,L]=runOf(di,ri); return `;--ri:${j};--rn:${L}"`; })()):RBDAY(di)}><input class="cellin" data-k="${k}" data-f="${f}" value="${esc(getPath(doc(k),f))}" aria-label="${DAYS[d.getDay()]} ${label12(tm)}"></div>`; }).join('')}`; });
+  hours.forEach((tm,ri)=>{ g+=`<div class="tl">${label12(tm)}</div>${days.map(d=>{ const k='d'+key(d), f='sched.t'+hm(tm), dn=getPath(doc(k),'schedc.t'+hm(tm))===true, di=days.indexOf(d), hv=String(getPath(doc(k),f)||'').trim(); return `<div class="${dn?'done':''}${hv?' has':''} hr"${RBDAY(di).replace(/"$/,`;--ri:${ri};--rn:${hours.length}"`)}><input class="cellin" data-k="${k}" data-f="${f}" value="${esc(getPath(doc(k),f))}" aria-label="${DAYS[d.getDay()]} ${label12(tm)}"></div>`; }).join('')}`; });
   return head+g+'</div>';
 }
 function habitTable(k,ws){
@@ -4000,7 +4000,6 @@ function recentHtml(){ const cur=(location.hash||'#dashboard').split('?')[0]; co
   return l.length?`<div class="srec"><h4>Pick up where you left off</h4>${l.map((x,i)=>`<a href="${esc(x.h)}" class="${i===0?'sel':''}"><b>${esc(x.t)}</b><span>${agoTxt(x.at)}</span></a>`).join('')}</div>`:'<p class="empty">Type a word, like a name, a place or a goal.</p>'; }
 document.addEventListener('change',e=>{ const t=e.target; if(t&&t.dataset&&/^(ex|spend)\.\d+\.(mins|amt|t)$/.test(t.dataset.f||'')&&t.closest('.d2ex,.d2sp')) setTimeout(()=>{ if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('.d2ex,.d2sp')) rerender(); },60); });
 document.addEventListener('input',e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains('cellin')&&t.closest('.wsg')) t.parentElement.classList.toggle('has',!!t.value.trim()); });
-document.addEventListener('change',e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains('cellin')&&t.closest('.wsg')&&set().tone==='rainbow') setTimeout(()=>{ const a=document.activeElement; if(!a||!a.closest||!a.closest('.wsg')) rerender(); },80); });
 function openSearch(){
   const L=document.getElementById('layer'); L.innerHTML=`<div class="search" id="search"><div role="dialog" aria-label="Search my planner"><div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><input id="sq" placeholder="Search everything in your planner" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div><div class="res" id="sres">${recentHtml()}</div></div></div>`;
   const inpEl=document.getElementById('sq'), res=document.getElementById('sres'); inpEl.focus(); let sel=0, hits=[];
