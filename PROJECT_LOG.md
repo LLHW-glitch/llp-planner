@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 11:15
+Last updated: 30 Nov 11:20
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -291,6 +291,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ### v107 (30 Nov)
 - Default colour is now Linen instead of Breeze (green): sign-in, setup and any planner without a chosen colour. Only one account had no colour set.
+
+- 30 Nov 11:15: launch email v6 (em6-top: "free" centred; em6-banner: portrait iPad with a filled, decorated week schedule instead of the "starts when you click" circle; em6-hero: arrow moved off the text). Draft updated, test sent to both addresses.
+- Idea from feedback (Belinda), not built: on the Balanced day page, let people swap the food/water block for an exercise log or daily spending, rolling up into monthly/yearly totals (spending into the Budget page).
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
