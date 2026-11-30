@@ -7,7 +7,7 @@
 {%- if bfp and template.name != 'cart' -%}
 {%- assign bf_now = bfp.price | times: 0.8 | round -%}
 <script>window.LLP_BF_UNTIL = Date.UTC(2026, 10, 30, 23, 59, 0);</script>
-<style>.llpbf .llpbf__sticker{gap:0;font-family:inherit;font-size:11px;font-weight:700;line-height:1;letter-spacing:.16em;padding-top:2px}.llpbf .llpbf__sticker b{display:block;font-size:30px;font-weight:800;line-height:.85;letter-spacing:-.03em;margin:0 0 4px}@media (max-width:720px){.llpbf .llpbf__sticker{font-size:9.5px}.llpbf .llpbf__sticker b{font-size:24px;margin-bottom:3px}}</style>
+<style>.llpbf .llpbf__sticker{gap:0;font-family:inherit;font-size:11px;font-weight:700;line-height:1;letter-spacing:.16em;padding-top:2px}.llpbf .llpbf__sticker b{display:block;font-size:30px;font-weight:800;line-height:.85;letter-spacing:-.03em;margin:0 0 4px}@media (max-width:720px){.llpbf .llpbf__sticker{font-size:9.5px}.llpbf .llpbf__sticker b{font-size:24px;margin-bottom:3px}}.llpbf .llpbf__p strong{font-weight:700;color:#3b2430}@media (max-width:720px){.llpbf{align-items:center!important;padding:14px!important}.llpbf .llpbf__card{border-radius:22px!important;max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important}}</style>
 <div class="llpbf" id="llpbf" role="dialog" aria-modal="true" aria-labelledby="llpbf-h" hidden>
   <div class="llpbf__scrim" data-llpbf-close> </div>
   <div class="llpbf__card">
@@ -21,8 +21,8 @@
     </div>
     <div class="llpbf__body">
       <p class="llpbf__tag">Black Friday &middot; today only</p>
-      <h2 id="llpbf-h" class="llpbf__h">My 2027 Online Planner is <em>20% off</em></h2>
-      <p class="llpbf__p">Your whole year in one place, on your phone, iPad and laptop. Calendar reminders, stickers, habit tracker, budget, meal planner and 45 bonus templates. Pay once, no subscription.</p>
+      <h2 id="llpbf-h" class="llpbf__h">Start the new year <em>organised</em></h2>
+      <p class="llpbf__p">Get a head start and grab 20% off my complete 2027 planner system. <strong><em>Your entire year in one place.</em></strong> Access it from your phone, iPad and laptop. Calendar reminders, stickers, habit trackers and much more. Pay once, no subscription.</p>
       <p class="llpbf__price"><s>{{ bfp.price | money }}</s> <strong>{{ bf_now | money }}</strong></p>
       <div class="llpbf__clock" aria-live="polite"><span>Ends at midnight</span><b data-llpbf-clock>--:--:--</b></div>
       <a class="llpbf__btn" href="/discount/BLACKFRIDAY20?redirect=/products/2027-online-planner">Get 20% off now</a>
