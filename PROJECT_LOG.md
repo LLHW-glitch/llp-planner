@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 11:00
+Last updated: 30 Nov 11:05
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -286,6 +286,8 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 
 - 30 Nov: launch email moved to Canva for design (design DAHcYcS_y_c, "2027 Online Planner launch email (full length)"). Christina edited the top half herself. Bottom half redesigned twice; v4 is in Canva: hero "Your whole 2027 in one place" (iPad + phone, Rainbow), original calendar and sticker cards, 16:9 "Make it yours" banner, price block with week page + pink £17 heart, dark feature bands, buttons "Get my planner" / "Try it free first". Images in app/guide/img/em4-*.jpg (em3-* is the superseded version). Shopify HTML still needs rebuilding from the approved Canva design before sending.
+
+- 30 Nov 11:05: Shopify Messaging draft (editor 82279091) updated to v5 = Christina's Canva design rebuilt as HTML (`shopify/launch-email-everyone.html`, v3 kept as `-v3.html`). All images 2x in app/guide/img/em5-*.jpg; buttons and feature bands are real HTML. Test sent to hoyte_20 and liveloveplanners21. Still not scheduled, no segment.
 
 ## Tomorrow morning (30 Nov)
 - [ ] Launch email: ON HOLD, Christina says it needs more work; sort together on 30 Nov before sending. Draft in Shopify Messaging is the v106 redesign.
