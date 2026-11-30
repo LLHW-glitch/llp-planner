@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 30 Nov 2026, v114
+Last updated: 30 Nov 2026, v115
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -356,3 +356,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 30 Nov 12:2x: Test of the personal version sent to her two addresses. The Shopify Messaging draft 82279091 now holds the personal version (subject 'I wanted you to see this'). The main launch email is saved in shopify/launch-email-everyone.html and needs pasting into a new draft before the main send.
 - v114 (30 Nov): The daily swap box (Food & water / Exercise / Spending) is now on both daily layouts. On Productivity day it sits above Notes. The Settings label is now 'Daily swap box' and the guide is updated. Default colour is now Rainbow instead of Linen. Existing users keep the colour they chose.
 - 30 Nov 12:4x: Launch emails set up, not sent. Personal email 'I wanted you to see this' (draft 82279091) goes to segment 'Planner launch - replied to me' (tag planner-replied, 15 people). Main email 'I made something for you (and it's free to try)' (draft 82328985) goes to 'Planner launch - everyone except replied' (2,534). The two lists don't overlap. A duplicate segment 'Planner launch - replied to me (2)' was created by mistake and can be deleted. Christina sends both herself.
+- v115 (30 Nov): New Q4 '26 quarter page (#quarter-0) for December 2026. It has a focus, a 2026 review, 'what I'm taking into 2027', 3 goals, and December cards for the month, finances (budget totals) and vision board, with links to the calendar, reflection, habits and wellness. It's reachable from the Q4 '26 pill on December 2026 pages, the Year page, the Quarter tab while in December, and Q1's back arrow.
