@@ -22,6 +22,15 @@
      "value": "https://admin.shopify.com"
     }
    ]
+  },
+  {
+   "source": "/etsy/files/(.*)",
+   "headers": [
+    {
+     "key": "Access-Control-Allow-Origin",
+     "value": "https://www.etsy.com"
+    }
+   ]
   }
  ]
 }
