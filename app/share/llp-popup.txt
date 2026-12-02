@@ -25,7 +25,7 @@
     </div>
   </div>
 </div>
-<button type="button" class="llpbf-pill" id="llpbf-pill" hidden><span>20% off</span> everything</button>
+<button type="button" class="llpbf-pill" id="llpbf-pill" aria-label="20% off everything, see the offer" hidden><span class="llpbf-pill__in"><b>20%</b> off</span></button>
 <style>
 .llpbf{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px}
 .llpbf[hidden],.llpbf-pill[hidden]{display:none!important}
@@ -53,8 +53,8 @@
 .llpbf__code{margin:8px 0 6px;text-align:center;font-size:12px;color:#8a7c83}
 .llpbf__code b{color:#3b2430;letter-spacing:.06em}
 .llpbf__try{text-align:center;font-size:13.5px;color:#b0506f!important;font-weight:600;text-decoration:none!important}
-.llpbf-pill{position:fixed;left:16px;bottom:16px;z-index:2147482999;border:0;border-radius:999px;padding:10px 16px 10px 10px;background:#3b2430;color:#fff;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 10px 24px rgba(43,22,34,.3)}
-.llpbf-pill span{display:inline-block;margin-right:8px;padding:6px 9px;border-radius:999px;background:#d9718f}
+.llpbf-pill{position:fixed;left:16px;bottom:16px;z-index:2147482999;border:0;border-radius:999px;padding:5px;background:linear-gradient(135deg,#f3a6bd 0%,#d9718f 55%,#c65a7b 100%);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(217,113,143,.45),0 2px 6px rgba(59,36,48,.18);animation:llpbfWig 6s ease-in-out 3s infinite;transition:transform .2s}.llpbf-pill:hover{transform:translateY(-2px) scale(1.04)}.llpbf-pill__in{display:flex;align-items:baseline;gap:5px;padding:9px 18px 9px 16px;border-radius:999px;border:1.5px dashed rgba(255,255,255,.75);font:600 13px/1 Poppins,inherit,sans-serif;letter-spacing:.08em;text-transform:uppercase}.llpbf-pill__in b{font-size:20px;font-weight:800;letter-spacing:-.02em}@keyframes llpbfWig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-6deg) scale(1.06)}94%{transform:rotate(5deg) scale(1.06)}97%{transform:rotate(-2deg)}}@media (prefers-reduced-motion:reduce){.llpbf-pill{animation:none}}
+
 .llpbf .llpbf__slides{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 18px 40px rgba(59,36,48,.22);transform:rotate(-1.5deg);background:#fff}
 .llpbf .llpbf__track{display:flex;transition:transform .7s cubic-bezier(.65,0,.25,1)}
 .llpbf .llpbf__track img{flex:0 0 100%;width:100%;height:auto;display:block;aspect-ratio:1.25;object-fit:cover;object-position:center}
