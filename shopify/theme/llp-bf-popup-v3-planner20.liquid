@@ -1,0 +1,107 @@
+{%- comment -%}
+  2027 Online Planner popup, 20% off with code PLANNER20 (from 2 Dec 2026, no end date). Black Friday version saved as llp-bf-popup-v2-blackfriday.liquid.
+  It switches itself off at 23:59 London time and the freebie popup comes back on its own.
+  Prices use the shopper's own currency.
+{%- endcomment -%}
+{%- assign bfp = all_products['2027-online-planner'] -%}
+{%- assign bf_owned = false -%}{%- if customer -%}{%- for o in customer.orders -%}{%- for li in o.line_items -%}{%- if li.product.handle == '2027-online-planner' -%}{%- assign bf_owned = true -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endif -%}
+{%- if bfp and bf_owned == false and template.name != 'cart' and template.name != 'customers/account' and template.name != 'customers/order' -%}
+{%- assign bf_now = bfp.price | times: 0.8 | round -%}
+<script>window.LLP_BF_UNTIL = Infinity;</script>
+<style>.llpbf .llpbf__sticker{gap:0;font-family:inherit;font-size:11px;font-weight:700;line-height:1;letter-spacing:.16em;padding-top:2px}.llpbf .llpbf__sticker b{display:block;font-size:30px;font-weight:800;line-height:.85;letter-spacing:-.03em;margin:0 0 4px}@media (max-width:720px){.llpbf .llpbf__sticker{font-size:9.5px}.llpbf .llpbf__sticker b{font-size:24px;margin-bottom:3px}}.llpbf .llpbf__p strong{font-weight:700;color:#3b2430}@media (max-width:720px){.llpbf{align-items:center!important;padding:14px!important}.llpbf .llpbf__card{border-radius:22px!important;max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important}}@media (max-width:720px){.llpbf .llpbf__pic{padding:14px 16px 8px}.llpbf .llpbf__body{padding:12px 18px 16px}.llpbf .llpbf__tag{margin-bottom:8px;font-size:10px}.llpbf .llpbf__h{font-size:23px;margin-bottom:6px}.llpbf .llpbf__p{font-size:13.5px;line-height:1.45;margin-bottom:8px}.llpbf .llpbf__price{margin-bottom:8px}.llpbf .llpbf__clock{padding:7px 12px;margin-bottom:10px}.llpbf .llpbf__clock b{font-size:17px}.llpbf .llpbf__btn{padding:13px 16px}}@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__sticker{transform:rotate(-12deg) scale(.8)}.llpbf .llpbf__p{font-size:12.5px}.llpbf .llpbf__h{font-size:21px}}@media (max-width:720px){.llpbf .llpbf__pic{padding:20px 22px 12px;align-items:center}.llpbf .llpbf__sticker{width:64px;height:64px;top:8px;left:8px}.llpbf .llpbf__sticker b{font-size:20px}.llpbf .llpbf__body{text-align:center;align-items:center;padding:14px 20px 18px}.llpbf .llpbf__tag{align-self:center}.llpbf .llpbf__clock{width:100%}.llpbf .llpbf__btn{width:100%}}@media (max-width:720px) and (max-height:700px){}.llpbf .llpbf__h{font-size:clamp(32px,3.8vw,42px);line-height:1.08}@media (max-width:720px){.llpbf .llpbf__h{font-size:30px}}@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__h{font-size:26px}}</style>
+<div class="llpbf" id="llpbf" role="dialog" aria-modal="true" aria-labelledby="llpbf-h" hidden>
+  <div class="llpbf__scrim" data-llpbf-close> </div>
+  <div class="llpbf__card">
+    <button type="button" class="llpbf__x" data-llpbf-close aria-label="Close">&times;</button>
+    <div class="llpbf__pic">
+      <div class="llpbf__slides"><div class="llpbf__track" data-llpbf-track>
+        {%- for img in bfp.images limit: 6 -%}<img src="{{ img | image_url: width: 1200 }}" alt="Inside the 2027 Online Planner, page {{ forloop.index }}" width="1200" height="717"{% unless forloop.first %} loading="lazy"{% endunless %}>{%- endfor -%}
+      </div></div>
+      <span class="llpbf__sticker"><b>20%</b>off</span>
+      <div class="llpbf__dots" data-llpbf-dots>{%- for img in bfp.images limit: 6 -%}<i{% if forloop.first %} class="on"{% endif %}></i>{%- endfor -%}</div>
+    </div>
+    <div class="llpbf__body">
+      <p class="llpbf__tag">Special offer</p>
+      <h2 id="llpbf-h" class="llpbf__h">Start the new year <em>organised</em></h2>
+      <p class="llpbf__p">Get a head start and grab 20% off my complete 2027 planner system. <strong><em>Your entire year in one place.</em></strong> Access it from your phone, iPad and laptop. Calendar reminders, stickers, habit trackers and much more. <strong><em>Pay once, no subscription.</em></strong></p>
+      <p class="llpbf__price"><s>{{ bfp.price | money }}</s> <strong>{{ bf_now | money }}</strong></p>
+      <a class="llpbf__btn" href="/discount/PLANNER20?redirect=/products/2027-online-planner">Get 20% off now</a>
+      <p class="llpbf__code">Code <b>PLANNER20</b> is added for you at checkout</p>
+      <a class="llpbf__try" href="https://app.liveloveplanners.com/?try" target="_blank" rel="noopener">or try it free for 24 hours first &rsaquo;</a>
+    </div>
+  </div>
+</div>
+<button type="button" class="llpbf-pill" id="llpbf-pill" hidden><span>20% off</span> my 2027 planner</button>
+<style>
+.llpbf{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px}
+.llpbf[hidden],.llpbf-pill[hidden]{display:none!important}
+.llpbf__scrim{position:absolute;inset:0;background:rgba(43,22,34,.55);backdrop-filter:blur(3px);animation:llpbfF .3s ease}
+.llpbf__card{position:relative;display:grid;grid-template-columns:1.15fr 1fr;width:min(920px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:26px;box-shadow:0 30px 80px rgba(43,22,34,.35);animation:llpbfU .4s cubic-bezier(.2,.9,.3,1.2)}
+.llpbf__x{position:absolute;top:10px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:26px;line-height:1;color:#3b2430;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.llpbf__pic{position:relative;background:linear-gradient(150deg,#fde7ef 0%,#efe6fd 55%,#e3f1fb 100%);padding:34px 26px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.llpbf__pic>img{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px rgba(59,36,48,.22);transform:rotate(-1.5deg)}
+.llpbf__thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.llpbf__thumbs img{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 20px rgba(59,36,48,.16);border:3px solid #fff}
+.llpbf__sticker{position:absolute;top:14px;left:14px;z-index:2;width:92px;height:92px;border-radius:50%;background:#d9718f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px/1 inherit;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 8px 20px rgba(217,113,143,.45);border:3px dashed rgba(255,255,255,.7)}
+.llpbf__sticker b{font-size:30px;letter-spacing:0;margin-bottom:2px}
+.llpbf__body{padding:34px 32px 28px;display:flex;flex-direction:column;justify-content:center;color:#3a3236}
+.llpbf__tag{display:inline-block;align-self:flex-start;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:#3b2430;color:#fff;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.llpbf__h{margin:0 0 10px;font-size:clamp(24px,3vw,32px);line-height:1.15;color:#3b2430}
+.llpbf__h em{font-style:normal;color:#d9718f}
+.llpbf__p{margin:0 0 14px;font-size:14.5px;line-height:1.55}
+.llpbf__price{margin:0 0 12px;font-size:15px;color:#8a7c83}
+.llpbf__price s{margin-right:6px}
+.llpbf__price strong{font-size:30px;color:#3b2430;vertical-align:-3px}
+.llpbf__clock{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fdf1f5;border:1px solid #f4d3df;font-size:13px}
+.llpbf__clock b{font-size:20px;font-variant-numeric:tabular-nums;color:#b0506f;letter-spacing:.04em}
+.llpbf__btn{display:block;text-align:center;padding:15px 18px;border-radius:999px;background:#d9718f;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important;box-shadow:0 10px 22px rgba(217,113,143,.35);transition:transform .15s}
+.llpbf__btn:hover{transform:translateY(-1px);background:#c95f7e}
+.llpbf__code{margin:8px 0 6px;text-align:center;font-size:12px;color:#8a7c83}
+.llpbf__code b{color:#3b2430;letter-spacing:.06em}
+.llpbf__try{text-align:center;font-size:13.5px;color:#b0506f!important;font-weight:600;text-decoration:none!important}
+.llpbf-pill{position:fixed;left:16px;bottom:16px;z-index:2147482999;border:0;border-radius:999px;padding:10px 16px 10px 10px;background:#3b2430;color:#fff;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 10px 24px rgba(43,22,34,.3)}
+.llpbf-pill span{display:inline-block;margin-right:8px;padding:6px 9px;border-radius:999px;background:#d9718f}
+.llpbf .llpbf__slides{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 18px 40px rgba(59,36,48,.22);transform:rotate(-1.5deg);background:#fff}
+.llpbf .llpbf__track{display:flex;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.llpbf .llpbf__track img{flex:0 0 100%;width:100%;height:auto;display:block;aspect-ratio:1.674;object-fit:cover;object-position:left top}
+.llpbf .llpbf__dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.llpbf .llpbf__dots i{cursor:pointer;width:8px;height:8px;border-radius:99px;background:rgba(59,36,48,.18);transition:all .3s}
+.llpbf .llpbf__dots i.on{width:22px;background:#d9718f}
+@media (max-width:720px){.llpbf .llpbf__pic{padding:14px 12px 10px}.llpbf .llpbf__slides{transform:none;border-radius:12px}.llpbf .llpbf__track img{aspect-ratio:auto;height:clamp(190px,30vh,250px);object-position:4% 0}.llpbf .llpbf__dots{margin-top:10px}.llpbf .llpbf__sticker{top:4px;left:4px}}
+@media (max-width:720px) and (max-height:700px){.llpbf .llpbf__track img{height:150px}}
+@keyframes llpbfF{from{opacity:0}}@keyframes llpbfU{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@media (max-width:720px){
+  .llpbf{align-items:flex-end;padding:0}
+  .llpbf__card{grid-template-columns:1fr;border-radius:24px 24px 0 0;max-height:94vh}
+  .llpbf__pic{padding:22px 18px 14px}
+  .llpbf__thumbs{display:none}
+  .llpbf__sticker{width:74px;height:74px;font-size:11px;top:10px;left:10px}.llpbf__sticker b{font-size:24px}
+  .llpbf__body{padding:18px 20px 22px}
+  .llpbf__p{font-size:14px;margin-bottom:10px}
+  .llpbf__price strong{font-size:26px}
+}
+</style>
+<script>
+(function(){
+  var END = window.LLP_BF_UNTIL, pop = document.getElementById('llpbf'), pill = document.getElementById('llpbf-pill');
+  if (!pop) { if (pill) pill.remove(); return; }
+  var K = 'llp-p20-closed';
+  function get(){ try { return localStorage.getItem(K); } catch(e){ return null; } }
+  function set(){ try { localStorage.setItem(K, '1'); } catch(e){} }
+  function open(){ pill.hidden = true; pop.hidden = false; document.documentElement.style.overflow = 'hidden'; }
+  function close(){ pop.hidden = true; pill.hidden = false; document.documentElement.style.overflow = ''; set(); }
+  var track = pop.querySelector('[data-llpbf-track]'), dots = pop.querySelectorAll('[data-llpbf-dots] i'), n = dots.length, cur = 0, sl;
+  function go(i){ cur = (i + n) % n; track.style.transform = 'translateX(' + (-cur * 100) + '%)'; for (var d = 0; d < n; d++) dots[d].classList.toggle('on', d === cur); }
+  function play(){ clearInterval(sl); if (n > 1) sl = setInterval(function(){ if (!pop.hidden) go(cur + 1); }, 2600); }
+  for (var d = 0; d < n; d++) (function(d){ dots[d].addEventListener('click', function(){ go(d); play(); }); })(d);
+  var tx = null; track.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 30) { go(cur + (dx < 0 ? 1 : -1)); play(); } tx = null; });
+  play();
+  pop.addEventListener('click', function(e){ if (e.target.closest('[data-llpbf-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pop.hidden) close(); });
+  pill.addEventListener('click', open);
+  if (get()) { pill.hidden = false; return; }
+  setTimeout(open, 2500);
+})();
+</script>
+{%- endif -%}
