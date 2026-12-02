@@ -2606,7 +2606,7 @@ const inPlan = t => t>=PLAN0() && t<=mk(YEAR,11,31);
 const planDay = t => inPlan(t) ? t : t<PLAN0() ? PLAN0() : mk(YEAR,11,31);
 const mIdx = d => d<mk(YEAR,0,1) ? -1 : d.getMonth();   /* month index used in routes and keys: Dec 2026 is -1 */
 function curDay(){ return planDay(today()); }
-function parseMD(str){ if(!str) return null; let m=/^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})/.exec(str); if(m){ const mi=MS.findIndex(x=>x.toLowerCase()===m[1].toLowerCase()); if(mi>-1) return mk(YEAR,mi,+m[2]); }
+function parseMD(str){ if(!str) return null; let m=/^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/.exec(str); if(m){ const mi=MS.findIndex(x=>x.toLowerCase()===m[1].toLowerCase()); if(mi>-1) return mk(m[3]?+m[3]:YEAR,mi,+m[2]); }
   m=/^\s*(\d{1,2})[\/.](\d{1,2})/.exec(str); if(m) return mk(YEAR,+m[2]-1,+m[1]); m=/^\s*(\d{1,2})\s+([A-Za-z]{3})/.exec(str); if(m){ const mi=MS.findIndex(x=>x.toLowerCase()===m[2].toLowerCase()); if(mi>-1) return mk(YEAR,mi,+m[1]); } return null; }
 function deadlines(from){
   const out=[], to=add(from,45), inR=d=>d&&d>=from&&d<=to;
@@ -2737,7 +2737,8 @@ function drawTimer(){ const b=document.getElementById('tleft'), c=document.getEl
 function tick(){ if(!TM.run) return; TM.left--; if(TM.left<=0){ TM.left=0; TM.run=false; clearInterval(TM.iv); chime(); toast('Focus session done. Take a little break.'); } drawTimer(); }
 function chime(){ try{ const a=new (window.AudioContext||window.webkitAudioContext)(); [660,880].forEach((f,i)=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001,a.currentTime+i*.25); g.gain.exponentialRampToValueAtTime(.2,a.currentTime+i*.25+.02); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+i*.25+.6); o.start(a.currentTime+i*.25); o.stop(a.currentTime+i*.25+.65); }); }catch(e){} }
 function toast(t){ const e=document.createElement('div'); e.className='toast'; e.textContent=t; document.body.appendChild(e); setTimeout(()=>e.remove(),2600); }
-function bdRows(d,a){ const l=list('brain','list',0).map((x,i)=>Object.assign({i},x)).filter(x=>x&&x.t&&x.date&&(x.area||'personal')===a&&(()=>{ const p=parseMD(x.date); return p&&sameDay(p,d); })());
+function bdDate(str){ const p=parseMD(str); if(p&&!/\d{4}/.test(str)&&p.getMonth()===11&&today()<mk(YEAR,0,1)) return mk(YEAR-1,11,p.getDate()); return p; }
+function bdRows(d,a){ const l=list('brain','list',0).map((x,i)=>Object.assign({i},x)).filter(x=>x&&x.t&&x.date&&(x.area||'personal')===a&&(()=>{ const p=bdDate(x.date); return p&&sameDay(p,d); })());
   return l.length?`<div class="rows">${l.map(x=>`<div class="row bdrow${x.done?' done':''}">${chk('brain',`list.${x.i}.done`,false,'Done',true)}<span class="bdt">${esc(x.t)}</span><a class="bdtag" href="#brain" title="From your brain dump">brain dump</a></div>`).join('')}</div>`:''; }
 function vBrain(){
   const l=list('brain','list',0).map((x,i)=>Object.assign({i},x)).filter(x=>x&&x.t&&!x.done), C=2*Math.PI*100, ba=UI.brainArea||'personal';
@@ -3973,14 +3974,14 @@ document.addEventListener('drop',e=>{ const z=e.target.closest&&e.target.closest
 let dpEl=null;
 function closeDP(){ if(dpEl){ dpEl.remove(); dpEl=null; } }
 function openDP(input){
-  closeDP(); const now=today(); let cur=input.dataset.cal?parse(input.dataset.cal):(now.getFullYear()===YEAR?now:mk(YEAR,(route.m!=null?route.m:0),1)); cur=mk(cur.getFullYear(),cur.getMonth(),1);
+  closeDP(); const now=today(); let cur=input.dataset.cal?parse(input.dataset.cal):(now.getFullYear()===YEAR||(now>=mk(YEAR-1,11,1)&&now<mk(YEAR,0,1))?now:mk(YEAR,(route.m!=null?route.m:0),1)); cur=mk(cur.getFullYear(),cur.getMonth(),1);
   dpEl=document.createElement('div'); dpEl.className='dp'; dpEl.setAttribute('role','dialog'); dpEl.setAttribute('aria-label','Choose a date'); document.body.appendChild(dpEl);
   const r=input.getBoundingClientRect(); dpEl.style.left=Math.max(8,Math.min(innerWidth-246,r.left))+'px'; dpEl.style.top=(r.bottom+250>innerHeight? Math.max(8,r.top-262) : r.bottom+4)+'px';
   const draw=()=>{ const ws=set().ws, first=add(cur,-((cur.getDay()-ws+7)%7)); const hd=ws===1?'MTWTFSS':'SMTWTFS';
     dpEl.innerHTML=`<header><button data-dpm="-1" aria-label="Previous month">‹</button>${MONTHS[cur.getMonth()]} ${cur.getFullYear()}<button data-dpm="1" aria-label="Next month">›</button></header><div class="g">${hd.split('').map(x=>`<span>${x}</span>`).join('')}${Array.from({length:42},(_,i)=>{ const d=add(first,i); return `<button data-dpd="${key(d)}" class="${d.getMonth()!==cur.getMonth()?'o':''} ${sameDay(d,now)?'t':''}">${d.getDate()}</button>`; }).join('')}</div>`; };
   draw();
   dpEl.addEventListener('click',e=>{ e.stopPropagation(); const m=e.target.closest('[data-dpm]'); if(m){ cur=mk(cur.getFullYear(),cur.getMonth()+ +m.dataset.dpm,1); draw(); return; }
-    const b=e.target.closest('[data-dpd]'); if(b){ const d=parse(b.dataset.dpd); input.value=`${MS[d.getMonth()]} ${d.getDate()}`; input.dispatchEvent(new Event('input',{bubbles:true})); input.dispatchEvent(new Event('change',{bubbles:true})); closeDP(); } });
+    const b=e.target.closest('[data-dpd]'); if(b){ const d=parse(b.dataset.dpd); input.value=`${MS[d.getMonth()]} ${d.getDate()}${d.getFullYear()!==YEAR?' '+d.getFullYear():''}`; input.dispatchEvent(new Event('input',{bubbles:true})); input.dispatchEvent(new Event('change',{bubbles:true})); closeDP(); } });
 }
 sheet.addEventListener('dblclick',e=>{ const t=e.target.closest('input[data-date]'); if(t) openDP(t); });
 sheet.addEventListener('click',e=>{ const t=e.target.closest('input[data-date]'); if(t && (matchMedia('(pointer: coarse)').matches || !t.value)) openDP(t); });
