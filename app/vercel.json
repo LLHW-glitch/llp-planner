@@ -31,6 +31,19 @@
      "value": "https://www.etsy.com"
     }
    ]
+  },
+  {
+   "source": "/share/(.*)",
+   "headers": [
+    {
+     "key": "Access-Control-Allow-Origin",
+     "value": "https://admin.shopify.com"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "no-store"
+    }
+   ]
   }
  ]
 }
