@@ -405,4 +405,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Research: two Etsy bestsellers (SunRayArtTemplate HTML dashboard, FinNestStudio Ultimate Budget Planner 2027) studied from her screen recordings.
 - Mock-up: `app/budget/mockups/dashboard-v2.html` (+ desktop/phone PNGs). Safe to spend hero, rings, needs/wants/saving split, January calendar with bills and payday, handwritten "Worth a look" notes, spending donut, plan vs actual bars, savings jars, yearly bills chart, debt card.
 - Decision: never use Christina's browser or logins (Etsy flagged her network on 3 Dec).
-- To do: her feedback on the mock-up, then build it into `budget/index.html` as a new version.
+- v2 feedback: too much text, not ADHD friendly. Calendar gets its own tab.
+- v3: `dashboard-v3.html` (numbers, charts, 3 short heads-up pills only) and `calendar-v3.html` (month grid, bills with amounts, weekly totals).
+- To do: her OK on v3, then build into `budget/index.html` as a new version.
