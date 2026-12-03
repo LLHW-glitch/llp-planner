@@ -15,7 +15,7 @@ for gid,gname,gintro,pages in GROUPS:
     fl=''.join(f'<li><i>{n}</i><div><b>{l}</b><span>{d}</span></div></li>' for n,(l,d) in enumerate(feats,1))
     short=gname.replace(' templates','').replace('Your ','')
     tiph=f'<div class="tip">{tip}</div>' if tip else ''
-    cards.append(f'<article class="pg" id="p-{sl}"><h3>{title}</h3><p class="what">{what}</p><figure class="shot"><a href="/guide/pages/img/{sl}.jpg" target="_blank" rel="noopener"><img src="/guide/pages/img/{sl}.jpg" alt="{html.escape(title)} page with numbered labels" width="{w//2}" height="{h//2}" loading="lazy"></a><figcaption>Tap the picture to zoom in</figcaption></figure><ol class="feat">{fl}</ol>{tiph}<div class="pgnav"><a href="#{gid}">&uarr; Back to {short}</a><a href="#top">Back to the top</a></div></article>')
+    cards.append(f'<article class="pg" id="p-{sl}"><h3>{title}</h3><p class="what">{what}</p><figure class="shot"><img src="/guide/pages/img/{sl}.jpg" alt="{html.escape(title)} page with numbered labels" width="{w//2}" height="{h//2}" loading="lazy"></figure><ol class="feat">{fl}</ol>{tiph}<div class="pgnav"><a href="#{gid}">&uarr; Back to {short}</a><a href="#top">Back to the top</a></div></article>')
   jump=''.join(f'<a href="#p-{p[0].replace("-open","")}">{p[2]}</a>' for p in pages)
   secs.append(f'''<section class="part" id="{gid}"><div class="wrap"><h2>{gname}</h2>{f'<p class="intro">{gintro}</p>' if gintro else ''}<nav class="jump" aria-label="{gname}">{jump}</nav>{''.join(cards)}</div></section>''')
 extra='''
