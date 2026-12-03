@@ -399,3 +399,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - [ ] Desktop month page: long months scroll inside each column; consider the planner's row-fitting so it fits without scrolling.
 - [ ] Phone/tablet sweep of every page, dark mode (Afterdark) check, iPhone SE.
 - [ ] Later: investments, Christmas, wedding, challenges, stickers/photos, offline download, Etsy, bring budget pages across from the planner, Planner + Budget bundle.
+
+### Budget dashboard redesign (3 Dec 2026)
+- Christina wants the dashboard more visual and less like the 2027 planner, but still a cute planner, not an app.
+- Research: two Etsy bestsellers (SunRayArtTemplate HTML dashboard, FinNestStudio Ultimate Budget Planner 2027) studied from her screen recordings.
+- Mock-up: `app/budget/mockups/dashboard-v2.html` (+ desktop/phone PNGs). Safe to spend hero, rings, needs/wants/saving split, January calendar with bills and payday, handwritten "Worth a look" notes, spending donut, plan vs actual bars, savings jars, yearly bills chart, debt card.
+- Decision: never use Christina's browser or logins (Etsy flagged her network on 3 Dec).
+- To do: her feedback on the mock-up, then build it into `budget/index.html` as a new version.
