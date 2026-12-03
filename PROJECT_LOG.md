@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 3 Dec 2026, v120
+Last updated: 3 Dec 2026, v121
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -370,6 +370,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 2 Dec (v118): brain dump items can have a note (brain.list[i].n). Add it on the Brain dump page or straight on the day; it shows under the item in Personal/Work to do on both daily layouts. Auto-growing text box, wraps on phone. ROLLED BACK same day: not what Christina meant; live is v117 again.
 - 2 Dec (v119, built on v117): FIX brain dump items dated in December 2026 didn't show on that day's to do (dates saved as 'Dec 2' were read as 2027). Date picker now saves the year when it isn't 2027 ('Dec 2 2026'), parseMD reads an optional year, old year-less December brain dump dates count as Dec 2026 while it's still 2026, and the picker opens on the current month in Dec 2026.
 - 3 Dec (v120): FIX uploaded PNG stickers/photos got a black background (everything was saved as JPEG). resizeImage now checks for transparency: transparent images save as WebP (PNG if the browser can't make WebP), others stay JPEG. Storage upload uses the real type/extension (imgExt). Stickers uploaded before this stay black; re-upload them.
+- 3 Dec: NEW guide 'Every page explained' at app.liveloveplanners.com/guide/pages/ (every bonus template, notes page, monthly page and tool, with a screenshot and what each part does). Source: guide-src/content.py + gen.py (python3 gen.py writes app/guide/pages/index.html); screenshots in app/guide/pages/img/ (taken from ?demo&sample). Anchors are #p-<template id>.
+- 3 Dec: main guide contents links fixed (they landed mid-section because lazy images above loaded during the scroll). Now: scroll-margin for the sticky bar + a click handler that loads the images above first and corrects the position. Same fix on the new page. Main guide links to the new page from the hero, side menu, mobile contents bar, Bonus templates section and card. Previous guide kept in git history.
+- 3 Dec (v121): 'How it works' pill on every bonus template (opens its section of the new guide), meal planner and recipes; 'Every page explained' on the Bonus templates page; guide links on the sign-in screens.
+- 3 Dec: order confirmation email: guide is now a clear outlined button 'Read the step by step guide' + 'every page explained' link (shopify/order-confirmation-planner.liquid; old copy -v1). NOT yet pasted into Shopify: Christina to paste (Settings > Notifications > Order confirmation). Etsy claim page: guide is now a button too.
 - 2 Dec: site popup back on as an ongoing offer. New code PLANNER20 (20% off 2027 Online Planner, no end date, duplicated from BLACKFRIDAY20). Popup snippet llp-bf-popup.liquid now says 'Special offer', no countdown or end date, pill '20% off my 2027 planner', close key llp-p20-closed. Black Friday version kept as shopify/theme/llp-bf-popup-v2-blackfriday.liquid. Freebie popup stays off.
 - 2 Dec (later): popup changed to 20% off EVERYTHING. New code SAVE20 (Amount off order, 20%, no end date, doesn't combine). PLANNER20 left active (used once). Slideshow = 8 best sellers as fixed CDN image links (Online Planner, 2027 Planner, Budget Planner, ADHD 2026, Fitness Journal, Sheets Task Tracker, 2027 Printable, Shadow Work Journal). Must NOT use all_products in this snippet: the home page hits Shopify's 20-lookup limit and the popup silently disappears. Button goes to /discount/SAVE20?redirect=/collections/all. Shows to everyone except cart/account pages. Previous version: shopify/theme/llp-bf-popup-v3-planner20.liquid.
 - 30 Nov: deleted the duplicate segment 'Planner launch - replied to me (2)' (Christina said yes).

@@ -1,0 +1,60 @@
+{%- comment -%} LLP online planner: when the order has an "Online Planner" item, this replaces Shopify's standard confirmation. The access code is HMAC_SHA256(key = the order's confirmation number, "<order id>-<n>"), the same sum the planner server does. {%- endcomment -%}
+{%- assign llp_n = 0 -%}{%- for li in line_items -%}{%- assign llp_t = li.title | downcase -%}{%- if llp_t contains 'online planner' -%}{%- assign llp_n = llp_n | plus: li.quantity -%}{%- endif -%}{%- endfor -%}
+{%- if llp_n > 0 -%}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><style>@media (max-width:480px){.llpo{padding:18px 8px!important}.llph{padding:24px 16px 0!important}.llpb{padding:24px 18px 8px!important}.llpk{padding:16px 8px 14px!important}.llpc{font-size:19px!important;letter-spacing:.5px!important}.llph h1{font-size:27px!important}}</style><title>Your 2027 planner is ready</title></head>
+<body style="margin:0;padding:0;background:#f8eef1;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Your access code is inside, plus a quick start guide. You'll be planning in two minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8eef1"><tr><td align="center" class="llpo" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+<tr><td align="center" style="padding:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:4px;color:#b06a84;text-transform:uppercase">Live Love Planners</td></tr>
+<tr><td style="background:#ffffff;border-radius:26px;overflow:hidden;border:1px solid #f1dde4">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td class="llph" style="background:#fbe7ee;padding:30px 30px 0;text-align:center;font-family:Georgia,'Times New Roman',serif">
+<p style="margin:0 0 4px;font-size:15px;color:#c27a93">&#10022; welcome &#10022;</p>
+<h1 style="margin:0 0 18px;font-weight:normal;font-size:32px;line-height:1.2;color:#2b2427">{% if customer.first_name != blank %}{{ customer.first_name }}, your{% else %}Your{% endif %} 2027 planner is ready</h1>
+<img src="https://app.liveloveplanners.com/guide/img/email-hero.jpg" width="500" alt="Your 2027 online planner on a laptop and phone" style="display:block;width:100%;max-width:500px;height:auto;margin:0 auto;border:0;border-radius:14px 14px 0 0">
+</td></tr>
+<tr><td class="llpb" style="padding:30px 32px 8px;font-family:Helvetica,Arial,sans-serif;color:#3a3236;font-size:15.5px;line-height:1.65">
+<p style="margin:0 0 20px;text-align:center">Thank you so much for your order. Your planner is all set up and waiting for you.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf5f8;border:2px dashed #ec9ab4;border-radius:20px"><tr><td align="center" class="llpk" style="padding:20px 14px 18px">
+<p style="margin:0 0 6px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#b06a84">Your access code{% if llp_n > 1 %}s (one per planner){% endif %}</p>
+{%- assign llp_i = 0 -%}{%- for li in line_items -%}{%- assign llp_t = li.title | downcase -%}{%- if llp_t contains 'online planner' -%}{%- for q in (1..li.quantity) -%}{%- assign llp_i = llp_i | plus: 1 -%}{%- assign llp_msg = order.id | append: '-' | append: llp_i -%}{%- assign llp_h = llp_msg | hmac_sha256: confirmation_number | upcase -%}
+<p class="llpc" style="margin:4px 0;font-family:'Courier New',Courier,monospace;font-size:22px;font-weight:bold;letter-spacing:1px;color:#2b2427;white-space:nowrap;-webkit-user-select:all;user-select:all">LLP27-{{ llp_h | slice: 0, 4 }}-{{ llp_h | slice: 4, 4 }}-{{ llp_h | slice: 8, 4 }}</p>
+{%- endfor -%}{%- endif -%}{%- endfor -%}
+<p style="margin:6px 0 0;font-size:12.5px;color:#8a7d83">Press and hold the code to copy it. You'll only need it once.</p>
+</td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px auto 8px"><tr><td align="center" style="border-radius:999px;background:#d9718f"><a href="https://app.liveloveplanners.com" target="_blank" style="display:inline-block;padding:16px 42px;font-family:Helvetica,Arial,sans-serif;font-size:16.5px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px">Open my planner</a></td></tr></table>
+<p style="margin:0 0 26px;text-align:center;font-size:13.5px"><a href="https://app.liveloveplanners.com/guide" target="_blank" style="color:#b06a84">Read the quick start guide (with pictures)</a></p>
+<p style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#2b2427;text-align:center">Getting in takes 2 minutes</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5">
+<tr><td valign="top" style="width:44px;padding:0 0 14px"><span style="display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#f8d6e1;color:#b0506f;text-align:center;font-family:Georgia,serif;font-size:16px">1</span></td><td style="padding:3px 0 14px"><b>Tap Open my planner</b></td></tr>
+<tr><td valign="top" style="width:44px;padding:0 0 14px"><span style="display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#fbe6c8;color:#a8742a;text-align:center;font-family:Georgia,serif;font-size:16px">2</span></td><td style="padding:3px 0 14px"><b>Type {{ email }} and your access code</b>, then choose a password</td></tr>
+<tr><td valign="top" style="width:44px;padding:0"><span style="display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#e3e9fb;color:#5268a8;text-align:center;font-family:Georgia,serif;font-size:16px">3</span></td><td style="padding:3px 0 0"><b>Make it yours.</b> Pick your colour and layouts and you're planning</td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 6px"><tr>
+<td width="33%" align="center" valign="top" style="padding:0 4px"><img src="https://app.liveloveplanners.com/guide/img/email-day.jpg" width="150" alt="Daily page on a phone" style="display:block;width:100%;max-width:150px;height:auto;border:0;border-radius:14px;margin:0 auto"><p style="margin:8px 0 0;font-size:13px;color:#6b6166">Daily pages</p></td>
+<td width="33%" align="center" valign="top" style="padding:0 4px"><img src="https://app.liveloveplanners.com/guide/img/email-week.jpg" width="150" alt="Weekly page on a phone" style="display:block;width:100%;max-width:150px;height:auto;border:0;border-radius:14px;margin:0 auto"><p style="margin:8px 0 0;font-size:13px;color:#6b6166">Weekly pages</p></td>
+<td width="33%" align="center" valign="top" style="padding:0 4px"><img src="https://app.liveloveplanners.com/guide/img/email-month.jpg" width="150" alt="Monthly page on a phone" style="display:block;width:100%;max-width:150px;height:auto;border:0;border-radius:14px;margin:0 auto"><p style="margin:8px 0 0;font-size:13px;color:#6b6166">Monthly pages</p></td>
+</tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0;background:#f6f8fd;border-radius:18px"><tr><td style="padding:16px 20px;font-size:14px;line-height:1.6;color:#4a4044">
+<p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#2b2427">&#9825; Make it an app on your phone</p>
+<p style="margin:0">iPhone: tap Share, then <b>Add to Home Screen</b>. Android: tap &#8942;, then <b>Add to home screen</b>. It gets its own icon and opens full screen.</p>
+</td></tr></table>
+<p style="margin:24px 0 0">Any questions at all, just reply to this email and I'll help.</p>
+<p style="margin:18px 0 0">Happy planning,<br><span style="font-family:Georgia,'Times New Roman',serif;font-size:24px;font-style:italic;color:#b06a84">Christina x</span></p>
+</td></tr>
+<tr><td style="padding:22px 32px 28px;font-family:Helvetica,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #f0e4e8;font-size:13.5px;color:#6b6166">
+<tr><td colspan="2" style="padding:18px 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b07a8c">Order {{ order_name }}</td></tr>
+{%- for li in line_items %}
+<tr><td style="padding:4px 0">{{ li.title }}{% if li.variant_title != blank %} ({{ li.variant_title }}){% endif %} &times; {{ li.quantity }}</td><td align="right" style="padding:4px 0;white-space:nowrap">{{ li.final_line_price | money }}</td></tr>
+{%- endfor %}
+{%- if discounts_amount > 0 %}<tr><td style="padding:4px 0">Discount</td><td align="right" style="padding:4px 0">-{{ discounts_amount | money }}</td></tr>{% endif %}
+<tr><td style="padding:8px 0 0;font-weight:bold;color:#2b2427">Total</td><td align="right" style="padding:8px 0 0;font-weight:bold;color:#2b2427;white-space:nowrap">{{ total_price | money_with_currency }}</td></tr>
+</table>
+</td></tr>
+</table></td></tr>
+<tr><td align="center" style="padding:20px 20px 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#a3979c"><a href="https://liveloveplanners.com" target="_blank" style="color:#b07a8c;text-decoration:none">liveloveplanners.com</a></td></tr>
+</table></td></tr></table></body></html>
+{%- else -%}
