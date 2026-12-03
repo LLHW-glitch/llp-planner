@@ -2158,6 +2158,8 @@ function calLink(title, dt, startMins, len){
 const stepOf = s => (s.to - s.from > 12) ? 60 : s.step;
 const hbKey = d => 'hb'+d.getFullYear()+pad(d.getMonth()+1);
 const tmins = t => { const m=/^(\d{1,2}):?(\d{2})$/.exec(String(t||'').trim()); return m? (+m[1])*60+(+m[2]) : null; };
+const t12 = t => { const m=tmins(t); if(m==null) return t||''; const h=Math.floor(m/60)%24, mm=m%60; return `${h%12||12}${mm?':'+String(mm).padStart(2,'0'):''}${h<12?'am':'pm'}`; };
+const cfit = src => /\.(png|webp)(\?|#|$)|^data:image\/(png|webp)/i.test(src||'') ? ';background-size:contain;background-repeat:no-repeat' : '';
 
 /* ---------- store ----------
    Saved field by field: each box is written on its own (flat keys like "pri~0~t"), so one save can never wipe another,
@@ -2629,8 +2631,8 @@ function deadlines(from){
     const md=doc('money'+(mm+1)); (Array.isArray(md.bills)?md.bills:[]).forEach(b=>{ if(b&&b.name&&!b.paid){ const d=parseMD(b.due); if(inR(d)) out.push({d,t:`Pay ${b.name}`,x:b.amt?fmtMoney(num(b.amt),set().cur):'',kind:'Bill'}); } });
     const m_=doc('m'+(mm+1)); (Array.isArray(m_.dates)?m_.dates:[]).forEach(x=>{ if(x&&x.t){ const d=parseMD(x.d); if(inR(d)) out.push({d,t:x.t,kind:'Date'}); } });
   }
-  for(let i=0;i<=14;i++){ const d=add(from,i); (Array.isArray(doc('d'+key(d)).rem)?doc('d'+key(d)).rem:[]).forEach(r=>{ if(r&&r.t) out.push({d,t:r.t,x:r.time||'',kind:'Reminder'}); }); }
-  for(let w=wstart(from); w<=add(from,14); w=add(w,7)) (Array.isArray(doc('w'+key(w)).rem)?doc('w'+key(w)).rem:[]).forEach(r=>{ if(r&&r.t){ const d=add(w,+(r.day||0)); if(inR(d)) out.push({d,t:r.t,x:r.time||'',kind:'Reminder'}); } });
+  for(let i=0;i<=14;i++){ const d=add(from,i); (Array.isArray(doc('d'+key(d)).rem)?doc('d'+key(d)).rem:[]).forEach(r=>{ if(r&&r.t) out.push({d,t:r.t,x:t12(r.time),kind:'Reminder'}); }); }
+  for(let w=wstart(from); w<=add(from,14); w=add(w,7)) (Array.isArray(doc('w'+key(w)).rem)?doc('w'+key(w)).rem:[]).forEach(r=>{ if(r&&r.t){ const d=add(w,+(r.day||0)); if(inR(d)) out.push({d,t:r.t,x:t12(r.time),kind:'Reminder'}); } });
   [['tpl-savings',null],...myPages().filter(p=>p.tpl==='savings').map(p=>['pg-'+p.id,p])].forEach(([k])=>{ (Array.isArray(doc(k).items)?doc(k).items:[]).forEach(it=>{ if(it&&it.name){ const d=parseMD(it.by); if(inR(d)) out.push({d,t:`Savings goal: ${it.name}`,kind:'Goal'}); } }); });
   return out.sort((a,b)=>a.d-b.d);
 }
@@ -2685,7 +2687,7 @@ function vDash(){
   const parts=[{n:'Bills',v:mo.bills,c:L},{n:'Spent',v:mo.spend,c:'#e2a36b'},{n:'Saved',v:mo.sav,c:'#8fb3e0'},{n:'Left',v:Math.max(0,mo.left),c:'color-mix(in srgb,var(--line) 18%,var(--paper))'}];
   const budget= s.addons.money ? `<div class="card" style="grid-column:3;grid-row:2"><h2>Budget · ${MONTHS[m]} <a class="more" href="#money-${m+1}">Budget ›</a></h2>${mo.inc||mo.bills||mo.spend?`<div class="bud"><div class="donut">${donut(parts)}<div class="dc"><b style="${mo.left<0?'color:var(--warn)':''}">${fmtMoney(mo.left,mo.c).replace(/\.00$/,'')}</b><span>left</span></div></div><div class="leg">${parts.slice(0,3).map(p=>`<div><i style="background:${p.c}"></i>${p.n}<b>${fmtMoney(p.v,mo.c).replace(/\.00$/,'')}</b></div>`).join('')}<div class="inc">Income<b>${fmtMoney(mo.inc,mo.c).replace(/\.00$/,'')}</b></div></div></div>`:`<p class="empty">Add your income, bills and spending on the <a href="#money-${m+1}">budget page</a> to see where your money is going.</p>`}</div>` : '';
   const vsrc=[...list('stickers','list',0).filter(x=>x&&x.s==='img'&&x.src&&x.pg==='#vision-'+(m+1)).map(x=>x.src),...[0,1,2,3,4,5].map(i=>getPath(doc(`vb-m${m+1}-${i}`),'src')).filter(Boolean)], vimgs=[0,1,2,3,4].map(i=>vsrc[i]), anyV=vsrc.length>0;
-  const collage=anyV?`<div class="collage" style="grid-column:4;grid-row:1 / span 2">${vimgs.map(src=>src?`<a href="#vision-${m+1}" style="background-image:url(${src})" aria-label="${MONTHS[m]} vision board"></a>`:`<a href="#vision-${m+1}">+ Add a photo</a>`).join('')}<a class="tag" href="#vision-${m+1}">${MONTHS[m]} vision</a></div>`:`<a class="vcard" href="#vision-${m+1}" style="grid-column:4;grid-row:1 / span 2" aria-label="${MONTHS[m]} vision board">${VART}<span class="vlab">${MONTHS[m]} vision board</span><span class="vgo">Open my board ›</span></a>`;
+  const collage=anyV?`<div class="collage" style="grid-column:4;grid-row:1 / span 2">${vimgs.map(src=>src?`<a href="#vision-${m+1}" style="background-image:url(${src})${cfit(src)}" aria-label="${MONTHS[m]} vision board"></a>`:`<a href="#vision-${m+1}">+ Add a photo</a>`).join('')}<a class="tag" href="#vision-${m+1}">${MONTHS[m]} vision</a></div>`:`<a class="vcard" href="#vision-${m+1}" style="grid-column:4;grid-row:1 / span 2" aria-label="${MONTHS[m]} vision board">${VART}<span class="vlab">${MONTHS[m]} vision board</span><span class="vgo">Open my board ›</span></a>`;
   return head+`<div class="dash3">${agenda}${habits}${month}${dead}${budget||`<div style="grid-column:3;grid-row:2"></div>`}${collage}</div>`;
 }
 
@@ -3006,6 +3008,8 @@ function seedSample(){
   const T=curDay(), ws=wstart(T), dk='d'+key(T), wk='w'+key(ws), mi=mIdx(T)+1, put=(k,f,v)=>setPath(doc(k),f,v);
   const dd_=n=>{ const x=add(T,n); return `${MS[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==YEAR?' '+x.getFullYear():''}`; };
   put('settings','name','Emma'); put('settings','built',true); put('settings','tone','rainbow');
+  { const V='/sample/vision/', st=list('stickers','list'), mk=(pg,arr)=>arr.forEach(([f,x,y,w,r],i)=>st.push({id:'sv'+pg.length+i,s:'img',src:V+f,pg,x,y,w,r})), lay=[['toast.jpg',13,33,18,-3],['sunset.jpg',54,33,18,3],['tulips.jpg',19,73,15,2],['rose.png',34,27,17,0],['madeformore.png',46,76,25,-4]];
+    mk('#vision-'+mi,lay); mk('#vision',lay); put('year','word','Abundance'); }
   put(dk,'focus','Get Christmas organised without the panic');
   [['Order Mia\'s birthday cake',true],['Book the dentist',false],['Finish the client proposal',false]].forEach(([t,c],i)=>{ put(dk,`pri.${i}.t`,t); put(dk,`pri.${i}.c`,c); });
   [['t0700','Gym class',true],['t0900','School run',true],['t1000','Client call',false],['t1200','Lunch with Sophie',false],['t1500','School pick up',false],['t1700','Swimming lessons',false],['t1900','Wrap presents',false]].forEach(([s_,v,c])=>{ put(dk,'sched.'+s_,v); if(c) put(dk,'schedc.'+s_,true); });
