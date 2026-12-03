@@ -190,6 +190,7 @@
 .cmpc .bb i{height:9px;border-radius:5px;display:block;min-width:2px}.cmpc .r>span:last-child{text-align:right}
 @media (max-width:739px){.cmpg{display:flex;flex-direction:column}.cmpt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dvkey{display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}.dvkey span{display:flex;align-items:center;gap:5px}
+.dvmon{display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--line) 14%,var(--paper));border-radius:30px;padding:4px 6px}.dvmon b{font-family:var(--display);font-weight:400;font-size:22px;padding:0 8px;white-space:nowrap}.dvmon a,.dvmon span{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);font-size:20px;background:var(--paper)}.dvmon span{background:none}
 </style>
 </head><body>
 <div class="app">
@@ -319,7 +320,7 @@ function parseHash(){ const h=decodeURIComponent(location.hash.slice(1)); let m;
   if((m=/^builder-?(\d)?$/.exec(h))) return {v:'builder',n:+(m[1]||1)};
   if((m=/^month-(\d{6})$/.exec(h))) return {v:'month',k:clampYM(m[1])};
   if((m=/^year-(\d{4})$/.exec(h))) return {v:'year',y:+m[1]};
-  if((m=/^(paycheck|nospend|calendar)-(\d{6})$/.exec(h))) return {v:m[1],k:clampYM(m[2])};
+  if((m=/^(paycheck|nospend|calendar|dash)-(\d{6})$/.exec(h))) return {v:m[1],k:clampYM(m[2])};
   if(['start','bills','savings','sinking','debt','subs','setup','paycheck','nospend','calendar','compare','year','month'].includes(h)) return {v:h};
   return {v:'dash'}; }
 let PREVIEW_SKIP=false;
@@ -327,7 +328,7 @@ let PREVIEW_SKIP=false;
 /* ---------- shell: tabs down the top, months down the side ---------- */
 function shell(){
   const v=route.v, k=route.k||curYM(), y=route.y||yOf(k), t=T();
-  const tabs=[['dash','Dashboard',v==='dash'],['calendar-'+k,'Calendar',v==='calendar'],['month-'+k,'Month',v==='month'],['year-'+y,'Year',v==='year'],
+  const tabs=[['dash-'+k,'Dashboard',v==='dash'],['calendar-'+k,'Calendar',v==='calendar'],['month-'+k,'Month',v==='month'],['year-'+y,'Year',v==='year'],
     ...(t.bills!==false?[['bills','Bills',v==='bills']]:[]),
     ...(t.savings?[['savings','Savings',v==='savings']]:[]),
     ...(t.sinking?[['sinking','Sinking funds',v==='sinking']]:[]),
@@ -335,7 +336,7 @@ function shell(){
     ...(t.subs?[['subs','Subscriptions',v==='subs']]:[]),
     ...(t.paycheck?[['paycheck-'+k,'Paychecks',v==='paycheck']]:[]),
     ...(t.nospend?[['nospend-'+k,'No spend',v==='nospend']]:[])];
-  const monthly=['month','paycheck','nospend','calendar'].includes(v), tgt=monthly?v:'month';
+  const monthly=['month','paycheck','nospend','calendar','dash'].includes(v), tgt=monthly?v:'month';
   const rb=set().tone==='rainbow';
   const side=`<div class="ipanel"><a href="#dash" title="Home: your dashboard" aria-label="Home"><svg viewBox="0 0 24 24" class="ic" style="width:15px;height:15px;stroke:var(--muted)"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg></a></div><a class="yr${v==='year'?' on':''}" href="#year-${y}"><span>${y}</span></a>`+MS.map((n,i)=>{ const kk=ym(y,i), ok=inRange(kk); return `<a ${rb?`style="--tab:${RAINBOW[i][0]};--tab-edge:${RAINBOW[i][1]}"`:''} class="${monthly&&route.k===kk?'on':''}${ok?'':' off'}" href="${ok?'#'+tgt+'-'+kk:'#year-'+y}"${ok?'':' aria-disabled="true" title="Before your budget starts"'}><span>${n}</span></a>`; }).join('');
   return {tabs,side};
@@ -405,31 +406,31 @@ function stickyNote(k,x){ const cs=cats().map(c=>({c,p:planFor(k,c),s:spentIn(k,
   if(lo) return `${esc(lo.c.name)}: ${lo.s/lo.p<=.5?'under half':'about half'} your plan ✿`;
   if(x.inc) return 'Right on track this month ✿';
   return 'Add your pay to get started ✿'; }
-function vDash(){
-  const s=set(), k=curYM(), x=tot(k), hr=new Date().getHours(), hello=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening', n=new Date();
-  const head=`<div class="dhead"><div><p class="dsub">${DAYS[n.getDay()]}, ${n.getDate()} ${MONTHS[n.getMonth()]} ${n.getFullYear()}</p><h1>${hello}${s.name?', '+esc(s.name):''}</h1></div></div>`;
+function vDash(k){
+  const s=set(), x=tot(k), hr=new Date().getHours(), hello=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening', n=new Date();
+  const pk=ymAdd(k,-1), nk=ymAdd(k,1); const head=`<div class="dhead" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><p class="dsub">${DAYS[n.getDay()]}, ${n.getDate()} ${MONTHS[n.getMonth()]} ${n.getFullYear()}</p><h1>${hello}${s.name?', '+esc(s.name):''}</h1></div><div class="dvmon">${inRange(pk)?`<a href="#dash-${pk}" aria-label="Previous month">‹</a>`:'<span></span>'}<b>${mlabel(k)}</b>${inRange(nk)?`<a href="#dash-${nk}" aria-label="Next month">›</a>`:'<span></span>'}</div></div>`;
   const dl=daysLeft(k), left=x.left, [w,f]=money(Math.abs(left)).split('.');
   const planT=cats().reduce((a,c)=>a+planFor(k,c),0), bAll=billItems(k), bPaid=bAll.filter(b=>b.paid).length;
   const gs=goalsAll(), gT=gs.reduce((a,g)=>a+num(g.target),0), gS=gs.reduce((a,g)=>a+num(g.start)+putInto(g.id),0);
   const ds=T().debt?debtsAll():[], dT=ds.reduce((a,d)=>a+num(d.bal),0), dP=ds.reduce((a,d)=>a+paidOff(d.id),0);
-  const rings=[[planT?x.spend/planT:0,'#ee9d5f','Budget'],[bAll.length?bPaid/bAll.length:0,'#4a9be0','Bills paid'],...(gT?[[gS/gT,'#50b694','Saved']]:[]),...(dT?[[dP/dT,'#b48fe0','Debt']]:[])];
+  const rings=[[planT?x.spend/planT:0,'#ee9d5f','Budget used'],[bAll.length?bPaid/bAll.length:0,'#4a9be0','Bills paid'],...(gT?[[gS/gT,'#50b694','Savings goals']]:[]),...(dT?[[dP/dT,'#b48fe0','Debt paid off']]:[])];
   const hero=`<div class="card dv12"><div class="dvhero">
-    <div class="dvsafe"><small>${left<0?'OVER BUDGET':'SAFE TO SPEND'}</small><div class="dvbig${left<0?' neg':''}">${left<0?'−':''}${w}${f?`<sup>.${f}</sup>`:''}</div>
-     <div class="dvchips">${left>0?`<span class="dvchip">${money(left/dl.days)} a day</span>`:''}<span class="dvchip">${dl.pay&&dl.inMonth?`Payday in ${dl.days} day${dl.days===1?'':'s'}`:dl.inMonth?`${dl.days} days left`:mlabel(k)}</span></div></div>
+    <div class="dvsafe"><small>${left<0?'OVER BUDGET IN '+mname(k).toUpperCase():'SAFE TO SPEND IN '+mname(k).toUpperCase()}</small><div class="dvbig${left<0?' neg':''}">${left<0?'−':''}${w}${f?`<sup>.${f}</sup>`:''}</div>
+     <div class="dvchips">${left>0?`<span class="dvchip">${money(left/dl.days)} a day</span>`:''}${dl.inMonth?`<span class="dvchip">${dl.pay?`Payday in ${dl.days} day${dl.days===1?'':'s'}`:`${dl.days} days left`}</span>`:''}</div></div>
     <div class="dvrings">${rings.map(([p,c,l])=>`<div>${dvRing(p,c)}<span>${l}</span></div>`).join('')}</div>
     <div class="dvsticky">${stickyNote(k,x)}</div></div></div>`;
   const sp=cats().map(c=>({c,s:spentIn(k,c.id)})).filter(z=>z.s).sort((a,b)=>b.s-a.s).map((z,i)=>({...z,col:DV[i%DV.length]}));
   const top=sp.slice(0,5), rest=sp.slice(5).reduce((a,z)=>a+z.s,0); if(rest) top.push({c:{name:'Other'},s:rest,col:'#c9c3c6'});
-  const c1=`<div class="card dv4"><h2>Spending <a class="more" href="#month-${k}">${money(x.spend)}</a></h2>${top.length?`<div class="dvdon"><div style="position:relative;display:flex">${donut(top.map(z=>({v:z.s,c:z.col})),140)}<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px">${money(x.spend).split('.')[0]}</div></div><div class="dvleg">${top.map(z=>`<div><i class="dvdot" style="background:${z.col}"></i>${esc(z.c.name)}<b>${money(z.s).split('.')[0]}</b></div>`).join('')}</div></div>`:`<p class="dvempty">Add what you spend on your <a href="#month-${k}">${mname(k)} page</a>.</p>`}</div>`;
+  const c1=`<div class="card dv4"><h2>${mname(k)} spending <a class="more" href="#month-${k}">${money(x.spend)}</a></h2>${top.length?`<div class="dvdon"><div style="position:relative;display:flex">${donut(top.map(z=>({v:z.s,c:z.col})),140)}<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px">${money(x.spend).split('.')[0]}</div></div><div class="dvleg">${top.map(z=>`<div><i class="dvdot" style="background:${z.col}"></i>${esc(z.c.name)}<b>${money(z.s).split('.')[0]}</b></div>`).join('')}</div></div>`:`<p class="dvempty">Add what you spend on your <a href="#month-${k}">${mname(k)} page</a>.</p>`}</div>`;
   const pv=cats().map(c=>({c,p:planFor(k,c),s:spentIn(k,c.id)})).filter(z=>z.p).sort((a,b)=>b.s-a.s).slice(0,6).map((z,i)=>({...z,col:DV[i%DV.length]}));
-  const c2=`<div class="card dv4"><h2>Left to spend <a class="more" href="#month-${k}">All ›</a></h2><div class="dvbars">${pv.map(z=>{ const r=z.p-z.s, u=z.s/z.p, col=u>1?'#e0708e':u>=.85?'#e3b23c':'#50b694'; return `<div class="r"><span>${esc(z.c.name)}</span><div class="t"><b style="width:${Math.min(100,u*100)}%;background:${col}"></b></div><span class="pc" style="color:${u>1?'#d0577a':u>=.85?'#a8801c':'#2f8a6c'};font-weight:600">${money(Math.abs(r)).split('.')[0]} ${r<0?'over':'left'}</span></div>`; }).join('')||'<p class="dvempty">Give your categories a monthly amount in settings.</p>'}</div><div class="dvkey"><span><i class="dvdot" style="background:#50b694"></i>Plenty left</span><span><i class="dvdot" style="background:#e3b23c"></i>Nearly gone</span><span><i class="dvdot" style="background:#e0708e"></i>Over</span></div></div>`;
+  const c2=`<div class="card dv4"><h2>Left to spend in ${mname(k)} <a class="more" href="#month-${k}">All ›</a></h2><div class="dvbars">${pv.map(z=>{ const r=z.p-z.s, u=z.s/z.p, col=u>1?'#e0708e':u>=.85?'#e3b23c':'#50b694'; return `<div class="r"><span>${esc(z.c.name)}</span><div class="t"><b style="width:${Math.min(100,u*100)}%;background:${col}"></b></div><span class="pc" style="color:${u>1?'#d0577a':u>=.85?'#a8801c':'#2f8a6c'};font-weight:600">${money(Math.abs(r)).split('.')[0]} ${r<0?'over':'left'}</span></div>`; }).join('')||'<p class="dvempty">Give your categories a monthly amount in settings.</p>'}</div><div class="dvkey"><span><i class="dvdot" style="background:#50b694"></i>Plenty left</span><span><i class="dvdot" style="background:#e3b23c"></i>Nearly gone</span><span><i class="dvdot" style="background:#e0708e"></i>Over</span></div></div>`;
   const hu=headsUp(k);
-  const c3=`<div class="card dv4 dvhu"><h2>Heads up</h2>${hu.join('')||'<p class="dvempty">Nothing to worry about ✿</p>'}</div>`;
-  const c4=`<div class="card dv4"><h2>Savings <a class="more" href="#${T().savings?'savings':'sinking'}">Jars ›</a></h2>${gs.length?`<div class="dvjars">${gs.slice(0,4).map(g=>{ const sv=num(g.start)+putInto(g.id), tg=num(g.target); return `<a href="#${g.kind==='Sinking fund'?'sinking':'savings'}">${jarSvg(tg?sv/tg:0)}<b>${esc(g.name)}</b><span>${money(sv).split('.')[0]}${tg?' of '+money(tg).split('.')[0]:''}</span></a>`; }).join('')}</div>`:`<p class="dvempty">Set up a savings goal and watch the jar fill.</p>`}</div>`;
+  const c3=`<div class="card dv4 dvhu"><h2>Heads up for ${mname(k)}</h2>${hu.join('')||'<p class="dvempty">Nothing to worry about ✿</p>'}</div>`;
+  const c4=`<div class="card dv4"><h2>Savings so far <a class="more" href="#${T().savings?'savings':'sinking'}">Jars ›</a></h2>${gs.length?`<div class="dvjars">${gs.slice(0,4).map(g=>{ const sv=num(g.start)+putInto(g.id), tg=num(g.target); return `<a href="#${g.kind==='Sinking fund'?'sinking':'savings'}">${jarSvg(tg?sv/tg:0)}<b>${esc(g.name)}</b><span>${money(sv).split('.')[0]}${tg?' of '+money(tg).split('.')[0]:''}</span></a>`; }).join('')}</div>`:`<p class="dvempty">Set up a savings goal and watch the jar fill.</p>`}</div>`;
   const yr=yOf(k), ks=MS.map((_,i)=>ym(yr,i)), bm=ks.map(kk=>inRange(kk)?billItems(kk).reduce((a,b)=>a+b.amt,0):0), mx=Math.max(1,...bm), avg=bm.filter(Boolean).reduce((a,b)=>a+b,0)/(bm.filter(Boolean).length||1), hiI=bm.indexOf(Math.max(...bm));
-  const c5=`<div class="card dv5"><h2>Bills by month <a class="more" href="#bills">${yr}</a></h2>${bm.some(Boolean)?`<div class="dvyb">${ks.map((kk,i)=>{ const hi=bm[i]>avg*1.05; return `<a class="${hi?'hi':''}" href="#calendar-${kk}" title="${MONTHS[i]}: ${money(bm[i])}">${i===hiI&&hi?'<em>Big month</em>':''}<b style="height:${bm[i]/mx*92}%"></b>${MS[i][0]}</a>`; }).join('')}</div>`:`<p class="dvempty">Add your bills to see your big months coming.</p>`}</div>`;
+  const c5=`<div class="card dv5"><h2>Bills each month in ${yr} <a class="more" href="#bills">Bills ›</a></h2>${bm.some(Boolean)?`<div class="dvyb">${ks.map((kk,i)=>{ const hi=bm[i]>avg*1.05; return `<a class="${hi?'hi':''}" href="#calendar-${kk}" title="${MONTHS[i]}: ${money(bm[i])}">${i===hiI&&hi?'<em>Big month</em>':''}<b style="height:${bm[i]/mx*92}%"></b>${MS[i][0]}</a>`; }).join('')}</div>`:`<p class="dvempty">Add your bills to see your big months coming.</p>`}</div>`;
   let c6; const pl=ds.length?plan():null;
-  if(dT) c6=`<div class="card dv3"><h2>Debt <a class="more" href="#debt">Plan ›</a></h2><div style="flex:1;display:flex;flex-direction:column;justify-content:center">${pl&&!pl.stuck?`<span class="note" style="margin:0">Debt free</span><div class="dvdebt">${pl.when}</div>`:''}<div class="dvpb"><b style="width:${Math.min(100,dP/dT*100)}%"></b></div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">${Math.round(dP/dT*100)}% paid</span><span>${money(dP).split('.')[0]}</span></div></div></div>`;
+  if(dT) c6=`<div class="card dv3"><h2>All your debt <a class="more" href="#debt">Plan ›</a></h2><div style="flex:1;display:flex;flex-direction:column;justify-content:center">${pl&&!pl.stuck?`<span class="note" style="margin:0">Debt free</span><div class="dvdebt">${pl.when}</div>`:''}<div class="dvpb"><b style="width:${Math.min(100,dP/dT*100)}%"></b></div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">${Math.round(dP/dT*100)}% paid</span><span>${money(dP).split('.')[0]}</span></div></div></div>`;
   else c6=`<div class="card dv3"><h2>${mname(k)} goal</h2>${area('m'+k,'goal','Save £200 for Christmas...','box white')}</div>`;
   return head+`<div class="dvw"><div class="dvg">${hero}${c1}${c2}${c3}${c4}${c5}${c6}</div></div>`;
 }
@@ -654,7 +655,7 @@ LLP.start({prefix:PREVIEW?'llpb-demo:':'llpb:',defaults:DEFAULTS,
   render(s){ route=parseHash(); let html='';
     switch(route.v){ case 'builder': html=vBuilder(route.n); break; case 'month': html=vMonth(route.k||curYM()); break; case 'year': html=vYear(route.y||yOf(curYM())); break;
       case 'bills': html=vBills(); break; case 'subs': html=vSubs(); break; case 'savings': html=vJars('savings'); break; case 'sinking': html=vJars('sinking'); break; case 'debt': html=vDebt(); break;
-      case 'paycheck': html=vPaycheck(route.k||curYM()); break; case 'nospend': html=vNospend(route.k||curYM()); break; case 'calendar': html=vCalendar(route.k||curYM()); break; case 'compare': html=vCompare(); break; case 'start': html=vStart(); break; case 'setup': html=vSetup(); break; default: html=vDash(); }
+      case 'paycheck': html=vPaycheck(route.k||curYM()); break; case 'nospend': html=vNospend(route.k||curYM()); break; case 'calendar': html=vCalendar(route.k||curYM()); break; case 'compare': html=vCompare(); break; case 'start': html=vStart(); break; case 'setup': html=vSetup(); break; default: html=vDash(route.k||curYM()); }
     const sh=shell(); return {html,tabs:sh.tabs,side:sh.side,word:DATED?'2027 Budget':'Budget'}; },
   menu,
   liveTotals(){ if(route.v==='month'){ const el=document.getElementById('mtiles'); if(el) el.innerHTML=tiles(route.k||curYM()); const p=document.getElementById('mplan'); if(p){ const b=p.querySelector('.plan,.empty'); if(b) b.outerHTML=planBars(route.k||curYM(),4); } } }
