@@ -3008,7 +3008,7 @@ function seedSample(){
   const T=curDay(), ws=wstart(T), dk='d'+key(T), wk='w'+key(ws), mi=mIdx(T)+1, put=(k,f,v)=>setPath(doc(k),f,v);
   const dd_=n=>{ const x=add(T,n); return `${MS[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==YEAR?' '+x.getFullYear():''}`; };
   put('settings','name','Emma'); put('settings','built',true); put('settings','tone','rainbow');
-  { const V='/sample/vision/', st=list('stickers','list'), mk=(pg,arr)=>arr.forEach(([f,x,y,w,r],i)=>st.push({id:'sv'+pg.length+i,s:'img',src:V+f,pg,x,y,w,r})), lay=[['toast.jpg',13,33,18,-3],['sunset.jpg',54,33,18,3],['tulips.jpg',19,73,15,2],['rose.png',34,27,17,0],['madeformore.png',46,76,25,-4]];
+  { const V='/sample/vision/', st=list('stickers','list'), mk=(pg,arr)=>arr.forEach(([f,x,y,w,r,mx,my,mw],i)=>st.push({id:'sv'+pg.length+i,s:'img',src:V+f,pg,x,y,w,r,mx,my,mw})), lay=[['toast.jpg',13,33,18,-3,28,29,44],['sunset.jpg',54,33,18,3,72,32,44],['tulips.jpg',19,73,15,2,27,57,36],['rose.png',34,27,17,0,70,52,36],['madeformore.png',46,76,25,-4,68,68,40]];
     mk('#vision-'+mi,lay); mk('#vision',lay); put('year','word','Abundance'); }
   put(dk,'focus','Get Christmas organised without the panic');
   [['Order Mia\'s birthday cake',true],['Book the dentist',false],['Finish the client proposal',false]].forEach(([t,c],i)=>{ put(dk,`pri.${i}.t`,t); put(dk,`pri.${i}.c`,c); });
