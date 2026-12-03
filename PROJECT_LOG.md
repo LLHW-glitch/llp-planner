@@ -407,4 +407,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Decision: never use Christina's browser or logins (Etsy flagged her network on 3 Dec).
 - v2 feedback: too much text, not ADHD friendly. Calendar gets its own tab.
 - v3: `dashboard-v3.html` (numbers, charts, 3 short heads-up pills only) and `calendar-v3.html` (month grid, bills with amounts, weekly totals).
-- To do: her OK on v3, then build into `budget/index.html` as a new version.
+- v3 approved as the starting point. Built into `app/budget/index.html` (previous version kept as `index-v2.html`):
+  - New dashboard: safe to spend (left this month, per day until payday), 4 rings, auto sticky note, spending donut, plan vs actual, 3 auto heads-up pills, savings jars, bills by month, debt.
+  - New Calendar tab (`#calendar-YYYYMM`): bills on their dates, tap to tick paid, payday, no-spend days, weekly totals.
+  - New Compare tab (`#compare`): pick two months, paired bars for totals and categories, green/coral change chips.
+  - Regular pay now has an optional Pay day (setup and builder).
+  - Optional tabs (Subscriptions, Paychecks, No spend) still switch on from the + menu or Settings.
+- To do: Christina's tweaks on the built version.
