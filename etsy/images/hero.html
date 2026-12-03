@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Forum;src:url(fonts/forum.woff2)}
+@font-face{font-family:Fig;font-weight:400;src:url(fonts/fig400.woff2)}
+@font-face{font-family:Fig;font-weight:600;src:url(fonts/fig600.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(fonts/fig700.woff2)}
+@font-face{font-family:Dance;src:url(fonts/dance.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1250px;height:1000px;overflow:hidden;font-family:Fig,sans-serif;color:#2b2427;
+ background:radial-gradient(ellipse at 50% 30%,#fffaf6 0%,#f8ede6 55%,#efdfd5 100%);position:relative}
+.grain{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(150,110,90,.12) 1px,transparent 1px);background-size:5px 5px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.kick{position:absolute;top:46px;left:0;right:0;text-align:center;font-size:15px;letter-spacing:.42em;font-weight:600;color:#8a6a5e}
+.kick:before,.kick:after{content:"";display:inline-block;width:46px;height:1px;background:#c9a998;vertical-align:middle;margin:0 18px}
+h1{position:absolute;top:78px;left:0;right:0;text-align:center;font-family:Forum;font-weight:400;font-size:96px;line-height:1;color:#2b2427;letter-spacing:-.01em}
+h1 em{display:block;font-family:Dance;font-style:normal;font-size:104px;line-height:.95;margin-top:-6px;
+ background:linear-gradient(90deg,#e0789a 0%,#ef9a6a 25%,#d9b54a 45%,#6fbf98 65%,#62a0d8 82%,#a982d6 100%);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;top:292px;left:0;right:0;text-align:center;font-size:21px;line-height:1.5;color:#5f5257}
+.sub b{color:#2b2427}
+/* devices */
+.mac{position:absolute;left:285px;top:372px;width:740px}
+.mac .lid{background:#1d1d1f;border-radius:26px 26px 8px 8px;padding:16px 16px 22px;box-shadow:0 40px 70px rgba(80,40,30,.28),inset 0 0 0 2px #3a3a3d}
+.mac .lid img{display:block;width:100%;border-radius:6px}
+.mac .cam{position:absolute;top:6px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#333}
+.mac .base{height:24px;margin:0 -62px;background:linear-gradient(#e9e7ea,#bdbbc0 70%,#8f8d92);border-radius:0 0 26px 26px;position:relative;box-shadow:0 26px 40px rgba(80,40,30,.3)}
+.mac .base:before{content:"";position:absolute;left:50%;top:0;width:130px;margin-left:-65px;height:9px;background:#a9a7ac;border-radius:0 0 10px 10px}
+.ipad{position:absolute;left:36px;top:478px;width:380px;transform:rotate(-4deg);background:#2a2a2d;border-radius:30px;padding:14px;box-shadow:0 34px 60px rgba(80,40,30,.3),inset 0 0 0 2px #4a4a4f}
+.ipad img{display:block;width:100%;border-radius:16px}
+.phone{position:absolute;left:985px;top:418px;width:218px;background:#1a1a1c;border-radius:44px;padding:10px;box-shadow:0 34px 60px rgba(80,40,30,.35),inset 0 0 0 2px #444}
+.phone .scr{background:#fff;border-radius:34px;padding-top:30px;overflow:hidden}.phone img{display:block;width:100%}
+.phone .isl{position:absolute;top:18px;left:50%;width:64px;height:19px;margin-left:-32px;background:#000;border-radius:14px}
+/* stickers */
+.stk{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 28px rgba(80,40,30,.22)}
+.s1{left:60px;top:318px;width:150px;height:150px;background:#f6e3d8;border:2px solid #fff;transform:rotate(-10deg)}
+.s1 small{font-size:12px;letter-spacing:.3em;font-weight:700;color:#8a6a5e}
+.s1 b{font-family:Dance;font-weight:400;font-size:34px;line-height:1;color:#c55f80;margin:4px 0}
+.s2{left:1050px;top:300px;width:156px;height:156px;background:#2b2427;color:#fff;transform:rotate(9deg)}
+.s2 b{font-family:Forum;font-weight:400;font-size:34px;line-height:1}
+.s2 small{font-size:11.5px;letter-spacing:.24em;font-weight:600;margin-top:6px;color:#f3d6df}
+.s3{left:455px;top:806px;width:auto;height:auto;border-radius:999px;padding:11px 22px;background:#fff;flex-direction:row;gap:10px;font-weight:600;font-size:17px;color:#2b2427}
+.s3 i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7cc4a0,#6fa8dc);display:inline-block}
+.bar{position:absolute;left:0;right:0;bottom:0;height:74px;background:#2b2427;color:#fff;display:flex;align-items:center;justify-content:center;gap:26px;font-size:21px;letter-spacing:.3em;font-weight:600}
+.bar span{color:#e58aa6}
+</style></head><body>
+<div class="grain"></div>
+<div class="blob" style="left:-80px;top:520px;width:420px;height:420px;background:#f7c9d6"></div>
+<div class="blob" style="left:900px;top:560px;width:420px;height:380px;background:#cfe4f5"></div>
+<div class="blob" style="left:480px;top:620px;width:360px;height:300px;background:#fbe3b8"></div>
+<p class="kick">LIVE LOVE PLANNERS · ONLINE PLANNER</p>
+<h1>Your whole 2027,<em>all in one place</em></h1>
+<p class="sub">On your <b>phone, iPad and laptop</b>, always in sync.<br>Plans, reminders, habits, budget and 50+ extra pages.</p>
+<div class="ipad"><img src="ipad-month.png"></div>
+<div class="mac"><div class="lid"><span class="cam"></span><img src="laptop-dash.png"></div><div class="base"></div></div>
+<div class="phone"><span class="isl"></span><div class="scr"><img src="phone-day.png"></div></div>
+<div class="stk s1"><small>PHONE</small><b>iPad + laptop</b><small>ANY BROWSER</small></div>
+<div class="stk s2"><b>Pay once</b><small>NO SUBSCRIPTION</small></div>
+<div class="stk s3"><i></i>Syncs with Google &amp; Apple Calendar</div>
+<div class="bar">NO APP TO DOWNLOAD <span>•</span> PAY ONCE <span>•</span> EVERY DEVICE</div>
+</body></html>

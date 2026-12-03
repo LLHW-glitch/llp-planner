@@ -453,6 +453,19 @@ input[data-date]{cursor:pointer}
 .dhead h1{font-family:var(--display);font-weight:400;font-size:32px;margin:0;line-height:1.1}
 .dsub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 2px;font-weight:600}
 .dsub2{color:var(--muted);margin:2px 0 0;font-size:13.5px}
+.dcol{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}.dcol>.wkcard{flex:none;max-height:50%}.dcol>.hcardd{flex:1;min-height:0}
+.wkcard h2{display:flex;align-items:center;justify-content:space-between;font-size:15px!important;letter-spacing:.08em;text-transform:uppercase}
+.wknav{display:flex;gap:4px}.wknav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+.wkstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:2px 0 8px}
+.wkd{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 4px;border:0;border-radius:12px;background:none;cursor:pointer;color:var(--ink);font:inherit}
+.wkd span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.wkd b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1}.wkd i{font-style:normal;font-size:11px;line-height:1;color:var(--line);letter-spacing:1px;height:10px}
+.wkd.td b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.wkd.on{background:var(--line);color:#fff}.wkd.on span,.wkd.on i{color:#fff}
+.wkl{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px!important}
+.wklist{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.wki{display:grid;grid-template-columns:22px 50px minmax(0,1fr);align-items:center;gap:6px;padding:3px 0;border-bottom:1px dashed var(--rule);font-size:13.5px}
+.wki .wkt{font-size:12px;color:var(--muted);white-space:nowrap}.wki .wkv small{font-size:10.5px;color:var(--muted);margin-left:4px}
+.wki.done .wkv{text-decoration:line-through;color:var(--muted)}.wkdot{width:8px;height:8px;border-radius:50%;background:var(--line);margin-left:6px}
 .dash3{display:grid;grid-template-columns:1.15fr 1fr 1fr .85fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:14px;flex:1;min-height:0}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .pchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px 4px 6px;font-size:12.5px;background:var(--light);cursor:pointer;max-width:100%}
@@ -2144,7 +2157,7 @@ function calLink(title, dt, startMins, len){
 }
 const stepOf = s => (s.to - s.from > 12) ? 60 : s.step;
 const hbKey = d => 'hb'+d.getFullYear()+pad(d.getMonth()+1);
-const tmins = t => { const m=/^(\d{1,2}):(\d{2})$/.exec(t||''); return m? (+m[1])*60+(+m[2]) : null; };
+const tmins = t => { const m=/^(\d{1,2}):?(\d{2})$/.exec(String(t||'').trim()); return m? (+m[1])*60+(+m[2]) : null; };
 
 /* ---------- store ----------
    Saved field by field: each box is written on its own (flat keys like "pri~0~t"), so one save can never wipe another,
@@ -2308,7 +2321,7 @@ function monthEntries(m){
     Object.entries(dd.sched||{}).filter(([k,v])=>typeof v==='string'&&v.trim()).sort().forEach(([k,v])=>put(d,{y:'task',t:`${label12(+k.slice(1,3)*60+ +k.slice(3,5)).replace(' ','')} ${v}`,done:getPath(dd,'schedc.'+k)===true}));
     (Array.isArray(dd.rem)?dd.rem:[]).forEach(r=>{ if(r&&r.t) put(d,{y:'rem',t:(r.time?r.time+' ':'')+r.t}); }); }
   for(let w=first; w<=last; w=add(w,7)) (Array.isArray((docs['w'+key(w)]||{}).rem)?docs['w'+key(w)].rem:[]).forEach(r=>{ if(r&&r.t) put(add(w,+(r.day||0)),{y:'rem',t:(r.time?r.time+' ':'')+r.t}); });
-  for(const mm of [m-1,m,m+1]){ if(mm<0||mm>11) continue;
+  for(const mm of [m-1,m,m+1]){ if(mm<-1||mm>11) continue; const parseMD=str=>pmd(str,mm);
     (Array.isArray((docs['money'+(mm+1)]||{}).bills)?docs['money'+(mm+1)].bills:[]).forEach(b=>{ if(b&&b.name) put(parseMD(b.due),{y:'bill',t:b.name+(b.amt?' '+fmtMoney(num(b.amt),set().cur).replace(/\.00$/,''):''),done:!!b.paid}); });
     (Array.isArray((docs['m'+(mm+1)]||{}).dates)?docs['m'+(mm+1)].dates:[]).forEach(x=>{ if(x&&x.t) put(parseMD(x.d),{y:'date',t:x.t}); });
     (Array.isArray((docs['workout'+(mm+1)]||{}).log)?docs['workout'+(mm+1)].log:[]).forEach(x=>{ if(x&&x.act) put(parseMD(x.date),{y:'workout',t:x.act+(x.dur?' '+x.dur:'')}); }); }
@@ -2608,9 +2621,11 @@ const mIdx = d => d<mk(YEAR,0,1) ? -1 : d.getMonth();   /* month index used in r
 function curDay(){ return planDay(today()); }
 function parseMD(str){ if(!str) return null; let m=/^\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/.exec(str); if(m){ const mi=MS.findIndex(x=>x.toLowerCase()===m[1].toLowerCase()); if(mi>-1) return mk(m[3]?+m[3]:YEAR,mi,+m[2]); }
   m=/^\s*(\d{1,2})[\/.](\d{1,2})/.exec(str); if(m) return mk(YEAR,+m[2]-1,+m[1]); m=/^\s*(\d{1,2})\s+([A-Za-z]{3})/.exec(str); if(m){ const mi=MS.findIndex(x=>x.toLowerCase()===m[2].toLowerCase()); if(mi>-1) return mk(YEAR,mi,+m[1]); } return null; }
+function pmd(str,mm){ const p=parseMD(str); return (p&&mm<0&&!/\d{4}/.test(String(str)))?mk(YEAR-1,p.getMonth(),p.getDate()):p; }
 function deadlines(from){
   const out=[], to=add(from,45), inR=d=>d&&d>=from&&d<=to;
-  for(const mm of [from.getMonth(), (from.getMonth()+1)%12]){
+  for(const mm of [mIdx(from), Math.min(11,mIdx(from)+1)]){
+    const parseMD=str=>pmd(str,mm);
     const md=doc('money'+(mm+1)); (Array.isArray(md.bills)?md.bills:[]).forEach(b=>{ if(b&&b.name&&!b.paid){ const d=parseMD(b.due); if(inR(d)) out.push({d,t:`Pay ${b.name}`,x:b.amt?fmtMoney(num(b.amt),set().cur):'',kind:'Bill'}); } });
     const m_=doc('m'+(mm+1)); (Array.isArray(m_.dates)?m_.dates:[]).forEach(x=>{ if(x&&x.t){ const d=parseMD(x.d); if(inR(d)) out.push({d,t:x.t,kind:'Date'}); } });
   }
@@ -2623,6 +2638,22 @@ const rel = (d,from) => { const n=Math.round((d-from)/864e5); return n===0?'Toda
 function donut(parts,size=150){ const tot=parts.reduce((a,p)=>a+p.v,0)||1, r=size/2-12, c=2*Math.PI*r; let off=0;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);flex:none">${parts.filter(p=>p.v>0).map(p=>{ const len=p.v/tot*c; const el=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p.c}" stroke-width="20" stroke-dasharray="${Math.max(0,len-2)} ${c}" stroke-dashoffset="${-off}"/>`; off+=len; return el; }).join('')||`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--mint)" stroke-width="20"/>`}</svg>`; }
 const VART='<svg class="vart" viewBox="0 0 220 260" aria-hidden="true"><defs><mask id="vm1"><rect width="220" height="260" fill="#fff"/><circle cx="128" cy="86" r="40" fill="#000"/></mask><mask id="vm2"><circle cx="108" cy="102" r="46" fill="#fff"/></mask></defs><g class="vl"><circle cx="108" cy="102" r="46" mask="url(#vm1)"/><circle cx="128" cy="86" r="40" mask="url(#vm2)"/><path d="M160 37Q160 50 173 50Q160 50 160 63Q160 50 147 50Q160 50 160 37Z"/><path d="M52 56Q52 64 60 64Q52 64 52 72Q52 64 44 64Q52 64 52 56Z"/><path d="M178 125Q178 132 185 132Q178 132 178 139Q178 132 171 132Q178 132 178 125Z"/><path d="M66 160Q66 170 76 170Q66 170 66 180Q66 170 56 170Q66 170 66 160Z"/><path d="M150 182Q150 188 156 188Q150 188 150 194Q150 188 144 188Q150 188 150 182Z"/><path class="vd" d="M52 64L92 40L160 50L188 92L178 132"/><path class="vd" d="M30 222C70 196 120 214 196 176"/><circle cx="92" cy="40" r="2.2" class="vf"/><circle cx="188" cy="92" r="2.2" class="vf"/><circle cx="40" cy="120" r="1.8" class="vf"/><circle cx="120" cy="230" r="1.8" class="vf"/><circle cx="196" cy="214" r="1.6" class="vf"/><circle cx="24" cy="40" r="1.6" class="vf"/><path d="M196 167Q196 176 205 176Q196 176 196 185Q196 176 187 176Q196 176 196 167Z"/></g></svg>';
+function dayItems(dd){
+  const k='d'+key(dd), D=docs[k]||{}, out=[];
+  (Array.isArray(D.pri)?D.pri:[]).forEach((x,i)=>{ if(x&&x.t) out.push({t:-2,v:x.t,tag:'Priority',k,f:`pri.${i}.c`,done:!!x.c}); });
+  Object.entries(D.sched||{}).filter(([s,v])=>typeof v==='string'&&v.trim()).forEach(([s,v])=>out.push({t:+s.slice(1,3)*60+ +s.slice(3,5),v,k,f:'schedc.'+s,done:getPath(D,'schedc.'+s)===true}));
+  recurOn(dd).forEach(r=>out.push({t:r.time?tmins(r.time):-1,v:r.t,tag:'↻',k,f:'rc.'+r.id,done:getPath(D,'rc.'+r.id)===true}));
+  (Array.isArray(D.rem)?D.rem:[]).forEach(r=>{ if(r&&r.t) out.push({t:r.time?tmins(r.time):-1,v:r.t,tag:'Reminder'}); });
+  list('brain','list',0).forEach(x=>{ if(x&&x.t&&!x.done&&x.date){ const p=bdDate?bdDate(x.date):parseMD(x.date); if(p&&sameDay(p,dd)) out.push({t:-1,v:x.t,tag:'Brain dump'}); } });
+  return out.sort((a,b)=>a.t-b.t);
+}
+function weekCard(d){
+  const sel=UI.wkSel&&parse(UI.wkSel)?parse(UI.wkSel):d, ws=wstart(sel), days=[0,1,2,3,4,5,6].map(i=>add(ws,i)), its=dayItems(sel);
+  const strip=days.map(dd=>{ const n=dayItems(dd).length, on=sameDay(dd,sel); return `<button class="wkd${on?' on':''}${sameDay(dd,today())?' td':''}" data-ui="wkSel|${key(dd)}" aria-label="${fmtLong(dd)}"><span>${DAYS[dd.getDay()].slice(0,3)}</span><b>${dd.getDate()}</b><i>${'•'.repeat(Math.min(3,n))||'&nbsp;'}</i></button>`; }).join('');
+  const lbl=sameDay(sel,today())?'Today':sameDay(sel,add(today(),1))?'Tomorrow':`${DAYS[sel.getDay()]} ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0,3)}`;
+  const rows=its.length?its.map(x=>`<div class="wki${x.done?' done':''}">${x.k?chk(x.k,x.f,true,'Done',true):'<span class="wkdot"></span>'}<span class="wkt">${x.t>=0?label12(x.t):x.tag==='Priority'?'Top 3':''}</span><span class="wkv">${esc(x.v)}${x.tag&&x.tag!=='Priority'?` <small>${x.tag}</small>`:''}</span></div>`).join(''):`<p class="empty">Nothing planned yet. <a href="#day-${key(sel)}">Plan this day</a>.</p>`;
+  return `<div class="card wkcard"><h2><span>${MONTHS[sel.getMonth()]} ${sel.getFullYear()}</span><span class="wknav"><button data-ui="wkSel|${key(add(sel,-7))}" aria-label="Previous week">‹</button><button data-ui="wkSel|${key(add(sel,7))}" aria-label="Next week">›</button></span></h2><div class="wkstrip">${strip}</div><p class="lbl wkl">${lbl} <a class="more" href="#day-${key(sel)}">Open day ›</a></p><div class="wklist">${rows}</div></div>`;
+}
 function vDash(){
   const s=set(), d=curDay(), m=mIdx(d), dk='d'+key(d), mk_='m'+(m+1), hk=hbKey(d);
   const hr=new Date().getHours(), hello=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
@@ -2642,7 +2673,7 @@ function vDash(){
   const hdone=hs.filter((x,hi)=>tick(hi,d)).length, flame='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/></svg>';
   const hrows=hs.map((x,hi)=>{ const on=tick(hi,d); let st=0; for(let i=on?0:1;i<366;i++){ if(tick(hi,add(d,-i))) st++; else break; }
     return `<div class="hrow${on?' on':''}"><button class="hbig${on?' on':''}" data-set="${hk}|g.h${hi}.d${d.getDate()}|${on?'':'true'}" aria-label="Tick ${esc(x.t)} for today"></button><div class="hname"><b>${esc(x.t)}</b>${st?`<span class="hstreak">${flame}${st} day${st>1?'s':''}</span>`:''}</div><div class="hdots">${wk.map(dd=>{ const t=tick(hi,dd); return `<button class="${t?'on':''}${key(dd)===key(d)?' td':''}" data-set="${hbKey(dd)}|g.h${hi}.d${dd.getDate()}|${t?'':'true'}" aria-label="${esc(x.t)} ${fmtShort(dd)}" title="${DAYS[dd.getDay()].slice(0,3)} ${dd.getDate()}">${DAYS[dd.getDay()][0]}</button>`; }).join('')}</div></div>`; }).join('');
-  const habits=`<div class="card" style="grid-column:2;grid-row:1 / span 2"><h2>Habits today <a class="lblic" href="#habits-${mIdx(d)+1}" title="Open my habit tracker" aria-label="Open my habit tracker"><svg viewBox="0 0 24 24">${MIC.habits}</svg></a></h2>${hs.length?`<div class="hsum">${ring(hs.length?hdone/hs.length:0,hdone+'/'+hs.length,'',46)}<span>${hdone===hs.length?'All done today. Lovely!':hdone?`${hdone} of ${hs.length} done today. Keep going!`:'Tap a circle when you\'ve done it'}</span></div><div class="hlist">${hrows}</div>`:`<p class="empty">Add the habits you want to build in <a href="#setup">settings</a>.</p>`}</div>`;
+  const habits=`<div class="dcol" style="grid-column:2;grid-row:1 / span 2">${weekCard(d)}<div class="card hcardd"><h2>Habits today <a class="lblic" href="#habits-${mIdx(d)+1}" title="Open my habit tracker" aria-label="Open my habit tracker"><svg viewBox="0 0 24 24">${MIC.habits}</svg></a></h2>${hs.length?`<div class="hsum">${ring(hs.length?hdone/hs.length:0,hdone+'/'+hs.length,'',46)}<span>${hdone===hs.length?'All done today. Lovely!':hdone?`${hdone} of ${hs.length} done today. Keep going!`:'Tap a circle when you\'ve done it'}</span></div><div class="hlist">${hrows}</div>`:`<p class="empty">Add the habits you want to build in <a href="#setup">settings</a>.</p>`}</div></div>`;
   // this month
   const qn=Math.floor(m/3)+1, qg=list('q'+qn,'goals',3).filter(g=>g&&g.t);
   const month=`<div class="card" style="grid-column:3;grid-row:1"><h2>${MONTHS[m]} <a class="more" href="#month-${m+1}">Open month ›</a></h2>${area(mk_,'focus',"This month's focus")}<p class="lbl" style="margin:8px 0 2px">Top priorities</p>${checklist(mk_,'pri',{min:3,numbered:true,fixed:true})}${qg.length?`<p class="lbl" style="margin:8px 0 4px">Q${qn} goals</p>${qg.map(g=>{ const st=(g.steps||[]).filter(x=>x&&x.t), dn=st.filter(x=>x.c).length, pc=st.length?Math.round(dn/st.length*100):0; return `<div class="hbar" style="grid-template-columns:minmax(0,1fr) 70px 34px"><span>${esc(g.t)}</span><span class="bar"><i style="width:${pc}%"></i></span><b>${pc}%</b></div>`; }).join('')}`:''}</div>`;
@@ -2973,13 +3004,17 @@ function vGoalPlan(k,head){
 /* ---------- sample planner for the preview link (?demo&sample) ---------- */
 function seedSample(){
   const T=curDay(), ws=wstart(T), dk='d'+key(T), wk='w'+key(ws), mi=mIdx(T)+1, put=(k,f,v)=>setPath(doc(k),f,v);
-  put('settings','name','Emma'); put('settings','built',true); put('settings','tone','blush');
+  const dd_=n=>{ const x=add(T,n); return `${MS[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==YEAR?' '+x.getFullYear():''}`; };
+  put('settings','name','Emma'); put('settings','built',true); put('settings','tone','rainbow');
   put(dk,'focus','Get Christmas organised without the panic');
   [['Order Mia\'s birthday cake',true],['Book the dentist',false],['Finish the client proposal',false]].forEach(([t,c],i)=>{ put(dk,`pri.${i}.t`,t); put(dk,`pri.${i}.c`,c); });
   [['t0700','Gym class',true],['t0900','School run',true],['t1000','Client call',false],['t1200','Lunch with Sophie',false],['t1500','School pick up',false],['t1700','Swimming lessons',false],['t1900','Wrap presents',false]].forEach(([s_,v,c])=>{ put(dk,'sched.'+s_,v); if(c) put(dk,'schedc.'+s_,true); });
   [['Wrap teacher gift',true],['Pay window cleaner',false],['Call Mum',false]].forEach(([t,c],i)=>{ put(dk,`ptodo.${i}.t`,t); if(c) put(dk,`ptodo.${i}.c`,true); });
   [['Send invoice',true],['Reply to emails',false],['Plan January content',false]].forEach(([t,c],i)=>{ put(dk,`wtodo.${i}.t`,t); if(c) put(dk,`wtodo.${i}.c`,true); });
   put(dk,'rem.0.t','Bin day tonight'); put(dk,'rem.0.time','1900');
+  [[1,[['t0900','Food shop'],['t1100','Dentist'],['t1530','Swimming lessons']],'Pay school dinner money'],[2,[['t1000','Christmas fair'],['t1400','Coffee with Jess']],''],[3,[['t0830','School run'],['t1300','Client call'],['t1800','Wrap presents']],'Order party balloons'],[4,[['t1100','Mia\'s party'],['t1600','Tidy up']],''],[-1,[['t0900','Planning session'],['t1100','Farmers market']],''],[-2,[['t1000','Yoga'],['t1400','Nail appointment']],'']].forEach(([n,sch,rem])=>{ const k='d'+key(add(T,n)); sch.forEach(([s_,v])=>put(k,'sched.'+s_,v)); if(n<0) sch.forEach(([s_])=>put(k,'schedc.'+s_,true)); if(rem) put(k,'rem.0.t',rem); });
+  [[0,'Finish the gift list',false],[1,'Book Christmas food delivery',false]].forEach(([n,t,c],i)=>{ const k='d'+key(add(T,1)); put(k,`pri.${i}.t`,t); });
+  [['Christmas',dd_(20),'600'],['Holiday','Jul 1','3000']].forEach(([n,by,tg],i)=>{ put('tpl-savings',`items.${i}.name`,n); put('tpl-savings',`items.${i}.by`,by); put('tpl-savings',`items.${i}.target`,tg); });
   const wd=['Gym 7am · Client call 10am · Swimming 5pm','Food shop · Book dentist','Christmas fair at school','Mia\'s birthday party prep','Mia\'s birthday!','Christmas tree shopping','Family walk · Sunday roast'];
   wd.forEach((t,i)=>put(wk,'days.d'+i,t));
   ['Finish the gift list','Book Christmas food delivery','Plan Mia\'s party'].forEach((t,i)=>put(wk,`pri.${i}.t`,t));
@@ -2989,7 +3024,7 @@ function seedSample(){
   const mk_='m'+mi; put(mk_,'focus','A calm, cosy and organised Christmas');
   ['Get all presents bought by the 15th','Plan the Christmas Day menu','Keep up the morning walks'].forEach((t,i)=>put(mk_,`pri.${i}.t`,t));
   [['Save £150 for Christmas',true],['Read 2 books',false],['Declutter the toy box',false]].forEach(([t,c],i)=>{ put(mk_,`goals.${i}.t`,t); if(c) put(mk_,`goals.${i}.c`,true); });
-  [['5 Dec','Christmas fair'],['18 Dec','School breaks up'],['25 Dec','Christmas Day']].forEach(([d,t],i)=>{ put(mk_,`dates.${i}.d`,d); put(mk_,`dates.${i}.t`,t); });
+  [[1,'Christmas fair at school'],[4,'Mia\'s birthday'],[8,'Nativity play'],[15,'School breaks up']].map(([n,t])=>[dd_(n),t]).forEach(([d,t],i)=>{ put(mk_,`dates.${i}.d`,d); put(mk_,`dates.${i}.t`,t); });
   put('m1','focus','Fresh start: one small step every day'); ['Book a holiday','Start couch to 5k','Sort out the budget'].forEach((t,i)=>put('m1',`pri.${i}.t`,t));
   [['Run my first 5k',false],['Save £3,000 for a holiday',false],['Read 24 books',false],['Launch my small business',false],['Weekly date nights',true],['Drink more water',false]].forEach(([t,c],i)=>{ put('year',`goals.${i}.t`,t); if(c) put('year',`goals.${i}.c`,true); });
   put('year','word','Bloom');
@@ -2997,7 +3032,7 @@ function seedSample(){
   [['Run my first 5k',['Buy running shoes','Download couch to 5k','Run 3 times a week','Book a local 5k']],['Save for a holiday',['Open a savings pot','Set up a standing order','Cancel 2 subscriptions']],['Launch my shop',['Pick a name','Make 5 products','Open on Etsy']]].forEach(([g,st],i)=>{ put('q1',`goals.${i}.t`,g); st.forEach((x,j)=>{ put('q1',`goals.${i}.steps.${j}.t`,x); if(j<(i===0?2:1)) put('q1',`goals.${i}.steps.${j}.c`,true); }); });
   const mo='money'+mi;
   [['Salary','2400','2400'],['Child benefit','102','102']].forEach(([a,b,c],i)=>{ put(mo,`inc.${i}.src`,a); put(mo,`inc.${i}.exp`,b); put(mo,`inc.${i}.amt`,c); });
-  [['Rent','1st','950',true],['Council tax','1st','160',true],['Energy','5th','120',true],['Phone','12th','25',false],['Netflix','15th','10.99',false],['Car insurance','20th','48',false]].forEach(([n,d,a,pd],i)=>{ put(mo,`bills.${i}.name`,n); put(mo,`bills.${i}.due`,d); put(mo,`bills.${i}.amt`,a); if(pd) put(mo,`bills.${i}.paid`,true); });
+  [['Rent',dd_(-2),'950',true],['Council tax',dd_(-2),'160',true],['Energy',dd_(-1),'120',true],['Phone',dd_(2),'25',false],['Netflix',dd_(5),'10.99',false],['Car insurance',dd_(9),'48',false],['Gym membership',dd_(12),'32',false]].forEach(([n,d,a,pd],i)=>{ put(mo,`bills.${i}.name`,n); put(mo,`bills.${i}.due`,d); put(mo,`bills.${i}.amt`,a); if(pd) put(mo,`bills.${i}.paid`,true); });
   [['Christmas','150'],['Holiday','100'],['Rainy day','50']].forEach(([g,a],i)=>{ put(mo,`save.${i}.goal`,g); put(mo,`save.${i}.amt`,a); });
   [['1 Dec','Food shop','86.40'],['2 Dec','Christmas cards','12'],['3 Dec','School fair','20']].forEach(([d,w,a],i)=>{ put(mo,`spend.${i}.date`,d); put(mo,`spend.${i}.what`,w); put(mo,`spend.${i}.amt`,a); });
   put(mo,'goal','Spend less on takeaways and put £150 aside for Christmas');
