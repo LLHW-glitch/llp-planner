@@ -5,52 +5,45 @@
 @font-face{font-family:Fig;font-weight:700;src:url(fonts/fig700.woff2)}
 @font-face{font-family:Dance;src:url(fonts/dance.woff2)}
 *{box-sizing:border-box;margin:0}
-body{width:1250px;height:1000px;overflow:hidden;font-family:Fig,sans-serif;color:#2b2427;background:#fbf6f2;position:relative}
-.left{position:absolute;left:0;top:0;bottom:0;width:640px;background:#fffaf6;padding:96px 0 0 78px}
-.kick{font-size:15px;letter-spacing:.34em;font-weight:600;color:#8a6a5e}
-h1{font-family:Forum;font-weight:400;font-size:74px;line-height:1;margin-top:22px;letter-spacing:-.01em}
-h1 em{display:inline-block;font-family:Dance;font-style:normal;font-size:82px;line-height:1;margin-top:2px;padding-right:10px;
- background:linear-gradient(90deg,#e0789a 0%,#ef9a6a 25%,#d9b54a 45%,#6fbf98 65%,#62a0d8 82%,#a982d6 100%);-webkit-background-clip:text;color:transparent}
-.pills{display:flex;gap:10px;margin-top:24px}
-.pills span{border-radius:999px;padding:9px 16px;font-size:13px;letter-spacing:.16em;font-weight:700;background:#f6e3d8;color:#8a4f60}
-.pills span+span{background:#e4eef8;color:#3f6690}
-.intro{margin-top:22px;font-size:19px;line-height:1.5;color:#6b5d62;width:470px}
-.f{display:flex;gap:18px;align-items:flex-start;margin-top:26px;width:500px}
-.f:first-of-type{margin-top:30px}
-.f .ic{flex:none;width:46px;height:46px;border-radius:14px;background:#f8ece5;display:flex;align-items:center;justify-content:center}
-.ic svg{width:24px;height:24px;fill:none;stroke:#c55f80;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.f div b{display:block;font-size:20px;font-weight:600;color:#2b2427;margin-top:1px}
-.f div span{display:block;font-size:15.5px;line-height:1.45;color:#7a6d72;margin-top:3px}
-.right{position:absolute;left:640px;top:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 40%,#fff6f1 0%,#f6e6dd 60%,#efdccf 100%);overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.6}
-.phone{position:absolute;width:250px;background:#1a1a1c;border-radius:46px;padding:10px;box-shadow:0 34px 60px rgba(80,40,30,.32),inset 0 0 0 2px #444}
-.phone .scr{background:#fff;border-radius:37px;padding-top:30px;overflow:hidden;height:520px}.phone img{display:block;width:100%}
-.phone .isl{position:absolute;top:19px;left:50%;width:68px;height:20px;margin-left:-34px;background:#000;border-radius:14px}
-.p1{left:42px;top:150px;transform:rotate(-4deg)}
-.p2{left:318px;top:206px;transform:rotate(4deg)}
-.cap{position:absolute;left:0;right:0;bottom:66px;text-align:center;font-family:Dance;font-size:38px;color:#8a4f60}
-.cap small{display:block;font-family:Fig;font-size:15px;letter-spacing:.06em;color:#8a6a5e;margin-top:4px}
-.bk{position:absolute;left:180px;top:96px;background:#fff;border-radius:999px;padding:10px 18px 10px 12px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;box-shadow:0 12px 26px rgba(80,40,30,.16);z-index:5}
-.bk i{width:26px;height:26px;border-radius:50%;background:#34a853;display:flex;align-items:center;justify-content:center}
-.bk svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+body{width:1250px;height:1000px;overflow:hidden;font-family:Fig,sans-serif;color:#2b2427;position:relative;
+ background:linear-gradient(120deg,#fde3ec 0%,#ffeedd 22%,#fdf5d6 40%,#e2f4ea 60%,#e0eefb 80%,#eee5fb 100%)}
+.wash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+h1{position:absolute;top:30px;left:0;right:0;text-align:center;font-family:Forum;font-weight:400;font-size:80px;line-height:1;color:#2b2427}
+h1 em{display:inline-block;padding:0 14px;font-family:Dance;font-style:normal;font-size:88px;line-height:1;
+ background:linear-gradient(90deg,#e0789a 0%,#ef9a6a 25%,#d9b54a 45%,#56b48a 65%,#4f92d4 82%,#9b74d2 100%);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;top:208px;left:0;right:0;text-align:center;font-size:21px;color:#5f5257}
+.mac{position:absolute;left:175px;top:258px;width:900px;z-index:1}
+.mac .lid{background:#1d1d1f;border-radius:28px 28px 8px 8px;padding:17px 17px 23px;box-shadow:0 40px 70px rgba(80,40,30,.25),inset 0 0 0 2px #3a3a3d}
+.mac .lid img{display:block;width:100%;border-radius:6px}
+.mac .base{height:26px;margin:0 -66px;background:linear-gradient(#e9e7ea,#bdbbc0 70%,#8f8d92);border-radius:0 0 28px 28px;position:relative;box-shadow:0 22px 34px rgba(80,40,30,.22)}
+.mac .base:before{content:"";position:absolute;left:50%;top:0;width:140px;margin-left:-70px;height:9px;background:#a9a7ac;border-radius:0 0 10px 10px}
+.co{position:absolute;width:214px;background:#fff;border-radius:18px;padding:14px 16px 15px;z-index:4;box-shadow:0 16px 32px rgba(70,40,50,.18);border-top:7px solid var(--c)}
+.co b{display:block;font-size:19px;font-weight:700;color:#2b2427}
+.co span{display:block;font-size:14.5px;line-height:1.4;color:#6b5d62;margin-top:4px}
+.co i{position:absolute;top:-19px;left:16px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:3;margin:-11px 0 0 -11px}
+svg.ln{position:absolute;inset:0;width:1250px;height:1000px;z-index:2;pointer-events:none}
+.chips{position:absolute;left:0;right:0;top:902px;display:flex;justify-content:center;gap:12px}
+.chips span{display:flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:600;box-shadow:0 8px 18px rgba(70,40,50,.10)}
+.chips span:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
 </style></head><body>
-<div class="left">
- <p class="kick">MADE FOR REAL LIFE</p>
- <h1>Plan it once,<br><em>see it everywhere</em></h1>
- <div class="pills"><span>50+ BONUS PAGES</span><span>12 COLOUR THEMES</span></div>
- <p class="intro">Your days, money, habits, goals and vision board, all linked together on your phone, tablet and laptop.</p>
- <div class="f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span><div><b>Backed up automatically</b><span>Saves as you type. Lose your phone? Sign in on another device and it's all there.</span></div></div>
- <div class="f"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="10" rx="1.5"/><path d="M1.5 18h15"/><rect x="17" y="8" width="5.5" height="11" rx="1.3"/></svg></span><div><b>Every device, always in sync</b><span>iPhone, Android, iPad, Mac and Windows. Add it on one, it's on all of them.</span></div></div>
- <div class="f"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg></span><div><b>Works with your calendar</b><span>Send any plan to Google or Apple Calendar in one tap.</span></div></div>
- <div class="f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><div><b>Pay once, no subscription</b><span>No monthly fees. Your 2027 planner, ready when you are.</span></div></div>
- <div class="f"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><b>A real app, not a PDF</b><span>No Goodnotes or Notion needed. Opens in your browser and sits on your home screen like an app.</span></div></div>
-</div>
-<div class="right">
- <div class="blob" style="left:-60px;top:560px;width:380px;height:380px;background:#f7c9d6"></div>
- <div class="blob" style="left:330px;top:80px;width:300px;height:300px;background:#cfe4f5"></div>
- <div class="bk"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Saved and synced</div>
- <div class="phone p1"><span class="isl"></span><div class="scr"><img src="phone-dash.png"></div></div>
- <div class="phone p2"><span class="isl"></span><div class="scr"><img src="phone-vision.png"></div></div>
- <p class="cap">Your planner follows you<small>PHONE · TABLET · LAPTOP</small></p>
-</div>
+<div class="wash"></div>
+<h1>Write it once,<br><em>see it everywhere</em></h1>
+<p class="sub">Add something once and it shows up everywhere it should. Nothing gets missed.</p>
+<div class="mac"><div class="lid"><img src="laptop-dash.png"></div><div class="base"></div></div>
+<svg class="ln" viewBox="0 0 1250 1000" fill="none" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round">
+ <path d="M176 407 L 216 407" stroke="#e0789a"/>
+ <path d="M176 637 L 216 637" stroke="#56b48a"/>
+ <path d="M1036 637 L 836 637" stroke="#4f92d4"/>
+ <path d="M1036 469 L 1006 469" stroke="#9b74d2"/>
+</svg>
+<span class="dot" style="--c:#e0789a;left:216px;top:407px"></span>
+<span class="dot" style="--c:#56b48a;left:216px;top:637px"></span>
+<span class="dot" style="--c:#4f92d4;left:836px;top:637px"></span>
+<span class="dot" style="--c:#9b74d2;left:1006px;top:469px"></span>
+<div class="co" style="--c:#e0789a;left:16px;top:350px;width:160px"><i>1</i><b>Today, sorted</b><span>Top 3, schedule and to dos together</span></div>
+<div class="co" style="--c:#56b48a;left:16px;top:580px;width:160px"><i>2</i><b>Nothing slips</b><span>Bills, birthdays and reminders from every page</span></div>
+<div class="co" style="--c:#4f92d4;left:1036px;top:585px;width:198px"><i>4</i><b>Money at a glance</b><span>Your budget updates as you spend</span></div>
+<div class="co" style="--c:#9b74d2;left:1036px;top:400px;width:198px"><i>3</i><b>Your vision, daily</b><span>Vision board photos on your home page</span></div>
+<div class="chips"><span style="--c:#e0789a">Backed up automatically</span><span style="--c:#ef9a6a">Every device, in sync</span><span style="--c:#4f92d4">Google &amp; Apple Calendar</span><span style="--c:#9b74d2">Pay once, no subscription</span></div>
 </body></html>
