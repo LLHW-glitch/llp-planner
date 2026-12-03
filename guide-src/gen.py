@@ -15,7 +15,10 @@ for gid,gname,gintro,pages in GROUPS:
     fl=''.join(f'<li><i>{n}</i><div><b>{l}</b><span>{d}</span></div></li>' for n,(l,d) in enumerate(feats,1))
     short=gname.replace(' templates','').replace('Your ','')
     tiph=f'<div class="tip">{tip}</div>' if tip else ''
-    cards.append(f'<article class="pg" id="p-{sl}"><h3>{title}</h3><p class="what">{what}</p><figure class="shot"><img src="/guide/pages/img/{sl}.jpg" alt="{html.escape(title)} page with numbered labels" width="{w//2}" height="{h//2}" loading="lazy"></figure><ol class="feat">{fl}</ol>{tiph}<div class="pgnav"><a href="#{gid}">&uarr; Back to {short}</a><a href="#top">Back to the top</a></div></article>')
+    from content import WHERE, STAYS
+    wh=WHERE.get(sl,STAYS)
+    whh=f'<div class="where"><b>Where it shows up</b><span>{wh}</span></div>'
+    cards.append(f'<article class="pg" id="p-{sl}"><h3>{title}</h3><p class="what">{what}</p><figure class="shot"><img src="/guide/pages/img/{sl}.jpg" alt="{html.escape(title)} page with numbered labels" width="{w//2}" height="{h//2}" loading="lazy"></figure><ol class="feat">{fl}</ol>{whh}{tiph}<div class="pgnav"><a href="#{gid}">&uarr; Back to {short}</a><a href="#top">Back to the top</a></div></article>')
   jump=''.join(f'<a href="#p-{p[0].replace("-open","")}">{p[2]}</a>' for p in pages)
   secs.append(f'''<section class="part" id="{gid}"><div class="wrap"><h2>{gname}</h2>{f'<p class="intro">{gintro}</p>' if gintro else ''}<nav class="jump" aria-label="{gname}">{jump}</nav>{''.join(cards)}</div></section>''')
 extra='''
@@ -29,6 +32,10 @@ extra='''
 .feat li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .feat b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:1px}
 .pg .tip{margin-top:12px}
+.where{margin-top:12px;display:flex;gap:12px;align-items:flex-start;background:#fff7e9;border:1px solid #f3dcb3;border-radius:14px;padding:12px 16px;font-size:14.5px;color:var(--soft);line-height:1.5}
+.where b{flex:none;color:#a8742a;font-weight:600}
+.where span b{color:var(--ink)}
+@media (max-width:720px){.where{flex-direction:column;gap:2px}}
 .pgnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font-size:14px}
 .pgnav a{color:var(--pinkd);font-weight:600;text-decoration:none}
 .pgnav a:hover{text-decoration:underline}

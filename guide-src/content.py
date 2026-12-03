@@ -400,3 +400,25 @@ GROUPS = [
  ("njournal", "njournal", "Journal notebook", "A named journal with a prompt on every page.", [("Date and title", "Each page gets a date and an optional title."), ("+ Add a page", "Start a new entry.")], None),
 ]),
 ]
+
+STAYS = "Everything you write here stays on this page. Find it again any time with the search at the top of your planner."
+WHERE = {
+ "money": "Bills with a due date show on your <b>month calendar</b> (ticked once paid) and in <b>Upcoming deadlines</b> on your dashboard and quarter page until you tick them paid. Your totals show in the <b>budget tiles on your dashboard</b>. Anything you log in the <b>Spending box on a daily page</b> is added to Spending here for you.",
+ "habits": "Your habits and today's ticks show on your <b>dashboard</b> (Habits today) and on your <b>week pages</b>. Tick them in any of those places and they update everywhere.",
+ "workout": "Every workout with a date shows on that day of your <b>month calendar</b>.",
+ "wellness": "The water here is the same as the water drops in the <b>Food &amp; water box on your daily pages</b>. Fill in either one and both update.",
+ "mvision": "This month's photos show on your <b>dashboard</b> while it's that month.",
+ "vision": "Your word for the year is shared with the <b>Year page</b>, so it shows in both places.",
+ "brain": "Anything you give a day shows on that <b>day's Personal or Work to do list</b>. It stays here until you tick it off.",
+ "recurring": "Each task shows on the right <b>day pages</b> and on your <b>dashboard</b>, ready to tick. Daily and monthly ones also show on your <b>month calendar</b>.",
+ "journal": "Every entry is saved under <b>All entries</b>, newest first.",
+ "organise": "Changes where each page appears in the <b>+ menu</b> for each month.",
+ "savings": "The <b>By when</b> date shows on your <b>month calendar</b> as a goal deadline, and in <b>Upcoming deadlines</b> on your dashboard and quarter page as it gets close.",
+ "debt": "Stays on this page. Want a payment counted in a month's money? Add it under <b>Debt payments</b> on that month's budget too.",
+ "subs": "Stays on this page. Want them in a month's money? Add them under <b>Bills</b> on that month's budget, with the due date, and they'll show on your calendar too.",
+ "sinking": "Stays on this page. To count what you put aside in a month's money, add it under <b>Savings and sinking funds</b> on that month's budget.",
+ "paycheck": "Stays on this page. Your <b>monthly budget</b> is separate, so use whichever suits you, or both.",
+ "meals": "The meals you plan show in the <b>Food &amp; water box on that day's page</b>, and anything you type there shows here. Recipes you pick add their ingredients to the grocery list in one tap.",
+ "recipes": "Pick any saved recipe straight into your <b>meal planner</b> with <b>+ recipe</b>, and its ingredients can go on your grocery list.",
+ "content": "Every post with a date shows on your <b>month calendar</b> (in orange), ticked once it's posted.",
+}
