@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs');const FS='/home/claude/llp-planner/pdf/node_modules/@fontsource/';
-const html=fs.readFileSync(__dirname+'/../pguide/app121.html','utf8');
+const html=fs.readFileSync(__dirname+'/../pguide/app122.html','utf8');
 const css=`@font-face{font-family:'Forum';src:url(https://fonts.gstatic.com/l/forum.woff2)}${[400,500,600,700].map(w=>`@font-face{font-family:'Figtree';font-weight:${w};src:url(https://fonts.gstatic.com/l/fig${w}.woff2)}`).join('')}@font-face{font-family:'Figtree';font-style:italic;src:url(https://fonts.gstatic.com/l/figi.woff2)}@font-face{font-family:'Dancing Script';src:url(https://fonts.gstatic.com/l/dance.woff2)}`;
 const ff={forum:FS+'forum/files/forum-latin-400-normal.woff2',figi:FS+'figtree/files/figtree-latin-400-italic.woff2',dance:FS+'dancing-script/files/dancing-script-latin-400-normal.woff2'};[400,500,600,700].forEach(w=>ff['fig'+w]=FS+`figtree/files/figtree-latin-${w}-normal.woff2`);
 
@@ -11,7 +11,7 @@ await p.route(/fonts\.gstatic\.com\/l\//,r=>{const k=r.request().url().split('/l
 await p.route(/jsdelivr|supabase|trial_events/,r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));
 await p.route('https://app.liveloveplanners.com/**',r=>r.fulfill({status:200,contentType:'text/html',body:html}));
 await p.goto('https://app.liveloveplanners.com/?demo&sample#dashboard');await p.waitForTimeout(2000);
-await p.evaluate(()=>{const x=document.createElement('button');x.dataset.set='settings|tone|rainbow';document.body.appendChild(x);x.click();x.remove();});
+const errs=[];p.on('pageerror',e=>console.log('ERR',e.message));await p.evaluate(()=>{const x=document.createElement('button');x.dataset.set='settings|tone|rainbow';document.body.appendChild(x);x.click();x.remove();});
 await p.evaluate(h=>location.hash=h,hash);await p.waitForTimeout(1500);
 await p.evaluate(()=>{document.querySelectorAll('.gnote').forEach(e=>e.remove());[...document.querySelectorAll('body *')].filter(e=>e.children.length<=2&&/^Preview with sample/.test((e.innerText||'').trim())).forEach(e=>e.style.visibility='hidden');});await p.waitForTimeout(300);
 await p.screenshot({path:`${__dirname}/${n}.png`});await p.close();}
