@@ -262,7 +262,8 @@ GROUPS = [
 
 ("lifestyle", "Lifestyle templates", None, [
  ("travel", "travel", "Travel planner", "Trips, plans and packing lists.", [
-  ("Places to visit", "Your travel wish list. Countries light up on the map."),
+  ("World map", "Tap a country once for been there, twice for want to go. It keeps count of both."),
+  ("Places to visit", "Your travel wish list."),
   ("Things to do", "Ideas for your trips."),
   ("Each trip", "Where you're going, packing checklist, accommodation with check in and out dates, and notes for bookings."),
   ("+ New trip", "Plan more than one."),
@@ -272,10 +273,9 @@ GROUPS = [
   ("Monday to Sunday", "Jobs for each day."),
   ("Monthly jobs", "The bigger jobs that come round once a month."),
  ], None),
- ("reading-open", "reading", "Book library", "Your bookshelf, reviews and favourite quotes.", [
+ ("reading", "reading", "Book library", "Your bookshelf, reviews and favourite quotes.", [
   ("Bookshelf and covers", "See your books on a shelf or as covers."),
-  ("+ Add a book", "Opens a review page for the book."),
-  ("Book review", "Cover, star rating, author, genre, pages, dates, format and how far through you are."),
+  ("+ Add a book", "Opens a review page for the book: cover, star rating, author, genre, pages, dates, format and how far through you are."),
   ("Favourite quotes", "Lines you loved, all in one place."),
  ], None),
  ("movie", "movie", "Movie tracker", "Films to watch and how you rated them.", [
@@ -315,9 +315,9 @@ GROUPS = [
  ], None),
  ("goalplan", "goalplan", "Goal planner", "One goal, why it matters, the steps and the reward.", [
   ("Your goal and date", "Like run my first 5k, by a date you pick."),
-  ("Why it matters and my motivation", "How life will feel when you get there."),
+  ("Why it matters to me", "How life will feel when you get there."),
   ("My reward", "Something lovely to look forward to."),
-  ("Picture", "A photo that keeps you going."),
+  ("My motivation", "Add a picture that keeps you going."),
   ("Steps, habits and obstacles", "What you'll do, what helps, and what might get in the way."),
  ], None),
  ("lists", "lists", "Checklists", "Checklists for anything you need.", [
@@ -341,8 +341,8 @@ GROUPS = [
   ("Notes", "Everything else."),
  ], None),
  ("contacts", "contacts", "Contacts", "Phone numbers, birthdays and addresses.", [
-  ("Each contact", "Name, phone, email, birthday, who they are and address."),
-  ("♥", "Mark your favourites."),
+  ("Each contact", "Name, phone, email, birthday, who they are and address. Tap the heart to mark a favourite."),
+  ("+ Add a contact", "Adds another card."),
  ], None),
  ("passwords", "passwords", "Passwords", "Logins and password hints.", [
   ("Each login", "Website or app, username or email, password or hint, and notes."),
@@ -378,7 +378,7 @@ GROUPS = [
   ("Budget", "How much to spend."),
  ], None),
  ("halloween", "halloween", "Halloween", "Costumes, decorations and treats.", [
-  ("Costumes, decorations and treats", "Lists for each."),
+  ("Costumes, decorations and treats", "A list for each, with a tick for everything you've sorted."),
   ("Plans and parties", "When and what."),
   ("Budget", "How much to spend."),
  ], None),

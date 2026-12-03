@@ -8,26 +8,37 @@ toc=side
 secs=[]
 for gid,gname,gintro,pages in GROUPS:
   cards=[]
+  from PIL import Image
   for slug,img,title,what,feats,tip in pages:
-    fl=''.join(f'<li><b>{l}</b><span>{d}</span></li>' for l,d in feats)
-    cards.append(f'''<article class="pg" id="p-{slug.replace('-open','')}"><div class="pgtxt"><h3>{title}</h3><p class="what">{what}</p><ul class="feat">{fl}</ul>{f'<div class="tip">{tip}</div>' if tip else ''}</div><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/guide/pages/img/{slug}.jpg" alt="{html.escape(title)} page" width="1100" height="655" loading="lazy"></div></article>''')
+    sl=slug.replace('-open','')
+    w,h=Image.open('/home/claude/llp-planner/app/guide/pages/img/'+sl+'.jpg').size
+    fl=''.join(f'<li><i>{n}</i><div><b>{l}</b><span>{d}</span></div></li>' for n,(l,d) in enumerate(feats,1))
+    short=gname.replace(' templates','').replace('Your ','')
+    tiph=f'<div class="tip">{tip}</div>' if tip else ''
+    cards.append(f'<article class="pg" id="p-{sl}"><h3>{title}</h3><p class="what">{what}</p><figure class="shot"><a href="/guide/pages/img/{sl}.jpg" target="_blank" rel="noopener"><img src="/guide/pages/img/{sl}.jpg" alt="{html.escape(title)} page with numbered labels" width="{w//2}" height="{h//2}" loading="lazy"></a><figcaption>Tap the picture to zoom in</figcaption></figure><ol class="feat">{fl}</ol>{tiph}<div class="pgnav"><a href="#{gid}">&uarr; Back to {short}</a><a href="#top">Back to the top</a></div></article>')
   jump=''.join(f'<a href="#p-{p[0].replace("-open","")}">{p[2]}</a>' for p in pages)
   secs.append(f'''<section class="part" id="{gid}"><div class="wrap"><h2>{gname}</h2>{f'<p class="intro">{gintro}</p>' if gintro else ''}<nav class="jump" aria-label="{gname}">{jump}</nav>{''.join(cards)}</div></section>''')
 extra='''
-.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:34px;align-items:start;padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
-.pg h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:600;margin:0 0 4px;color:var(--ink)}
-.pg .what{color:var(--soft);margin:0 0 14px;font-size:16px}
-.feat{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.feat li{display:grid;gap:2px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14.5px;color:var(--soft);line-height:1.45}
-.feat b{color:var(--pinkd);font-weight:600;font-size:14px}
-.pg .browser img{display:block;width:100%;height:auto}
+.pg{padding:34px 0 26px;border-top:1px solid var(--line)}
+.pg h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+.pg .what{color:var(--soft);margin:0 0 16px;font-size:16.5px}
+.shot{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid #e9dfe3;box-shadow:0 18px 40px rgba(120,60,80,.12);background:#fff}
+.shot img{display:block;width:100%;height:auto}.shot a{display:block}.shot figcaption{display:none}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feat li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14.5px;color:var(--soft);line-height:1.45}
+.feat li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.feat b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:1px}
+.pg .tip{margin-top:12px}
+.pgnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font-size:14px}
+.pgnav a{color:var(--pinkd);font-weight:600;text-decoration:none}
+.pgnav a:hover{text-decoration:underline}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .jump a{font-size:13.5px;text-decoration:none;color:var(--pinkd);background:var(--blush2);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
 .jump a:hover{background:var(--blush)}
 .back{display:inline-block;margin-top:14px;color:var(--pinkd);font-weight:600;text-decoration:none}
 [id]{scroll-margin-top:24px}
 @media (max-width:1099px){[id],.pg{scroll-margin-top:70px}}
-@media (max-width:820px){.pg{grid-template-columns:1fr;gap:16px}.pg .browser{order:-1}.pg h3{font-size:26px}}
+@media (max-width:720px){.shot figcaption{display:block;text-align:center;font-size:12.5px;color:var(--muted);padding:7px 0 8px;border-top:1px solid var(--line)}.feat{grid-template-columns:1fr}.pg h3{font-size:27px}}
 .hero{padding-bottom:40px}
 '''
 fix='''<script>(function(){var off=function(){return innerWidth<1100?70:24};function go(el,b){scrollTo({top:el.getBoundingClientRect().top+scrollY-off(),behavior:b})}
@@ -46,7 +57,7 @@ page=f'''<!doctype html>
 <body>
 <nav class="side" aria-label="Contents"><a class="sbrand" href="#top">Every page explained</a><a href="/guide/"><b>‹</b>Back to the main guide</a>{side}<a class="sopen" href="/">Open my planner</a></nav>
 <header class="hero" id="top"><div class="wrap"><div class="brand">Live Love Planners</div><h1>Every page, <em>explained</em></h1>
-<p class="lead">Every bonus template, notes page and extra page in your planner, with what each part does. Tap a page below to jump straight to it.</p>
+<p class="lead">Every bonus template, notes page and extra page in your planner, with what each part does. Every screenshot is numbered, and the numbers match the notes underneath. Tap a page name to jump straight to it.</p>
 <div class="btns"><a class="btn" href="/">Open my planner</a><a class="btn ghost" href="/guide/">Back to the main guide</a></div></div></header>
 <nav class="toc" aria-label="Sections"><div class="wrap">{toc}</div></nav>
 <section class="part" id="how"><div class="wrap"><h2>How bonus templates work</h2>
@@ -55,6 +66,8 @@ page=f'''<!doctype html>
 </div></section>
 {''.join(secs)}
 <section class="part" id="help"><div class="wrap"><h2>Still stuck?</h2><p class="intro">Just reply to any of my emails, or email <a href="mailto:hello@liveloveplanners.com">hello@liveloveplanners.com</a>. It comes straight to me. Christina x</p><a class="btn" href="/guide/">Back to the main guide</a></div></section>
+<a href="#top" class="totop" id="totop" aria-label="Back to the top">&uarr;<span>Top</span></a>
+<script>(function(){{var b=document.getElementById('totop');function f(){{b.classList.toggle('show',scrollY>700)}}addEventListener('scroll',f,{{passive:true}});f()}})();</script>
 {fix}
 </body></html>'''
 open('/home/claude/llp-planner/app/guide/pages/index.html','w').write(page)
