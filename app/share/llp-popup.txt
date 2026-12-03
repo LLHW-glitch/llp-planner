@@ -19,7 +19,7 @@
     <div class="llpbf__body">
       <p class="llpbf__tag">Special offer</p>
       <h2 id="llpbf-h" class="llpbf__h">Start the new year <em>organised</em></h2>
-      <p class="llpbf__p">Get a head start and grab <strong>20% off everything</strong> in my shop. Digital planners, printable planners, budget spreadsheets, journals, templates and more, all made to help you plan your best year yet. <strong><em>Instant download, yours to keep.</em></strong></p>
+      <p class="llpbf__p">Grab <strong>20% off everything</strong>: planners, budget spreadsheets, journals &amp; more to help you plan your best year yet. <strong><em>Instant download, yours to keep.</em></strong></p>
       <a class="llpbf__btn" href="/discount/SAVE20?redirect=/collections/all">Shop 20% off everything</a>
       <p class="llpbf__code">Code <b>SAVE20</b> is added for you at checkout</p>
     </div>
