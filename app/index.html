@@ -454,7 +454,7 @@ input[data-date]{cursor:pointer}
 .dsub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 2px;font-weight:600}
 .dsub2{color:var(--muted);margin:2px 0 0;font-size:13.5px}
 .dcol{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}.dcol>.wkcard{flex:none;max-height:50%}.dcol>.hcardd{flex:1;min-height:0}
-.wkcard h2{display:flex;align-items:center;justify-content:space-between;font-size:15px!important;letter-spacing:.08em;text-transform:uppercase}
+.wkcard h2{display:flex;align-items:center;justify-content:space-between}
 .wknav{display:flex;gap:4px}.wknav button{width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
 .wkstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:2px 0 8px}
 .wkd{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 4px;border:0;border-radius:12px;background:none;cursor:pointer;color:var(--ink);font:inherit}
@@ -2073,6 +2073,7 @@ input,select,textarea{min-width:0}
 .fjot span{font-size:13.5px;color:var(--muted)}.fjot input{flex:1;min-width:160px;border:0;border-bottom:1px solid var(--rule);background:none;padding:6px 2px;font:inherit}
 @media (max-width:640px){.bboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.bnote{min-height:150px;padding:20px 10px 8px}.bnote p,.bnt{font-size:15px}.bnb{flex-wrap:wrap;row-gap:6px}.bnb .seg.sm{order:3;width:100%;display:flex}.bnb .seg.sm button{flex:1;padding:3px 6px;font-size:11px}.bnf .bdday{font-size:12px!important;padding:4px 8px!important;width:auto!important}.bnok,.bnx{width:30px;height:30px}.bda-row .pill.solid{width:100%}}
 .wkday{position:relative}.wkbd{position:absolute;right:8px;bottom:6px;max-width:65%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;z-index:2}.wkbd a{font-size:11.5px;background:color-mix(in srgb,var(--line) 14%,var(--paper));border-radius:999px;padding:2px 8px;color:var(--ink);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-tone="rainbow"] .card.wkcard{--light:#f2eafb;--line:#b48fe0;--accent:color-mix(in srgb,#b48fe0 78%,#000);--tab:#f2eafb;--fill:color-mix(in srgb,#f2eafb 65%,#fff);--mint:#f2eafb;--soft:color-mix(in srgb,#b48fe0 28%,#fff);--rule:color-mix(in srgb,#b48fe0 24%,#fff);--tab-edge:color-mix(in srgb,#b48fe0 30%,#f2eafb)}
 </style>
 
 <div class="app">
