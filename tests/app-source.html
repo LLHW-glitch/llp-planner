@@ -2851,9 +2851,9 @@ function vBooks(k){
     const hash=str=>{ let h=0; for(const ch of String(str)) h=(h*31+ch.charCodeAt(0))>>>0; return h; };
     const tones=['var(--line)','color-mix(in srgb,var(--line) 55%,var(--paper))','color-mix(in srgb,var(--line) 75%,#000)','var(--light)','#e9dccb','color-mix(in srgb,var(--line) 35%,var(--paper))','#d8c3b0','color-mix(in srgb,var(--line) 85%,#fff)'];
     const NEON=['#ff5fa2','#a66bff','#3fd9ff','#b6ff5c','#ff9f43','#ffe45c','#4dffc3','#ff6b8b'], neon=document.documentElement.dataset.tone==='afterdark';
-    let SPN=0; const RB=['#f2a3bb','#f4b183','#f0cc6b','#8fd0b4','#93bde8','#b9a0e3','#e57a9a','#e8925a','#d9ab2e','#50b694','#5a9fdc','#9b7ad6'], rain=document.documentElement.dataset.tone==='rainbow';
+    let SPN=0; const RB=['#f7c6d4','#fbd3b4','#f8e3a1','#bfe5d2','#c3dbf3','#d8c8f0','#f3b0c4','#f6c09a','#f2d27e','#a6dbc4','#a9cbee','#c7b2ea'], rain=document.documentElement.dataset.tone==='rainbow';
     const SH=[22,38,55,70,85,100,45,62,30,78], shade=n=>`linear-gradient(90deg,color-mix(in srgb,var(--line) ${n}%,#fff),color-mix(in srgb,var(--line) ${Math.min(100,n+14)}%,${n>70?'#000':'#fff'}) )`;
-    const spine=b=>{ const h=hash(b.id), w=Math.max(22,Math.min(46,Math.round((+b.pages||300)/11))), ht=128+h%42, ri=(SPN++)%12, si=(SPN*7+h)%SH.length, bg=neon?NEON[h%NEON.length]:rain?`linear-gradient(90deg,${RB[ri]},color-mix(in srgb,${RB[ri]} 82%,#000))`:shade(SH[si]), dark=!neon&&(rain?ri>=6:SH[si]>=70);
+    const spine=b=>{ const h=hash(b.id), w=Math.max(22,Math.min(46,Math.round((+b.pages||300)/11))), ht=128+h%42, ri=(SPN++)%12, si=(SPN*7+h)%SH.length, bg=neon?NEON[h%NEON.length]:rain?RB[ri]:`color-mix(in srgb,var(--line) ${SH[si]}%,#fff)`, dark=!neon&&!rain&&SH[si]>=85;
       return `<button class="spine${dark?' dk':''}${neon?' neon':''}" data-bksel="${b.id}" style="width:${w}px;height:${ht}px;--bg:${bg}" title="${esc(b.title||'Untitled')}${b.author?' by '+esc(b.author):''}"><span>${esc(b.title||'Untitled')}</span>${(+b.prog||0)>=100?'<i class="rib"></i>':''}${(+b.rating||0)>=4?'<b>★</b>':''}</button>`; };
     const perShelf=Math.max(8,Math.floor((innerWidth-340)/36)), shelves=[];
     for(let i=0;i<Math.max(books.length,1);i+=perShelf) shelves.push(books.slice(i,i+perShelf));
@@ -2867,7 +2867,7 @@ function vBooks(k){
   const pages=Math.max(1,Math.ceil((books.length+1)/per)); if(bkPage>=pages) bkPage=pages-1;
   const slice=books.slice(bkPage*per, bkPage*per+per-(bkPage===pages-1?1:0));
   const shelf=`${top}${pages>1?`<div class="bk-pages">${Array.from({length:pages},(_,i)=>`<button class="${i===bkPage?'on':''}" data-bkpage="${i}">${i+1}</button>`).join('')}</div>`:''}</div>
-    <div class="shelf">${slice.map(b=>{ const c=cover(b); return `<button class="book" data-bksel="${b.id}"><span class="cov" style="${c?`background-image:url(${c})`:bkTint(b)}">${c?'':`<em>${esc(b.title||'Add cover')}</em>`}${b.prog?`<b class="prog" style="width:${b.prog}%"></b>`:''}</span><span class="bstars sm">${[1,2,3,4,5].map(n=>`<i class="${n<=(+b.rating||0)?'on':''}">★</i>`).join('')}</span><span class="bt">${esc(b.title||'Title')}</span><span class="ba">${esc(b.author||'Author')}</span></button>`; }).join('')}${bkPage===pages-1?`<button class="book newbk" data-bknew><span class="cov"><em>+ Add a book</em></span></button>`:''}</div>`;
+    <div class="shelf">${slice.map(b=>{ const c=cover(b); return `<button class="book" data-bksel="${b.id}"><span class="cov" style="${c?`background-image:url(${c})`:''}">${c?'':`<em>${esc(b.title||'Add cover')}</em>`}${b.prog?`<b class="prog" style="width:${b.prog}%"></b>`:''}</span><span class="bstars sm">${[1,2,3,4,5].map(n=>`<i class="${n<=(+b.rating||0)?'on':''}">★</i>`).join('')}</span><span class="bt">${esc(b.title||'Title')}</span><span class="ba">${esc(b.author||'Author')}</span></button>`; }).join('')}${bkPage===pages-1?`<button class="book newbk" data-bknew><span class="cov"><em>+ Add a book</em></span></button>`:''}</div>`;
   return `<div class="col" style="flex:1;min-height:0;position:relative">${shelf}${pop()}</div>`;
   function pop(){ let pop='';
   const b=books.find(x=>x.id===bkSel);
