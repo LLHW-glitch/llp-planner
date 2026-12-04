@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 4 Dec 2026, v146
+Last updated: 4 Dec 2026, v147
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -401,6 +401,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 4 Dec (v144): Day page schedule (today only) has the moving pink 'now' line with the time, updates every 30s; earlier slots fade. Goal progress bars (x of y done, %) on 2027 goals (Year page) and every month's 'Goals this month' (quarter goals already had them). New celebrations: confetti + message for every 7-day habit streak, all month goals done, savings goal reached (existing: Top 3 done, quarter/year goal ticks, 30-day challenge). Decisions: no month sticker covers and no vision photo banners for now; shelf stays as is.
 - 4 Dec (v145): FIX 'days to go' blank on Goal planner, Project planner and Product launch: countdown() only understood the old 20270129 date format, but the date picker saves 'Jan 29'. countdown() now reads both (and Dec dates as 2026); Events and Wedding use the same function. Favicon added to all app pages (favicon.ico, favicon-32.png).
 - 4 Dec (v146): Goal planner redesigned (approved mockup): slim banner (about 150px) with the goal in script, date, days to go and % ring; the existing motivation photo now fills the banner (soft rainbow wash if none). Steps shown as a colourful path (tap circle to tick, each step can have a 'by' date, reward as a gift at the end); Next step card with Mark done and Add to my day (adds to today's personal to do); Why it matters in handwriting; Habits; What might get in the way; Progress notes. Same saved fields as before, nothing lost. Confetti on each step and a message when all done. Phone: path stacks vertically.
+- 4 Dec (v147): Christina's 115 digital stickers (Desktop/Digital Stickers incl. scenes) added as a new 'Lifestyle' tab in the sticker tray (opens first, searchable). Hosted as trimmed 520px WebP files in app/stickers/life/ (3.3MB total), listed in IMGSTK with ids life-<name>.
 - 4 Dec: Mockups for new bonus pages in mockups/new-bonus-pages/ (Hobbies, Nutrition, Household hub, plus suggested Family hub and Health & appointments). Waiting on Christina's approval before building.
 - 3 Dec: order confirmation email: guide is now a clear outlined button 'Read the step by step guide' + 'every page explained' link (shopify/order-confirmation-planner.liquid; old copy -v1). NOT yet pasted into Shopify: Christina to paste (Settings > Notifications > Order confirmation). Etsy claim page: guide is now a button too.
 - 2 Dec: site popup back on as an ongoing offer. New code PLANNER20 (20% off 2027 Online Planner, no end date, duplicated from BLACKFRIDAY20). Popup snippet llp-bf-popup.liquid now says 'Special offer', no countdown or end date, pill '20% off my 2027 planner', close key llp-p20-closed. Black Friday version kept as shopify/theme/llp-bf-popup-v2-blackfriday.liquid. Freebie popup stays off.
