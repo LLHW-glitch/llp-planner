@@ -1,0 +1,31 @@
+const {chromium}=require('playwright'),fs=require('fs');const FS='/home/claude/llp-planner/pdf/node_modules/@fontsource/';
+const html=fs.readFileSync(__dirname+'/../audit/app151.html','utf8');const OUT=__dirname+'/shots/';
+const css=`@font-face{font-family:'Forum';src:url(https://fonts.gstatic.com/l/forum.woff2)}${[400,500,600,700].map(w=>`@font-face{font-family:'Figtree';font-weight:${w};src:url(https://fonts.gstatic.com/l/fig${w}.woff2)}`).join('')}@font-face{font-family:'Figtree';font-style:italic;src:url(https://fonts.gstatic.com/l/figi.woff2)}@font-face{font-family:'Dancing Script';src:url(https://fonts.gstatic.com/l/dance.woff2)}`;
+const ff={forum:FS+'forum/files/forum-latin-400-normal.woff2',figi:FS+'figtree/files/figtree-latin-400-italic.woff2',dance:FS+'dancing-script/files/dancing-script-latin-400-normal.woff2'};[400,500,600,700].forEach(w=>ff['fig'+w]=FS+`figtree/files/figtree-latin-${w}-normal.woff2`);
+(async()=>{const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:2});
+await ctx.addInitScript(()=>{const D=Date,fix=new D('2026-12-04T10:15:00').getTime(),off=fix-D.now();window.Date=class extends D{constructor(...a){super(...(a.length?a:[D.now()+off]))}static now(){return D.now()+off}};});
+const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route(/fonts\.googleapis\.com/,r=>r.fulfill({status:200,contentType:'text/css',body:css}));
+await p.route(/fonts\.gstatic\.com\/l\//,r=>{const k=r.request().url().split('/l/')[1].replace('.woff2','');r.fulfill({status:200,contentType:'font/woff2',body:fs.readFileSync(ff[k])});});
+await p.route(/jsdelivr|supabase|trial_events/,r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));
+await p.route('https://app.liveloveplanners.com/**',r=>{const u=new URL(r.request().url());if(u.pathname.startsWith('/sample/')||u.pathname.startsWith('/stickers/'))return r.fulfill({status:200,body:fs.readFileSync('/home/claude/llp-planner/app'+u.pathname)});r.fulfill({status:200,contentType:'text/html',body:html})});
+await p.goto('https://app.liveloveplanners.com/?demo&sample#day-20261204');await p.waitForTimeout(1500);
+const set=v=>p.evaluate(v=>{const x=document.createElement('button');x.dataset.set=v;x.hidden=true;document.body.appendChild(x);x.click();x.remove();},v);
+await set('settings|tone|rainbow');
+const cov=fs.readFileSync(__dirname+'/cover.txt','utf8');
+for(const v of ['tpl-reading|books.0.id|b1','tpl-reading|books.0.title|The Little Bookshop','tpl-reading|books.0.author|Jo Hartley','tpl-reading|books.0.prog|62']) await set(v);
+await p.evaluate(c=>{const x=document.createElement('button');x.dataset.set='tpl-reading-cover-b1|src|'+c;x.hidden=true;document.body.appendChild(x);x.click();x.remove();},cov);
+await p.waitForTimeout(500);
+await set('settings|reading|true');for(const v of ['ex.0.t|Gym class','ex.0.mins|45','ex.1.t|School run walk','ex.1.mins|20','spend.0.t|Coffee with Sophie','spend.0.amt|4.20','spend.1.t|Food shop','spend.1.amt|46.80','spend.2.t|Wrapping paper','spend.2.amt|6','move.t|Gym class','move.mins|45']) await set('d20261204|'+v);await set('d20261204|read.amt|24');await set('d20261203|read.amt|30');await set('d20261201|read.amt|18');
+for(const [k,v] of [['exercise.0.t','Gym class'],['spend.0.what','Food shop']]){}
+await p.evaluate(()=>location.hash='#day-20261203');await p.waitForTimeout(300);await p.evaluate(()=>location.hash='#day-20261204');await p.waitForTimeout(900);
+await p.evaluate(()=>{[...document.querySelectorAll('body *')].filter(e=>e.children.length<=2&&/^Preview with sample/.test((e.innerText||'').trim())).forEach(e=>e.style.visibility='hidden');});
+await p.screenshot({path:OUT+'laptop-day-read.png'});
+const segs=await p.$$eval('button',b=>b.filter(x=>['Food & water','Exercise','Spending'].includes(x.textContent.trim())).map(x=>{const r=x.getBoundingClientRect();return [x.textContent.trim(),r.x,r.y]}));console.log(segs);
+await p.evaluate(()=>{const w=[...document.querySelectorAll('.blk')].find(b=>/^Water/.test(b.textContent.trim()));const bs=w.querySelectorAll('button');bs[4]&&bs[4].click();});await p.waitForTimeout(400);
+for(const [n,lab] of [['m-food','Food & water'],['m-ex','Exercise'],['m-spend','Spending']]){ await p.evaluate(l=>[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===l).click(),lab); await p.waitForTimeout(600);
+ await p.evaluate(()=>{[...document.querySelectorAll('body *')].filter(e=>e.children.length<=2&&/^Preview with sample/.test((e.innerText||'').trim())).forEach(e=>e.style.visibility='hidden');});
+ await p.screenshot({path:OUT+n+'.png',clip:{x:972,y:334,width:386,height:330}}); console.log(n, await p.$$eval('[data-k="d20261204"]',x=>[...new Set(x.map(e=>e.dataset.f||e.dataset.set))].join(' '))); }
+console.log(await p.evaluate(()=>{const r=document.querySelector('.rdb').getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)}));
+await b.close();})();
