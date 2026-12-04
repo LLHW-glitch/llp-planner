@@ -1886,6 +1886,30 @@ input,select,textarea{min-width:0}
 .rempoph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.rempoph b{font-weight:600}
 @media (min-width:740px){.dmood{display:none}}
 @media (max-width:739px){.hmood{display:none}}
+/* v141 bonus template banner + book review on tablet (portrait) */
+@media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
+ #sheet .banner{flex-wrap:nowrap!important;gap:12px!important;padding:10px 14px!important;min-height:0!important;align-items:center}
+ #sheet .banner .art:not(.ghost){width:42px!important;height:42px!important}
+ #sheet .banner .art.ghost,#sheet .banner::after{display:none}
+ #sheet .banner>div:not(.nav){flex:1 1 auto!important;min-width:0}
+ #sheet .banner h1,#sheet .banner .titlein{font-size:24px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #sheet .banner p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+ #sheet .banner .nav,#sheet .banner>.nav{flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important;margin:0 0 0 auto!important;justify-content:flex-end}
+ #sheet .banner .nav .pill{font-size:12.5px;padding:6px 11px;white-space:nowrap}
+ #sheet .banner .bnlong{display:none}
+ .bkcard .bk-body{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;grid-template-rows:auto auto minmax(192px,1fr) auto!important;align-content:stretch;grid-template-areas:"left right" "left sum" "rev rev" "low low";gap:14px 22px!important;align-items:stretch}
+ .bk-mid{display:contents!important}
+ .bk-left{grid-area:left;display:flex!important;flex-direction:column;align-items:center;gap:10px}
+ .bk-left .bcover{flex:1 1 0!important;height:auto!important;max-height:none!important;width:100%!important;aspect-ratio:auto!important;min-height:170px!important;order:1!important;align-self:stretch!important}
+ .bk-left .bstars{order:2!important;flex:none}
+ .bk-left{min-height:0!important;height:auto!important;contain:size}
+ .bk-right{grid-area:right}
+ .bksum{grid-area:sum;min-height:0!important}
+ .bksum .lined2,.bksum textarea{min-height:96px!important;height:96px!important;flex:none!important}
+ .bksum{flex:none!important}
+ .bkrev{grid-area:rev;display:flex;flex-direction:column}.bkrev .lined2,.bkrev textarea{min-height:168px!important;flex:1 1 auto!important}
+ .bk-low{grid-area:low}
+}
 /* v140 quarter page on tablet (portrait) */
 @media (max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait){
  .body:has(.qgoals){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(300px,1.3fr) auto minmax(150px,.6fr) minmax(200px,.8fr)!important;grid-template-areas:"foc foc" "lg lg" "goals goals" "lm lm" "months months" "win chg";gap:12px 14px}
@@ -2613,7 +2637,7 @@ function vMeals(ws){
   const meals=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
   const recs=(doc('recipes').list||[]);
   const fd=UI.mealFrom?parse(UI.mealFrom):null, back=fd&&fd>=ws&&fd<=add(ws,6)?`<a class="pill solid" href="#day-${UI.mealFrom}">‹ Back to ${DAYS[fd.getDay()].slice(0,3)} ${fd.getDate()}</a>`:'';
-  const head=`<div class="ph"><h1>Meal planner</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(add(ws,6))}</span>${nav('meals-'+key(add(ws,-7)),'meals-'+key(add(ws,7)),`${back}<a class="pill" href="#recipes">My recipes</a><a class="pill" href="#templates">← Back to templates</a><a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-meals" target="_blank" rel="noopener">How it works</a>`)}</div>`;
+  const head=`<div class="ph"><h1>Meal planner</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(add(ws,6))}</span>${nav('meals-'+key(add(ws,-7)),'meals-'+key(add(ws,7)),`${back}<a class="pill" href="#recipes">My recipes</a><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a><a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-meals" target="_blank" rel="noopener">How it works</a>`)}</div>`;
   let t=`<div class="blk"><div class="mealgrid"><div class="mh"></div>${[0,1,2,3,4,5,6].map(i=>`<a class="mh" href="#day-${key(add(ws,i))}" title="Open this day">${DAYS[add(ws,i).getDay()].slice(0,3)} ${add(ws,i).getDate()}</a>`).join('')}`;
   meals.forEach(([m,name])=>{ t+=`<div class="mr">${name}</div>`;
     for(let i=0;i<7;i++){ const f=`days.d${i}.${m}`; const rid=getPath(doc(k),f+'r'); const rec=recs.find(x=>x&&x.id===rid&&x.name);
@@ -2636,7 +2660,7 @@ function vRecipes(id){
   if(id) selRecipe=id; if(!l.find(x=>x.id===selRecipe)) selRecipe=l[0]&&l[0].id;
   const x=l.find(r=>r.id===selRecipe), i=x?x.i:-1; if(x) rcMigrate(i,all[i]);
   const recFilter=UI.recFilter||'all'; const shown=l.filter(r=>recFilter==='all'||(recFilter==='fav'?r.fav:r.cat===recFilter));
-  const head=`<div class="ph"><h1>My recipes</h1><span class="sub">Save your favourites, then add them to your meal planner</span><div class="nav"><a class="pill" href="#templates">← Back to templates</a><a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-recipes" target="_blank" rel="noopener">How it works</a><button class="pill solid" data-newrecipe>+ New recipe</button></div></div>`;
+  const head=`<div class="ph"><h1>My recipes</h1><span class="sub">Save your favourites, then add them to your meal planner</span><div class="nav"><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a><a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-recipes" target="_blank" rel="noopener">How it works</a><button class="pill solid" data-newrecipe>+ New recipe</button></div></div>`;
   const filt=`<div class="rfilt">${[['all','All'],['fav','♥ Favourites'],...RCATS.map(c=>[c[0],c[1]])].map(([v,n])=>`<button class="${recFilter===v?'on':''}" data-ui="recFilter|${v}">${n}</button>`).join('')}</div>`;
   const cards=`<div class="rnlist">${shown.length?shown.map((r,n)=>`<button class="${r.id===selRecipe?'on':''}" data-selrecipe="${r.id}"><span class="rn">${n+1}</span><b>${esc(r.name||'Untitled recipe')}</b>${r.fav?'<i class="rfav">♥</i>':''}</button>`).join(''):`<p class="empty">${l.length?'Nothing in this group yet.':'No recipes yet. Tap "+ New recipe" to add your first one.'}</p>`}</div>`;
   const left=`<div class="col">${filt}${cards}</div>`;
@@ -3746,7 +3770,7 @@ function secCover(n,x,pages){ const nm=x.name||'Section '+n, cv=COVERS.some(c=>c
   return `<div class="seccover ${cv}">${CVART[cv]}<span class="secno">${String(n).padStart(2,'0')}</span><div class="cvlabel"><div class="secname">${esc(nm)}</div><span class="secmeta">${pages} page${pages===1?'':'s'} · ${(PAPERS.find(p=>p[0]===(x.paper||'lined'))||[])[1]} paper</span></div></div>`; }
 function vSections(n){
   if(n) secSel=n; const l=secList(); if(secSel<1||secSel>l.length) secSel=1;
-  const head=`<div class="ph"><h1>My sections</h1><span class="sub">Name a section, then open it to start writing</span><div class="nav"><a class="pill" href="#templates">← Back to templates</a><button class="pill" data-add="sections|list">+ Add a section</button></div></div>`;
+  const head=`<div class="ph"><h1>My sections</h1><span class="sub">Name a section, then open it to start writing</span><div class="nav"><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a><button class="pill" data-add="sections|list">+ Add a section</button></div></div>`;
   const left=`<div class="col"><div class="seclist">${l.map((x,i)=>`<div class="secrow${i+1===secSel?' on':''}"><a class="rn" href="#sections-${i+1}" aria-label="Section ${i+1}">${i+1}</a><input data-k="sections" data-f="list.${i}.name" value="${esc(x.name)}" placeholder="Name section ${i+1}" aria-label="Name of section ${i+1}" data-secfocus="${i+1}"></div>`).join('')}</div></div>`;
   const x=l[secSel-1], pages=Math.max(1,list('sec'+secSel,'pp',0).length);
   const right=`<div class="col secright">${secCover(secSel,x,pages)}<div class="cvpick" role="group" aria-label="Cover design"><span>Cover</span>${COVERS.map(([c,nm])=>`<button class="cvsw ${c}${(x.cover||'cv1')===c?' on':''}" data-set="sections|list.${secSel-1}.cover|${c}" title="${nm}" aria-label="${nm} cover"><i></i></button>`).join('')}</div><div class="secbar"><label class="pill">Paper <select data-k="sections" data-f="list.${secSel-1}.paper" style="border:0;background:none;font:inherit;color:inherit">${PAPERS.map(([v,nm])=>`<option value="${v}" ${(x.paper||'lined')===v?'selected':''}>${nm}</option>`).join('')}</select></label><a class="pill solid big" href="#sec-${secSel}-1">Open section ›</a></div></div>`;
@@ -3830,7 +3854,7 @@ function vTpl(id, k, pg){
   k = k || 'tpl-'+id; const c=set().cur, F=v=>fmtMoney(v,c);
   const desc = ([...TPL.flatMap(x=>x[1]),...NTPL].find(x=>x[0]===id)||[])[2]||'';
   const title = pg ? `<input class="titlein" data-k="pages" data-f="list.${pg.i}.title" value="${esc(pg.title)}" aria-label="Page title" data-rr>` : `<h1>${tplName(id)}</h1>`;
-  const loc = pg ? `<label class="pill">In <select data-k="pages" data-f="list.${pg.i}.loc" style="border:0;background:none;font:inherit">${LOCS.map(([v,n])=>`<option value="${v}" ${pg.loc===v?'selected':''}>${n}</option>`).join('')}</select></label><a class="pill" href="#organise">Organise pages</a><button class="pill" data-delpage="${pg.id}" style="color:var(--warn);border-color:var(--warn)">Delete page</button>` : `<button class="pill solid" data-copytpl="${id}">+ Add a copy to my planner</button><a class="pill" href="#templates">← Back to templates</a>`;
+  const loc = pg ? `<label class="pill">In <select data-k="pages" data-f="list.${pg.i}.loc" style="border:0;background:none;font:inherit">${LOCS.map(([v,n])=>`<option value="${v}" ${pg.loc===v?'selected':''}>${n}</option>`).join('')}</select></label><a class="pill" href="#organise">Organise pages</a><button class="pill" data-delpage="${pg.id}" style="color:var(--warn);border-color:var(--warn)">Delete page</button>` : `<button class="pill solid" data-copytpl="${id}">+ Add <span class="bnlong">a copy </span>to my planner</button><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a>`;
   const head=`<div class="banner">${art(artFor(id))}${art(artFor(id),'ghost')}<div style="min-width:0;flex:1">${title}<p>${desc}</p></div><div class="nav">${loc}<a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-${id}" target="_blank" rel="noopener">How it works</a></div></div>`;
   let body='';
   if(id==='content') return head.replace('class="banner"','class="banner" style="padding:8px 18px"')+vContent(k);
