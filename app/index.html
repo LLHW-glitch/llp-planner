@@ -2072,6 +2072,7 @@ input,select,textarea{min-width:0}
 .fjot{display:flex;align-items:center;gap:10px;border:1px dashed var(--rule);border-radius:16px;padding:10px 12px;background:var(--paper);flex-wrap:wrap}
 .fjot span{font-size:13.5px;color:var(--muted)}.fjot input{flex:1;min-width:160px;border:0;border-bottom:1px solid var(--rule);background:none;padding:6px 2px;font:inherit}
 @media (max-width:640px){.bboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.bnote{min-height:150px;padding:20px 10px 8px}.bnote p,.bnt{font-size:15px}.bnb{flex-wrap:wrap;row-gap:6px}.bnb .seg.sm{order:3;width:100%;display:flex}.bnb .seg.sm button{flex:1;padding:3px 6px;font-size:11px}.bnf .bdday{font-size:12px!important;padding:4px 8px!important;width:auto!important}.bnok,.bnx{width:30px;height:30px}.bda-row .pill.solid{width:100%}}
+.wkday{position:relative}.wkbd{position:absolute;right:8px;bottom:6px;max-width:65%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;z-index:2}.wkbd a{font-size:11.5px;background:color-mix(in srgb,var(--line) 14%,var(--paper));border-radius:999px;padding:2px 8px;color:var(--ink);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 
 <div class="app">
@@ -2282,7 +2283,7 @@ function miniCal(m){
   let h=`<table class="mini"><caption><a href="#month-${m+1}">${MONTHS[m]}</a></caption><tr><th></th>${hd.map(x=>`<th>${x}</th>`).join('')}</tr>`;
   monthWeeks(m).forEach(w=>{
     h+=`<tr><td class="w"><a href="#week-${key(w)}" aria-label="Week ${weekNo(w)}">W${weekNo(w)}</a></td>`;
-    for(let i=0;i<7;i++){ const d=add(w,i); const cls=[d.getMonth()!==(m+12)%12?'o':'', has(docs['d'+key(d)])?'has':'', sameDay(d,t)?'today':''].join(' ');
+    for(let i=0;i<7;i++){ const d=add(w,i); const cls=[d.getMonth()!==(m+12)%12?'o':'', hasDay(d)?'has':'', sameDay(d,t)?'today':''].join(' ');
       h+=`<td class="${cls}"><a href="#day-${key(d)}" aria-label="${fmtLong(d)}">${d.getDate()}</a></td>`; }
     h+='</tr>';
   });
@@ -2345,13 +2346,16 @@ function vQuarter(q){
   return page(head,'minmax(0,1fr) minmax(0,2fr)', left+right);
 }
 const ETYPES=[['task','Priorities & schedule','var(--line)'],['bill','Bills','#d9a441'],['date','Important dates','#e07a95'],['rem','Reminders','#9b7fd1'],['workout','Workouts','#3fa7a0'],['goal','Goal deadlines','#5b8fc9'],['content','Content','#e2884f'],['recur','Recurring','#7a8a99']];
+function bdOn(d,incDone){ return list('brain','list',0).filter(x=>x&&x.t&&x.date&&(incDone||!x.done)&&(()=>{ const p=bdDate(x.date); return p&&sameDay(p,d); })()); }
+const hasDay = d => has(docs['d'+key(d)]) || bdOn(d).length>0;
 function monthEntries(m){
   const E={}, put=(d,e)=>{ if(!d) return; const k=key(d); (E[k]=E[k]||[]).push(e); };
   const first=wstart(mk(YEAR,m,1)), last=add(mk(YEAR,m+1,0),7);
-  for(let d=first; d<=last; d=add(d,1)){ const dd=docs['d'+key(d)]; if(!dd) continue;
+  for(let d=first; d<=last; d=add(d,1)){ bdOn(d,true).forEach(x=>put(d,{y:'task',t:x.t,done:!!x.done})); const dd=docs['d'+key(d)]; if(!dd) continue;
     (Array.isArray(dd.pri)?dd.pri:[]).forEach(x=>{ if(x&&x.t) put(d,{y:'task',t:x.t,done:!!x.c}); });
     Object.entries(dd.sched||{}).filter(([k,v])=>typeof v==='string'&&v.trim()).sort().forEach(([k,v])=>put(d,{y:'task',t:`${label12(+k.slice(1,3)*60+ +k.slice(3,5)).replace(' ','')} ${v}`,done:getPath(dd,'schedc.'+k)===true}));
-    (Array.isArray(dd.rem)?dd.rem:[]).forEach(r=>{ if(r&&r.t) put(d,{y:'rem',t:(r.time?r.time+' ':'')+r.t}); }); }
+    (Array.isArray(dd.rem)?dd.rem:[]).forEach(r=>{ if(r&&r.t) put(d,{y:'rem',t:(r.time?t12(r.time)+' ':'')+r.t}); });
+    ['ptodo','wtodo'].forEach(f=>(Array.isArray(dd[f])?dd[f]:[]).forEach(x=>{ if(x&&x.t&&String(x.t).trim()) put(d,{y:'task',t:x.t,done:!!x.c}); })); }
   for(let w=first; w<=last; w=add(w,7)) (Array.isArray((docs['w'+key(w)]||{}).rem)?docs['w'+key(w)].rem:[]).forEach(r=>{ if(r&&r.t) put(add(w,+(r.day||0)),{y:'rem',t:(r.time?r.time+' ':'')+r.t}); });
   for(const mm of [m-1,m,m+1]){ if(mm<-1||mm>11) continue; const parseMD=str=>pmd(str,mm);
     (Array.isArray((docs['money'+(mm+1)]||{}).bills)?docs['money'+(mm+1)].bills:[]).forEach(b=>{ if(b&&b.name) put(parseMD(b.due),{y:'bill',t:b.name+(b.amt?' '+fmtMoney(num(b.amt),set().cur).replace(/\.00$/,''):''),done:!!b.paid}); });
@@ -2390,7 +2394,7 @@ function vWeek(ws){
   const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('week-'+key(add(ws,-7)),'week-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a class="on" href="#week-${key(ws)}">Week list</a><a href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
   let days=`<div class="wkdays">`;
   for(let i=0;i<7;i++){ const d=add(ws,i);
-    days+=`<div class="wkday${key(d)===key(today())?' tdy':''}"${RBDAY(i)}><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${has(docs['d'+key(d)])?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}</div>`; }
+    days+=`<div class="wkday${key(d)===key(today())?' tdy':''}"${RBDAY(i)}><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${hasDay(d)?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}${(()=>{ const b=bdOn(d); return b.length?`<div class="wkbd">${b.map(x=>`<a href="#brain" title="From your brain dump">${esc(x.t)}</a>`).join('')}</div>`:''; })()}</div>`; }
   days+='</div>';
   const mid=`<div class="col wpcol"><div class="blk"><p class="lbl">Priorities this week</p>${checklist(k,'pri',{min:3,numbered:true,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${checklist(k,'todo',{min:10})}</div><div class="blk wknotes"><p class="lbl">Notes</p>${area(k,'notes','Anything to remember this week','box white fill')}</div></div>`;
   const right=`<div class="col wpcol"><div class="blk"><p class="lbl">Habit tracker <a class="lblic" href="#habits-${mIdx(add(ws,3))+1}" title="Open my habit tracker" aria-label="Open my habit tracker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.2"/></svg></a><a class="hint r" href="#setup" style="margin-right:8px">edit habits</a></p>${habitTable(k,ws)}</div>
@@ -2664,6 +2668,7 @@ function deadlines(from){
   for(let i=0;i<=14;i++){ const d=add(from,i); (Array.isArray(doc('d'+key(d)).rem)?doc('d'+key(d)).rem:[]).forEach(r=>{ if(r&&r.t) out.push({d,t:r.t,x:t12(r.time),kind:'Reminder'}); }); }
   for(let w=wstart(from); w<=add(from,14); w=add(w,7)) (Array.isArray(doc('w'+key(w)).rem)?doc('w'+key(w)).rem:[]).forEach(r=>{ if(r&&r.t){ const d=add(w,+(r.day||0)); if(inR(d)) out.push({d,t:r.t,x:t12(r.time),kind:'Reminder'}); } });
   [['tpl-savings',null],...myPages().filter(p=>p.tpl==='savings').map(p=>['pg-'+p.id,p])].forEach(([k])=>{ (Array.isArray(doc(k).items)?doc(k).items:[]).forEach(it=>{ if(it&&it.name){ const d=parseMD(it.by); if(inR(d)) out.push({d,t:`Savings goal: ${it.name}`,kind:'Goal'}); } }); });
+  for(let i=0;i<=14;i++){ const d=add(from,i); bdOn(d).forEach(x=>out.push({d,t:x.t,kind:'To do',x:(x.area||'personal')==='work'?'Work':'Personal'})); }
   return out.sort((a,b)=>a.d-b.d);
 }
 const rel = (d,from) => { const n=Math.round((d-from)/864e5); return n===0?'Today':n===1?'Tomorrow':`In ${n} days`; };
@@ -2676,6 +2681,7 @@ function dayItems(dd){
   Object.entries(D.sched||{}).filter(([s,v])=>typeof v==='string'&&v.trim()).forEach(([s,v])=>out.push({t:+s.slice(1,3)*60+ +s.slice(3,5),v,k,f:'schedc.'+s,done:getPath(D,'schedc.'+s)===true}));
   recurOn(dd).forEach(r=>out.push({t:r.time?tmins(r.time):-1,v:r.t,tag:'↻',k,f:'rc.'+r.id,done:getPath(D,'rc.'+r.id)===true}));
   (Array.isArray(D.rem)?D.rem:[]).forEach(r=>{ if(r&&r.t) out.push({t:r.time?tmins(r.time):-1,v:r.t,tag:'Reminder'}); });
+  [['ptodo','Personal'],['wtodo','Work']].forEach(([f,n])=>(Array.isArray(D[f])?D[f]:[]).forEach((x,i)=>{ if(x&&x.t&&String(x.t).trim()) out.push({t:-1,v:x.t,tag:n,k,f:`${f}.${i}.c`,done:!!x.c}); }));
   list('brain','list',0).forEach(x=>{ if(x&&x.t&&!x.done&&x.date){ const p=bdDate?bdDate(x.date):parseMD(x.date); if(p&&sameDay(p,dd)) out.push({t:-1,v:x.t,tag:'Brain dump'}); } });
   return out.sort((a,b)=>a.t-b.t);
 }
