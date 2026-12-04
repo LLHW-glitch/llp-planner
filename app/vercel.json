@@ -23,5 +23,17 @@
     }
    ]
   }
+ ],
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "monthly.liveloveplanners.com"
+    }
+   ],
+   "destination": "/monthly/"
+  }
  ]
 }

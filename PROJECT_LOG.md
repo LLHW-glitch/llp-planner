@@ -414,3 +414,33 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
   - Regular pay now has an optional Pay day (setup and builder).
   - Optional tabs (Subscriptions, Paychecks, No spend) still switch on from the + menu or Settings.
 - To do (next session): Christina's remaining tweaks, check the other 11 colour themes, product label OK then purchase lock.
+
+---
+
+# Online Monthly & Weekly Planner (started 4 Dec 2026, branch `monthly-system`, built on `budget-system`)
+
+## Decisions Christina made (4 Dec)
+- Positioning: sold as a **time blocking planner** (month overview + colour-coded weekly time blocking), not a smaller version of the 2027 Online Planner. Undated, use forever. Entry product that leads to the full planner.
+- Price **£12 / $12**. Same Live Love Planners login as the planner and budget. 2027 Online Planner customers do NOT get it free; offer them a discount code instead.
+- A **small sticker set** only (12 lifestyle, 9 cute, 10 labels). The full library stays a reason to upgrade.
+- Lives at **monthly.liveloveplanners.com** (same Vercel project, host rewrite `/` -> `/monthly/` in `app/vercel.json`).
+- Not in it on purpose: dashboard, year, quarter, habits, budget, journal, bonus pages.
+
+## Built (v1, preview only, saves in the browser, nothing live)
+- `app/monthly/index.html` (copy `index-v1.html`), on the shared core `app/core/`. Stickers in `app/monthly/stickers/` (12 webp copied from `app/stickers/life/`).
+- Setup builder (5 steps): name, colour, week start + hours (live week preview), block colours, done.
+- Month (`#month-YYYYMM`, any month, picker on the title and the side year tab): calendar with weeks filled in, time blocks in their colours, top 3, important dates, reminders; mission statement, top priorities, to do, important dates and reminders, notes. Cells trim to fit and show "+N more".
+- Week (`#week-YYYYMMDD`): 7-day time blocking grid with top 3 per day, colour brush ("Colour with" chips, tap blocks), colour dot per block, a block remembers its colour by name (settings.memo), now line on today's column, "Where my week went" donut, "My usual week" (save / fill empty slots, stored as JSON in settings.usual), priorities, to do, notes.
+- Day (`#day-YYYYMMDD`): schedule (hourly or 30 min) with colours and now line, top 3, to do, reminders (time + text), meals, notes, mini calendar.
+- Press and hold to drag (from the planner; blocks keep their colour), date picker, undo/redo, settings page, upsell link to the full planner (footer + settings, new tab).
+- Phone: week grid scrolls sideways and opens on today; month cells show colour bars. Tablet portrait: week grid full width, cards underneath. After dark gets deep block colours.
+- Preview: `/monthly/?demo` (builder), `/monthly/?demo&sample` (Emma, built around the current week), `&tone=blush` etc.
+- Screenshots: `screenshots/monthly-v1/`. Taken with Playwright routing `https://llp.test/**` to `app/` (no local server allowed) and @fontsource fonts (script in the chat scratchpad `/tmp/shoot/shoot.js`).
+
+## Monthly to do
+- [ ] Christina reviews screenshots and the flow.
+- [ ] DNS: Vercel project llp-planner-app > Settings > Domains > add monthly.liveloveplanners.com; Hostinger CNAME `monthly` -> the value Vercel shows. Root only serves the monthly planner once this branch is merged to main.
+- [ ] Database (ask first, live project), shared with budget: `product` on `entitlements`, `access_codes`, `planner_docs` (default 'planner-2027'), product `monthly`. Supabase adapter + sign-in screen in the core.
+- [ ] Shopify product (£12/$12), order email + `shopify-order` pick the product from the title, code prefix e.g. LLPM-.
+- [ ] Discount code for 2027 Online Planner customers.
+- [ ] `?try` 24-hour preview + visitor tracking; Etsy listing; guide; Google/Apple calendar export.
