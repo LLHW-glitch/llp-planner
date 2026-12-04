@@ -2262,6 +2262,13 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 .clc{min-height:84px;border-radius:12px;border:1px solid var(--rule);padding:5px;display:flex;flex-direction:column;gap:3px;background:var(--paper);min-width:0}.clc.o{border:0;background:none}.clc span{font-size:12px;color:var(--muted)}.clc.today{box-shadow:0 0 0 2px var(--line)}
 .clc em{font-style:normal;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--c) 22%,#fff);border-left:3px solid var(--c);border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:739px){.fdgrid{grid-template-columns:1fr 1fr}.envgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.bdmonths{grid-template-columns:1fr 1fr}.clc{min-height:58px}.clc em{font-size:9.5px}}
+.yks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.yk{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--c) 12%,var(--paper));border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff)}.yk span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}.yk b{display:block;font-family:var(--display);font-weight:400;font-size:30px;color:var(--ink);margin-top:2px}
+.ychart2{width:100%;display:block}.ychart2 text{font-size:11px;fill:var(--muted)}.yleg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:4px}.yleg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.ydc .ydw{display:flex;align-items:center;gap:18px}.ydc .leg{flex:1;display:flex;flex-direction:column;gap:6px;font-size:13.5px}.ydc .leg div{display:flex;align-items:center;gap:8px}.ydc .leg i{width:10px;height:10px;border-radius:50%}.ydc .leg b{margin-left:auto;font-weight:600}
+.ymh,.ymr{display:grid;grid-template-columns:1.1fr repeat(4,minmax(0,1fr)) 1.3fr;gap:8px;align-items:center;font-size:13.5px;padding:6px 4px}.ymh{font-size:11.5px;color:var(--muted);font-weight:600}.ymh i{font-style:normal}
+.ymr{text-decoration:none;color:inherit;border-top:1px solid var(--rule)}.ymr:hover{background:var(--fill)}.ymr .neg{color:var(--warn)}.ymr i{height:8px;border-radius:99px;background:var(--fill);overflow:hidden}.ymr em{display:block;height:100%;background:var(--line);border-radius:99px}
+@media (max-width:739px){.yks{grid-template-columns:1fr 1fr}.ymh,.ymr{grid-template-columns:1fr repeat(4,minmax(0,1fr));font-size:12px}.ymh i,.ymr i{display:none}.ydc .ydw{flex-direction:column}}
 </style>
 
 <div class="app">
@@ -2790,7 +2797,7 @@ const fmtMoney = (v,c) => (v<0?'-':'')+c+Math.abs(v).toLocaleString('en-GB',{min
 function moneyTiles(m){ const x=money(m); return `<div class="tile"><span>Money in</span><b>${fmtMoney(x.inc,x.c)}</b></div><div class="tile"><span>${x.debt?'Bills and debt':'Bills'}</span><b>${fmtMoney(x.bills+x.debt,x.c)}</b></div><div class="tile"><span>Spending</span><b>${fmtMoney(x.spend,x.c)}</b></div><div class="tile ${x.left<0?'neg':''}"><span>Left after saving ${fmtMoney(x.sav,x.c)}</span><b>${fmtMoney(x.left,x.c)}</b></div>`; }
 function vMoney(m){
   const k='money'+(m+1);
-  const head=`<div class="ph"><h1>${MONTHS[m]} budget</h1><span class="sub">Income, bills, spending and savings</span>${nav(m>-1?'money-'+m:'',m<11?'money-'+(m+2):'',micons(m,'money'))}</div><div class="tiles" id="mtiles">${moneyTiles(m)}</div><div class="mgoal"><span class="mgl">Financial goal this month</span>${inp(k,'goal','Pay off the credit card, save £200 for Christmas...')}</div>`;
+  const head=`<div class="ph"><h1>${MONTHS[m]} budget</h1><span class="sub">Income, bills, spending and savings</span>${nav(m>-1?'money-'+m:'',m<11?'money-'+(m+2):'',micons(m,'money'))}<a class="pill" href="#budget-year" style="margin-left:6px">${YEAR} overview</a></div><div class="tiles" id="mtiles">${moneyTiles(m)}</div><div class="mgoal"><span class="mgl">Financial goal this month</span>${inp(k,'goal','Pay off the credit card, save £200 for Christmas...')}</div>`;
   const c1=`<div class="col"><div class="blk grow minc"><p class="lbl">Income</p>${tbl(k,'inc',['Source','Expected','Amount'],[['src'],['exp','num'],['amt','num']],3)}</div><div class="blk grow msave"><p class="lbl">Savings and sinking funds</p>${tbl(k,'save',['Saving for','Amount'],[['goal'],['amt','num']],4)}</div></div>`;
   const c2=`<div class="col"><div class="blk grow mbills"><p class="lbl">Bills</p>${tbl(k,'bills',['Bill','Due','Amount','Paid'],[['name'],['due','date'],['amt','num'],['paid','chk']],8)}</div><div class="blk mdebt"><p class="lbl">Debt payments</p>${tbl(k,'debt',['Debt','Paid this month','Left to pay'],[['name'],['amt','num'],['left','num']],3)}</div></div>`;
   const c3=`<div class="col"><div class="blk grow mspend"><p class="lbl">Spending</p>${(()=>{ const ds=daySpend(YEAR,m); return ds?`<a class="d2from" href="#day-${key(curDay().getMonth()===m&&curDay().getFullYear()===YEAR?curDay():mk(YEAR,m,1))}">${fmtMoney(ds,set().cur)} logged on your daily pages, included in your total ›</a>`:''; })()}${tbl(k,'spend',['Date','What','Amount'],[['date','date'],['what'],['amt','num']],8)}</div><div class="blk mnotes"><p class="lbl">Notes</p>${area(k,'notes','','box white')}</div></div>`;
@@ -2935,6 +2942,26 @@ function vDash(){
   return head+`<div class="dash3">${agenda}${habits}${month}${dead}${budget||`<div style="grid-column:3;grid-row:2"></div>`}${collage}</div>`;
 }
 
+
+/* ---------- v153: year budget overview ---------- */
+function vMoneyYear(){
+  const c=set().cur, F=v=>fmtMoney(v,c).replace(/\.00$/,''), ms=MONTHS.map((_,i)=>money(i));
+  const T=k=>ms.reduce((a,x)=>a+x[k],0), inc=T('inc'), bills=T('bills')+T('debt'), spend=T('spend'), sav=T('sav'), left=inc-bills-spend-sav;
+  const RBC=['#e0789a','#ef9a6a','#d9b54a','#56b48a','#4f92d4','#9b74d2'];
+  const tiles=[['Money in',inc,'#56b48a'],['Bills and debt',bills,'#e0789a'],['Spending',spend,'#ef9a6a'],['Saved',sav,'#4f92d4'],['Left over',left,'#9b74d2']].map(([n,v,col])=>`<div class="yk" style="--c:${col}"><span>${n}</span><b>${F(v)}</b></div>`).join('');
+  const mx=Math.max(1,...ms.map(x=>Math.max(x.inc,x.bills+x.debt+x.spend+x.sav))), W=760, H=190, bw=W/12;
+  const bars=ms.map((x,i)=>{ const out=x.bills+x.debt+x.spend, hi=x.inc/mx*H, ho=out/mx*H, hs=x.sav/mx*H, X=i*bw;
+    return `<a href="#money-${i+1}"><rect x="${X+bw*.14}" y="${H-hi}" width="${bw*.24}" height="${Math.max(hi,1.5)}" rx="4" fill="#56b48a"/><rect x="${X+bw*.4}" y="${H-ho}" width="${bw*.24}" height="${Math.max(ho,1.5)}" rx="4" fill="#e0789a"/><rect x="${X+bw*.66}" y="${H-hs}" width="${bw*.2}" height="${Math.max(hs,1.5)}" rx="4" fill="#4f92d4"/><text x="${X+bw/2}" y="${H+16}" text-anchor="middle">${MS[i]}</text></a>`; }).join('');
+  const chart=`<svg viewBox="0 0 ${W} ${H+22}" class="ychart2">${bars}</svg><div class="yleg"><span style="--c:#56b48a">In</span><span style="--c:#e0789a">Out</span><span style="--c:#4f92d4">Saved</span></div>`;
+  const where=[{n:'Bills and debt',v:bills,c:'#e0789a'},{n:'Spending',v:spend,c:'#ef9a6a'},{n:'Saved',v:sav,c:'#4f92d4'},{n:'Left over',v:Math.max(0,left),c:'#d9b54a'}];
+  const goals={}; MONTHS.forEach((_,i)=>{ const d=doc('money'+(i+1)); (Array.isArray(d.save)?d.save:[]).forEach(r=>{ if(r&&r.goal&&num(r.amt)) goals[r.goal.trim()]=(goals[r.goal.trim()]||0)+num(r.amt); }); });
+  const gp=Object.entries(goals).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,v],i)=>({n,v,c:RBC[i]}));
+  let bp=0,bt=0; MONTHS.forEach((_,i)=>{ const d=doc('money'+(i+1)); (Array.isArray(d.bills)?d.bills:[]).forEach(r=>{ if(r&&r.name){ bt++; if(r.paid) bp++; } }); });
+  const dcard=(t,parts,mid,sub)=>`<div class="blk ydc"><p class="lbl">${t}</p><div class="ydw"><div class="donut">${donut(parts,170)}<div class="dc"><b>${mid}</b><span>${sub}</span></div></div><div class="leg">${parts.map(p=>`<div><i style="background:${p.c}"></i>${esc(p.n)}<b>${F(p.v)}</b></div>`).join('')||'<p class="empty">Nothing yet</p>'}</div></div></div>`;
+  const rows=ms.map((x,i)=>{ const out=x.bills+x.debt+x.spend; return `<a class="ymr" href="#money-${i+1}"><b>${MONTHS[i]}</b><span>${F(x.inc)}</span><span>${F(out)}</span><span>${F(x.sav)}</span><span class="${x.left<0?'neg':''}">${F(x.left)}</span><i><em style="width:${x.inc?Math.min(100,out/x.inc*100):0}%"></em></i></a>`; }).join('');
+  const head=`<div class="ph"><h1>${YEAR} budget</h1><span class="sub">Every month adds up here on its own</span><div class="nav"><a class="pill" href="#money-${(curDay().getFullYear()===YEAR?curDay().getMonth():0)+1}">This month's budget</a></div></div>`;
+  return head+`<div class="scroll" style="flex:1;min-height:0"><div class="yks">${tiles}</div><div class="tgrid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);flex:none"><div class="col"><div class="blk"><p class="lbl">Month by month <span class="hint">tap a month to open it</span></p>${chart}</div><div class="blk"><p class="lbl">Every month</p><div class="ymh"><b></b><span>In</span><span>Out</span><span>Saved</span><span>Left</span><i>Spent of income</i></div>${rows}</div></div><div class="col">${dcard('Where your money went',where,F(left),'left over')}${dcard('Saved this year',gp,F(sav),'saved')}<div class="blk ydc"><p class="lbl">Bills paid</p><div class="ydw">${ring(bt?bp/bt:0,bp+'/'+bt,'paid',130)}<p class="note">${bt?(bt-bp?`${bt-bp} still to pay`:'Every bill paid. Nice.'):'Add bills on your monthly budget pages'}</p></div></div></div></div></div>`;
+}
 /* ---------- book library ---------- */
 let bkPage=0, bkSel=null, bkView='spines';
 function bkTint(b){ let h=0; for(const ch of String(b.id)) h=(h*31+ch.charCodeAt(0))>>>0; const RB=['#fde0e9','#ffe5d2','#fdf0c8','#dcf3e8','#dcebfb','#ebe3fa']; return document.documentElement.dataset.tone==='rainbow'?`background:${RB[h%6]}`:`background:color-mix(in srgb,var(--line) ${18+h%4*10}%,#fff)`; }
@@ -4408,6 +4435,7 @@ function parseHash(){
   if(m=/^sections-(\d{1,2})$/.exec(h)) return {v:'sections',n:+m[1]};
   if(m=/^builder-(\d{1,2})$/.exec(h)) return {v:'builder',step:+m[1]};
   if(m=/^page-([a-z0-9]+)$/.exec(h)) return {v:'page',id:m[1]};
+  if(h==='budget-year') return {v:'moneyyear'};
   if(h==='journal') return {v:'jlog'};
   if(['sections','builder'].includes(h)) return {v:h};
   if(['year','setup','recipes','meals','money','habits','workout','wellness','vision','templates','dashboard','organise','recurring','brain','focus'].includes(h)) return {v:h};
@@ -4444,7 +4472,7 @@ function render(){ MEC={}; setTimeout(fitVB,0);
   switch(v){
     case 'day': h=vDay(route.d); break; case 'journal': h=vJournal(route.d); break; case 'week': h=vWeek(route.d); break; case 'wsched': h=vWSched(route.d); break; case 'review': h=vReview(route.d); break;
     case 'month': h=vMonth(route.m); break; case 'quarter': h=vQuarter(route.q); break; case 'setup': h=vSetup(); break;
-    case 'meals': h=vMeals(route.d); break; case 'recipes': h=vRecipes(route.id); break; case 'money': h=vMoney(route.m); break;
+    case 'meals': h=vMeals(route.d); break; case 'recipes': h=vRecipes(route.id); break; case 'money': h=vMoney(route.m); break; case 'moneyyear': h=vMoneyYear(); break;
     case 'habits': h=vHabits(route.m); break; case 'workout': h=vWorkout(route.m); break; case 'wellness': h=vWellness(route.m); break;
     case 'dashboard': h=vDash(); break; case 'year': h=vYear(); break; case 'vision': h=vVision(); break; case 'mvision': h=vMVision(route.m); break; case 'mreflect': h=vMReflect(route.m); break; case 'templates': h=vTemplates(); break; case 'tpl': h=vTpl(route.id); break; case 'page': h=vPage(route.id); break; case 'organise': h=vOrganise(); break; case 'sections': h=vSections(route.n); break; case 'secpage': h=vSecPage(route.n,route.p); break; case 'jlog': h=vJLog(); break; case 'builder': h=vBuilder(route.step||1); break; case 'recurring': h=vRecurring(); break; case 'focus': h=vFocus(); break; case 'brain': h=vBrain(); break;
     default: h=vDash();
