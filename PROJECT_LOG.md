@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 4 Dec 2026, v127
+Last updated: 4 Dec 2026, v128
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -382,6 +382,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 4 Dec (v125): Brain dump and focus timer split. #brain is now a sticky-note board (big 'What's on your mind?' box, All/Personal/Work filters, tilted pastel notes with tape: warm colours personal, cool colours work; each note has add-to-day, Personal/Work, done tick, delete). New #focus page with the timer plus a 'Thought popped up?' box that saves to the brain dump. Side menu has both links.
 - 4 Dec (v126): Brain dump note text is editable (textarea bound to list.i.t). Date picker now opens on a single click for any read-only date field that already has a date (before it needed a double click on desktop).
 - 4 Dec (v127): Brain dump notes with a day show an → button that opens that day's page.
+- 4 Dec (v128): Day page water drops spread across the full width of the Water box, slightly bigger.
 - 3 Dec: order confirmation email: guide is now a clear outlined button 'Read the step by step guide' + 'every page explained' link (shopify/order-confirmation-planner.liquid; old copy -v1). NOT yet pasted into Shopify: Christina to paste (Settings > Notifications > Order confirmation). Etsy claim page: guide is now a button too.
 - 2 Dec: site popup back on as an ongoing offer. New code PLANNER20 (20% off 2027 Online Planner, no end date, duplicated from BLACKFRIDAY20). Popup snippet llp-bf-popup.liquid now says 'Special offer', no countdown or end date, pill '20% off my 2027 planner', close key llp-p20-closed. Black Friday version kept as shopify/theme/llp-bf-popup-v2-blackfriday.liquid. Freebie popup stays off.
 - 2 Dec (later): popup changed to 20% off EVERYTHING. New code SAVE20 (Amount off order, 20%, no end date, doesn't combine). PLANNER20 left active (used once). Slideshow = 8 best sellers as fixed CDN image links (Online Planner, 2027 Planner, Budget Planner, ADHD 2026, Fitness Journal, Sheets Task Tracker, 2027 Printable, Shadow Work Journal). Must NOT use all_products in this snippet: the home page hits Shopify's 20-lookup limit and the popup silently disappears. Button goes to /discount/SAVE20?redirect=/collections/all. Shows to everyone except cart/account pages. Previous version: shopify/theme/llp-bf-popup-v3-planner20.liquid.
