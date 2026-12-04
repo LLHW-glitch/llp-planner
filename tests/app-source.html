@@ -2214,6 +2214,11 @@ input,select,textarea{min-width:0}
 .stgrid.lifestyle{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:112px}.stgrid.lifestyle .imgi{height:112px}
 .stgrid.lifestyle .sti,.stgrid.everyday .sti{padding:8px}
 .stgrid .imgi{display:flex;align-items:center;justify-content:center}.stgrid .imgi img{width:auto!important;height:auto!important;max-width:100%;max-height:100%;min-width:0;min-height:0}
+.tghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-20px,-140%) rotate(-2deg);background:var(--paper,#fff);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 26px rgba(40,20,30,.25)}
+.dragsrc{opacity:.35}
+.droptgt{outline:2px dashed var(--line)!important;outline-offset:-2px;background:color-mix(in srgb,var(--line) 12%,transparent)!important}
+body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}
+.row input,.slot input,.wsg .cellin{-webkit-touch-callout:none}
 </style>
 
 <div class="app">
@@ -3453,6 +3458,59 @@ document.addEventListener('keydown',e=>{ if(!(e.metaKey||e.ctrlKey)) return; con
   if(e.key==='c'&&stSel){ const it=list('stickers','list',0).find(x=>x&&x.id===stSel); if(it){ STCLIP=JSON.parse(JSON.stringify(it)); toast('Sticker copied'); if(decorating()) openTray(true); } }
   if(e.key==='v'&&STCLIP){ e.preventDefault(); stClone(STCLIP,stPage(),STCLIP.pg===stPage()?4:0); }
   if(e.key==='d'&&stSel){ const it=list('stickers','list',0).find(x=>x&&x.id===stSel); if(it){ e.preventDefault(); stClone(it,it.pg,3); } } });
+
+/* ---------- press and hold to drag tasks (day, week, any list) ---------- */
+(function(){
+  const HOLD=380; let pend=null, drag=null;
+  const txtOf=el=>{ const i=el&&el.querySelector('input:not([type=checkbox]),textarea'); return i?i.value.trim():''; };
+  function itemAt(el){ if(!el||!el.closest) return null;
+    if(el.closest('.stk,#sttray,.dp,.rempop,button,a,[data-del]')) return null;
+    const row=el.closest('.row'); if(row){ const i=row.querySelector('input[data-f]:not([type=checkbox])'); const m=i&&/^(.*)\.(\d+)\.t$/.exec(i.dataset.f); if(m) return {kind:row.querySelector('.del')?'list':'fixed',k:i.dataset.k,f:m[1],i:+m[2],el:row,inp:i}; }
+    const cell=el.closest('.slot,.wsg .hr,.wsg .p3'); if(cell){ const i=cell.querySelector('input[data-f]:not([type=checkbox])'); if(i){ const m=/^(pri)\.(\d+)\.t$/.exec(i.dataset.f); if(m) return {kind:'fixed',k:i.dataset.k,f:'pri',i:+m[2],el:cell,inp:i}; if(/^sched\.t\d{4}$/.test(i.dataset.f)) return {kind:'slot',k:i.dataset.k,f:i.dataset.f,el:cell,inp:i}; } }
+    return null; }
+  function targetAt(x,y){ const el=document.elementFromPoint(x,y); if(!el) return null;
+    const it=itemAt(el); if(it) return it;
+    const ta=el.closest&&el.closest('textarea[data-f^="days.d"]'); if(ta) return {kind:'text',k:ta.dataset.k,f:ta.dataset.f,el:ta};
+    const rows=el.closest&&el.closest('.rows'); if(rows){ const r=rows.querySelector('.row input[data-f]:not([type=checkbox])'); const m=r&&/^(.*)\.(\d+)\.t$/.exec(r.dataset.f); if(m) return {kind:'list',k:r.dataset.k,f:m[1],i:list(r.dataset.k,m[1],0).length,el:rows,end:true}; }
+    return null; }
+  const valOf=it=>{ if(it.kind==='slot') return {t:String(getPath(doc(it.k),it.f)||''),c:getPath(doc(it.k),'schedc.'+it.f.slice(6))===true}; const o=list(it.k,it.f,0)[it.i]||{}; return {t:String(o.t||''),c:!!o.c}; };
+  function putSlot(k,f,v){ setPath(doc(k),f,v.t); saveField(k,f,v.t); const cf='schedc.'+f.slice(6), cv=v.c?true:''; setPath(doc(k),cf,cv); saveField(k,cf,cv); }
+  function putFixed(k,f,i,v){ ['t','c'].forEach(x=>{ const pth=`${f}.${i}.${x}`, val=x==='c'?(v.c?true:''):v.t; setPath(doc(k),pth,val); saveField(k,pth,val); }); }
+  function drop(src,dst){ if(!dst||(dst.k===src.k&&dst.f===src.f&&dst.i===src.i&&dst.kind===src.kind)) return false; const v=valOf(src); if(!v.t.trim()) return false;
+    const sameList=src.kind==='list'&&dst.kind==='list'&&src.k===dst.k&&src.f===dst.f;
+    if(sameList){ const b=listSnap(src.k,src.f), l=list(src.k,src.f,0), [o]=l.splice(src.i,1); let at=dst.i; if(at>src.i) at--; l.splice(Math.min(at,l.length),0,o); saveList(src.k,src.f,b); return true; }
+    // what ends up back in the source (only for swaps)
+    let back=null;
+    if(dst.kind==='slot'||dst.kind==='fixed'){ const dv=valOf(dst); if(dv.t.trim()) back=dv; }
+    // write destination
+    if(dst.kind==='slot') putSlot(dst.k,dst.f,v);
+    else if(dst.kind==='fixed') putFixed(dst.k,dst.f,dst.i,v);
+    else if(dst.kind==='text'){ const cur=String(getPath(doc(dst.k),dst.f)||''); const nv=(cur.trim()?cur.replace(/\s+$/,'')+'\n':'')+v.t; setPath(doc(dst.k),dst.f,nv); saveField(dst.k,dst.f,nv); }
+    else { const b=listSnap(dst.k,dst.f), l=list(dst.k,dst.f,0); let at=Math.min(dst.i,l.length); const empty=l.findIndex((x,j)=>j>=at&&(!x||!String(x.t||'').trim())); if(!dst.end&&l[at]&&String(l[at].t||'').trim()) l.splice(at,0,{t:v.t,c:v.c}); else if(empty>-1&&dst.end) l[empty]={t:v.t,c:v.c}; else if(l[at]&&!String(l[at].t||'').trim()) l[at]={t:v.t,c:v.c}; else l.splice(at,0,{t:v.t,c:v.c}); saveList(dst.k,dst.f,b); }
+    // clear or swap the source
+    if(src.kind==='slot') putSlot(src.k,src.f,back||{t:'',c:false});
+    else if(src.kind==='fixed') putFixed(src.k,src.f,src.i,back||{t:'',c:false});
+    else { const b=listSnap(src.k,src.f), l=list(src.k,src.f,0); if(back) l[src.i]=back; else { l.splice(src.i,1); } saveList(src.k,src.f,b); }
+    return true; }
+  function cancel(){ if(pend){ clearTimeout(pend.tm); pend=null; } }
+  function end(ok,x,y){ if(!drag) return; const d=drag; drag=null; d.ghost.remove(); d.src.el.classList.remove('dragsrc'); document.querySelectorAll('.droptgt').forEach(e=>e.classList.remove('droptgt')); document.body.classList.remove('tdragging');
+    if(ok){ const t=targetAt(x,y); if(t&&drop(d.src,t)){ rerender(); toast('Moved'); } } }
+  function start(){ const it=pend.it, v=txtOf(it.el); const x=pend.x, y=pend.y; pend=null; if(!v) return;
+    if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); window.getSelection&&window.getSelection().removeAllRanges();
+    const g=document.createElement('div'); g.className='tghost'; g.textContent=v; document.body.appendChild(g); g.style.left=x+'px'; g.style.top=y+'px';
+    it.el.classList.add('dragsrc'); document.body.classList.add('tdragging'); drag={src:it,ghost:g}; if(navigator.vibrate) try{navigator.vibrate(12)}catch(e){} }
+  document.addEventListener('pointerdown',e=>{ if(e.button>0||drag) return; if(e.target.type==='checkbox') return; const it=itemAt(e.target); if(!it||!txtOf(it.el)) return;
+    pend={it,x:e.clientX,y:e.clientY,tm:setTimeout(start,HOLD)}; },true);
+  document.addEventListener('pointermove',e=>{ if(pend&&Math.hypot(e.clientX-pend.x,e.clientY-pend.y)>7) cancel();
+    if(drag){ e.preventDefault(); drag.ghost.style.left=e.clientX+'px'; drag.ghost.style.top=e.clientY+'px'; drag.ghost.style.display='none'; const t=targetAt(e.clientX,e.clientY); drag.ghost.style.display='';
+      document.querySelectorAll('.droptgt').forEach(x=>x.classList.remove('droptgt')); if(t&&t.el&&t.el!==drag.src.el) t.el.classList.add('droptgt');
+      const sc=document.scrollingElement; if(e.clientY<60) sc.scrollTop-=12; else if(e.clientY>innerHeight-60) sc.scrollTop+=12; } },{capture:true,passive:false});
+  document.addEventListener('touchmove',e=>{ if(drag) e.preventDefault(); },{passive:false});
+  document.addEventListener('pointerup',e=>{ cancel(); if(drag){ const g=drag.ghost; g.style.display='none'; end(true,e.clientX,e.clientY); } },true);
+  document.addEventListener('pointercancel',()=>{ cancel(); end(false); },true);
+  document.addEventListener('contextmenu',e=>{ if(drag||pend) e.preventDefault(); },true);
+  addEventListener('hashchange',()=>{ cancel(); end(false); });
+})();
 function addSticker(s,x,y,day,ex){ const b=listSnap('stickers','list'); let extra=Object.assign({},ex||{}); const ck=CKIND(s); if(ck){ const pre=s.split('|')[1]||''; s='c:'+ck; extra={p:pre}; if(ck==='lbl') extra.t=pre; if(ck==='tb'||ck==='tbp') extra.h=6; }
   const it=Object.assign({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),s,pg:stPage(),x:+x.toFixed(2),y:+y.toFixed(2),w:s.startsWith('w:')?(['w:habits','w:medication','w:eating'].includes(s)?26:24):ck?({lbl:10,plbl:13,fill:11,note:12,tb:16,tbp:16,num:4,ico:6,icot:6,washi:18,quote:12}[ck]):STK[s]?9:IMGMAP[s]?(IMGMAP[s][2]<0.85?+Math.max(1.6,IMGMAP[s][2]*10).toFixed(1):9):s==='img'?22:8,r:0},extra); if(day) it.day=day; if(stTabl()){ it.tx=it.x; it.ty=it.y; } else if(stMob()){ it.mx=it.x; it.my=it.y; } list('stickers','list').push(it); saveList('stickers','list',b); stSel=it.id; drawStickers(); const nm=STK[s]?STK[s][0]:(ck==='lbl'||ck==='plbl')?(it.t||it.p):''; if(day&&nm) toast(`${nm} added to ${fmtShort(parse(day))}`); }
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target; if(!t||!t.closest) return;
