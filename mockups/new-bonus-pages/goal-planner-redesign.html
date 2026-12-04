@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Forum;src:url(fonts/forum.woff2)}
+@font-face{font-family:Fig;font-weight:400;src:url(fonts/fig400.woff2)}
+@font-face{font-family:Fig;font-weight:600;src:url(fonts/fig600.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(fonts/fig700.woff2)}
+@font-face{font-family:Dance;src:url(fonts/dance.woff2)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fig,sans-serif;color:#2b2427;background:#f6f1ee;padding:24px;width:1240px}
+.page{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(80,40,50,.08);padding:18px 22px 24px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs span{border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;border:1px solid #eee4e8}.tabs span.on{background:#6e6266;color:#fff;border-color:#6e6266}
+.hero{position:relative;height:250px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,#c9a891,#8e6f63 60%,#5f4a45);display:flex;align-items:flex-end;padding:26px 28px;color:#fff}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 30%,rgba(255,255,255,.25),transparent 45%),linear-gradient(to top,rgba(30,20,20,.55),transparent 65%)}
+.hero .ph{position:absolute;right:14px;top:12px;font-size:11px;background:rgba(255,255,255,.85);color:#2b2427;border-radius:999px;padding:3px 10px;z-index:2}
+.hero .txt{position:relative;z-index:2;flex:1}.hero small{font-size:12px;letter-spacing:.2em;font-weight:700;opacity:.9}
+.hero h1{font-family:Dance;font-weight:400;font-size:64px;line-height:1;margin:6px 0 6px}
+.hero p{font-size:15px;opacity:.95}
+.stats{position:relative;z-index:2;display:flex;gap:12px}
+.st{background:rgba(255,255,255,.92);color:#2b2427;border-radius:18px;padding:12px 16px;text-align:center;min-width:110px}
+.st b{display:block;font-family:Forum;font-weight:400;font-size:38px;line-height:1}.st span{font-size:12px;color:#8a7f84}
+.ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#e0789a 0 40%,#f3dfe6 0);display:grid;place-items:center}.ring div{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:Forum;font-size:24px}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a7f84;font-weight:600;margin:20px 0 10px;display:flex;align-items:center}.lbl em{font-style:normal;margin-left:auto;text-transform:none;letter-spacing:0;color:#e0789a}
+.path{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px}
+.path::before{content:'';position:absolute;left:48px;right:48px;top:26px;border-top:3px dashed #e8dde1}
+.path::after{content:'';position:absolute;left:48px;width:36%;top:26px;border-top:3px solid #e0789a}
+.stone{position:relative;z-index:1;width:150px;text-align:center}
+.stone i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;margin:0 auto 8px;font-style:normal;font-weight:700;font-size:18px;color:#fff;background:var(--c);box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.stone.todo i{background:#fff;color:var(--c);border:2.5px solid var(--c);box-shadow:none}
+.stone.nx i{outline:5px solid color-mix(in srgb,var(--c) 25%,#fff)}
+.stone b{display:block;font-size:13.5px}.stone span{font-size:11.5px;color:#8a7f84}
+.stone.gift i{background:linear-gradient(135deg,#f8e3a1,#f0cc6b);font-size:24px}
+.row3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:20px}
+.card{border:1.5px solid var(--c);border-radius:16px;overflow:hidden}.card h3{background:color-mix(in srgb,var(--c) 14%,#fff);border-bottom:1.5px solid var(--c);padding:10px 14px;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center}
+.card .in{padding:12px 14px}
+.next{background:linear-gradient(135deg,#fde8ef,#fff);}
+.next .big{font-family:Forum;font-size:26px;margin:2px 0 8px}
+.btn{display:inline-block;background:#e0789a;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px;margin-right:6px}.btn.o{background:#fff;color:#e0789a;border:1.5px solid #e0789a}
+.why{font-family:Dance;font-size:24px;line-height:1.35;color:#5a4a50;background:repeating-linear-gradient(#fff 0 31px,#f1e7eb 31px 32px);padding:6px 4px}
+.hb{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1e8ec;font-size:14px}.hb:last-child{border:0}
+.dots{margin-left:auto;display:flex;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;background:#bfe5d2}.dots i.n{background:#eef4f0}
+.flame{font-size:12px;font-weight:700;color:#e2884f;background:#ffeedd;border-radius:999px;padding:2px 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ob{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f1e8ec;font-size:14px}.ob:last-child{border:0}.ob span{flex:1}.ob em{font-style:normal;color:#56b48a;font-weight:600;flex:1}
+.note{background:#faf6f7;border-radius:12px;padding:10px 12px;font-size:13px;color:#6b5d62;line-height:1.45;margin-top:16px}
+</style></head><body><div class="page">
+<div class="tabs"><span class="on">Run my first 10k</span><span>Save £3,000</span><span>+ New goal</span></div>
+<div class="hero"><span class="ph">your motivation photo fills this</span><div class="txt"><small>MY GOAL</small><h1>Run my first 10k</h1><p>By 29 January · Health</p></div>
+<div class="stats"><div class="st"><b>56</b><span>days to go</span></div><div class="st" style="display:flex;align-items:center;gap:10px"><div class="ring"><div>40%</div></div></div></div></div>
+
+<p class="lbl">My path <em>+ Add a step</em></p>
+<div class="path">
+ <div class="stone" style="--c:#e0789a"><i>✓</i><b>Buy running shoes</b><span>done 20 Nov</span></div>
+ <div class="stone" style="--c:#ef9a6a"><i>✓</i><b>Run 3k without stopping</b><span>done 1 Dec</span></div>
+ <div class="stone nx todo" style="--c:#d9b54a"><i>3</i><b>Run 5k</b><span>next step · by 18 Dec</span></div>
+ <div class="stone todo" style="--c:#56b48a"><i>4</i><b>Run 8k</b><span>by 12 Jan</span></div>
+ <div class="stone todo" style="--c:#4f92d4"><i>5</i><b>Race day 10k</b><span>29 Jan</span></div>
+ <div class="stone gift" style="--c:#d9b54a"><i>🎁</i><b>My reward</b><span>New running watch</span></div>
+</div>
+
+<div class="row3">
+ <div class="card next" style="--c:#e0789a"><h3>⭐ Next step</h3><div class="in"><p class="big">Run 5k</p><p style="font-size:13px;color:#6b5d62;margin-bottom:12px">Do it by 18 Dec · 14 days left</p><span class="btn">✓ Mark done</span><span class="btn o">+ Add to my day</span></div></div>
+ <div class="card" style="--c:#9b74d2"><h3>💜 Why it matters to me</h3><div class="in"><p class="why">To prove to myself I can, and feel strong for the kids.</p></div></div>
+ <div class="card" style="--c:#56b48a"><h3>🌱 Habits that help</h3><div class="in">
+  <div class="hb">Run 3 times a week<span class="dots"><i></i><i></i><i></i><i class="n"></i><i class="n"></i></span></div>
+  <div class="hb">Stretch every night<span class="flame">🔥 6 days</span></div>
+  <div class="hb" style="color:#8a7f84;font-size:12.5px">Linked to your habit tracker</div></div></div>
+</div>
+<div class="grid2">
+ <div class="card" style="--c:#ef9a6a"><h3>🚧 What might get in the way, and my plan</h3><div class="in">
+  <div class="ob"><span>Dark evenings</span><em>Run at lunchtime on Tue and Thu</em></div><div class="ob"><span>Losing motivation</span><em>Book the race now so it's real</em></div></div></div>
+ <div class="card" style="--c:#4f92d4"><h3>📝 Progress notes</h3><div class="in">
+  <div class="ob"><span style="flex:none;color:#8a7f84;width:52px">1 Dec</span><span>3k done! Legs hurt but I didn't stop.</span></div><div class="ob"><span style="flex:none;color:#8a7f84;width:52px">24 Nov</span><span>First run in the new shoes.</span></div></div></div>
+</div>
+<div class="note"><b>What changes:</b> your motivation photo becomes the big banner instead of a small box at the side; steps become a colourful path you can see yourself moving along, with your reward waiting at the end; the next step is pulled out with a one-tap "add to my day"; habits show their streaks; confetti when you finish a step and a big celebration at the end. Everything people have already typed stays, it's just shown differently.</div>
+</div></body></html>
