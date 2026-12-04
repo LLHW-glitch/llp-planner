@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New bonus pages</title>
+<style>
+@font-face{font-family:Forum;src:url(fonts/forum.woff2)}
+@font-face{font-family:Fig;font-weight:400;src:url(fonts/fig400.woff2)}
+@font-face{font-family:Fig;font-weight:600;src:url(fonts/fig600.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(fonts/fig700.woff2)}
+@font-face{font-family:Dance;src:url(fonts/dance.woff2)}
+:root{--ink:#2b2427;--muted:#8a7f84;--rule:#eee4e8;--paper:#fff;
+--pk:#e0789a;--pkl:#fde8ef;--or:#ef9a6a;--orl:#ffeedd;--ye:#d9b54a;--yel:#fdf5d6;--gr:#56b48a;--grl:#e2f4ea;--bl:#4f92d4;--bll:#e0eefb;--pu:#9b74d2;--pul:#eee5fb}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fig,sans-serif;color:var(--ink);background:#f6f1ee;padding:28px 16px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.intro{margin-bottom:26px}.intro h1{font-family:Forum;font-weight:400;font-size:44px}.intro p{color:var(--muted);font-size:16px;margin-top:6px;max-width:760px;line-height:1.5}
+.page{background:var(--paper);border-radius:22px;box-shadow:0 10px 30px rgba(80,40,50,.08);padding:20px 22px 24px;margin-bottom:34px}
+.ban{display:flex;align-items:center;gap:12px;background:#f7f2f0;border-radius:16px;padding:10px 14px;margin-bottom:16px}
+.ban svg{width:38px;height:38px;fill:none;stroke:#9a8b90;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ban h2{font-family:Forum;font-weight:400;font-size:28px;line-height:1}.ban p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.ban .sp{flex:1}.pill{border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:12.5px;background:#fff;white-space:nowrap}.pill.s{background:#6e6266;color:#fff;border-color:#6e6266}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.lbl .add{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--pk);font-size:12.5px}
+.grid{display:grid;gap:14px}
+.card{border:1.5px solid var(--c,var(--rule));border-radius:16px;overflow:hidden;background:#fff}
+.card>h3{background:var(--cl,#faf6f7);padding:10px 14px;font-size:15px;font-weight:600;border-bottom:1.5px solid var(--c,var(--rule));display:flex;align-items:center;gap:8px}
+.card>h3 em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
+.card .in{padding:12px 14px}
+.bar{height:8px;border-radius:9px;background:color-mix(in srgb,var(--c,#ddd) 18%,#fff);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.tiny{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}.row:last-child{border-bottom:0}
+.ck{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--c,#ccc);flex:none;display:grid;place-items:center;font-size:11px;color:#fff}.ck.on{background:var(--c)}.ck.r{border-radius:50%}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:color-mix(in srgb,var(--c) 16%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);white-space:nowrap}
+.chip.od{--c:#d4645a}.chip.td{--c:#e2884f}.chip.ok{--c:#56b48a}
+.photo{background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#fff;font-family:Dance;font-size:22px;position:relative}
+.photo small{position:absolute;right:8px;top:8px;font-family:Fig;font-size:10.5px;background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:2px 7px}
+.cal{font-size:11px;color:var(--bl);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.cal::before{content:'';width:12px;height:12px;border:1.5px solid currentColor;border-radius:3px;border-top-width:3px}
+.note{background:#faf6f7;border-radius:12px;padding:10px 12px;font-size:13px;color:#6b5d62;line-height:1.45;margin-top:14px}
+.note b{color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs span{border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 75%,#000)}.tabs span.on{background:var(--c);color:#fff}
+.ring{--p:60;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),color-mix(in srgb,var(--c) 15%,#fff) 0);display:grid;place-items:center;flex:none}
+.ring div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-family:Forum;font-weight:400;font-size:30px;display:block;line-height:1}.ring span{font-size:11.5px;color:var(--muted)}
+.mac{margin:6px 0 12px}.mac div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.week{display:flex;align-items:flex-end;gap:8px;height:90px;padding-top:6px}.week div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--muted)}.week i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--c)}
+@media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr!important}.ban{flex-wrap:wrap}}
+</style></head><body><div class="wrap">
+
+<div class="intro"><h1>New bonus pages: mockups</h1><p>These are designs for you to approve before I build anything. They use the planner's own colours and fonts and the "write it once, see it everywhere" idea: every date you see here would also land on the calendar, Upcoming deadlines and that day's page.</p></div>
+
+<!-- HOBBIES -->
+<div class="page">
+ <div class="ban"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.6-.8z"/></svg><div><h2>Hobbies</h2><p>Time for the things you love, and the ones you want to try</p></div><span class="sp"></span><span class="pill s">+ Add a hobby</span><span class="pill">← Templates</span></div>
+ <p class="lbl">My hobbies <span class="add">+ Add a hobby</span></p>
+ <div class="grid g4" style="grid-template-columns:repeat(4,1fr)">
+  <div class="card" style="--c:var(--pk)"><div class="photo" style="--a:#f7c6d4;--b:#e8a0b8;height:110px">Pottery<small>your photo</small></div><div class="in"><b style="font-size:15px">Pottery</b><p class="tiny" style="margin:2px 0 8px">Goal: make a full dinner set</p><div class="bar"><i style="width:60%"></i></div><p class="tiny" style="margin-top:5px">3 of 5 milestones · 6 hrs this month</p><p style="margin-top:8px;font-size:12.5px">Next: <b>Thurs class 7pm</b> <span class="cal">in calendar</span></p></div></div>
+  <div class="card" style="--c:var(--gr)"><div class="photo" style="--a:#bfe5d2;--b:#8fd0b4;height:110px">Gardening<small>your photo</small></div><div class="in"><b style="font-size:15px">Gardening</b><p class="tiny" style="margin:2px 0 8px">Goal: grow our own veg</p><div class="bar"><i style="width:35%"></i></div><p class="tiny" style="margin-top:5px">2 of 6 milestones · 4 hrs this month</p><p style="margin-top:8px;font-size:12.5px">Next: <b>Plant garlic, Sat</b> <span class="cal">in calendar</span></p></div></div>
+  <div class="card" style="--c:var(--bl)"><div class="photo" style="--a:#c3dbf3;--b:#93bde8;height:110px">Running<small>your photo</small></div><div class="in"><b style="font-size:15px">Running</b><p class="tiny" style="margin:2px 0 8px">Goal: first 10k by June</p><div class="bar"><i style="width:80%"></i></div><p class="tiny" style="margin-top:5px">4 of 5 milestones · 9 hrs this month</p><p style="margin-top:8px;font-size:12.5px">Next: <b>Park run, Sat 9am</b> <span class="cal">in calendar</span></p></div></div>
+  <div class="card" style="--c:var(--pu)"><div class="photo" style="--a:#d8c8f0;--b:#b9a0e3;height:110px">Watercolour<small>your photo</small></div><div class="in"><b style="font-size:15px">Watercolour</b><p class="tiny" style="margin:2px 0 8px">Goal: paint 12 cards for Christmas</p><div class="bar"><i style="width:25%"></i></div><p class="tiny" style="margin-top:5px">3 of 12 cards · 2 hrs this month</p><p style="margin-top:8px;font-size:12.5px">Next: <b>no session planned</b> <span style="color:var(--pk);font-weight:600">+ Plan</span></p></div></div>
+ </div>
+ <div class="grid g3" style="grid-template-columns:1.2fr 1fr 1fr;margin-top:14px">
+  <div class="card" style="--c:var(--pk);--cl:var(--pkl)"><h3>Pottery · open hobby<em>tap a card to open it</em></h3><div class="in">
+   <p class="lbl">Milestones</p>
+   <div class="row"><span class="ck on" style="--c:var(--pk)">✓</span>Centre clay on the wheel</div><div class="row"><span class="ck on" style="--c:var(--pk)">✓</span>Throw a mug that holds water</div><div class="row"><span class="ck on" style="--c:var(--pk)">✓</span>First glaze firing</div><div class="row"><span class="ck" style="--c:var(--pk)"></span>Matching set of 4 bowls</div><div class="row"><span class="ck" style="--c:var(--pk)"></span>Full dinner set</div>
+  </div></div>
+  <div class="card" style="--c:var(--or);--cl:var(--orl)"><h3>Session log<em>this month 6 hrs</em></h3><div class="in">
+   <div class="row"><span class="chip" style="--c:var(--or)">2 Dec</span>Wheel class<span style="margin-left:auto" class="tiny">2 hrs</span></div><div class="row"><span class="chip" style="--c:var(--or)">27 Nov</span>Glazing<span style="margin-left:auto" class="tiny">1.5 hrs</span></div><div class="row"><span class="chip" style="--c:var(--or)">20 Nov</span>Wheel class<span style="margin-left:auto" class="tiny">2.5 hrs</span></div>
+   <p class="lbl" style="margin-top:12px">Supplies to buy</p><div class="row"><span class="ck r" style="--c:var(--or)"></span>Celadon glaze</div><div class="row"><span class="ck r" style="--c:var(--or)"></span>Apron</div>
+  </div></div>
+  <div class="card" style="--c:var(--ye);--cl:var(--yel)"><h3>Want to try</h3><div class="in">
+   <div class="row"><span class="ck r" style="--c:var(--ye)"></span>Candle making</div><div class="row"><span class="ck r" style="--c:var(--ye)"></span>Sourdough</div><div class="row"><span class="ck r" style="--c:var(--ye)"></span>Embroidery</div><div class="row"><span class="ck r" style="--c:var(--ye)"></span>Pilates</div>
+   <p class="lbl" style="margin-top:12px">Inspiration</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div class="photo" style="--a:#fbd3b4;--b:#f4b183;height:54px;border-radius:8px"></div><div class="photo" style="--a:#f8e3a1;--b:#f0cc6b;height:54px;border-radius:8px"></div><div class="photo" style="--a:#d8c8f0;--b:#b9a0e3;height:54px;border-radius:8px"></div></div>
+  </div></div>
+ </div>
+ <div class="note"><b>Connects to:</b> next sessions go on the calendar and that day's schedule; hours roll into a "time on hobbies" total on the dashboard; hobby goals can be added to your year goals with the same progress bar.</div>
+</div>
+
+<!-- NUTRITION -->
+<div class="page">
+ <div class="ban"><svg viewBox="0 0 24 24"><path d="M12 21c-4.5 0-7-3.2-7-7.5S8 6 12 8c4-2 7 1.2 7 5.5S16.5 21 12 21z"/><path d="M12 8c0-2 1-4 3-5"/></svg><div><h2>Nutrition</h2><p>Calories and macros, without the fuss</p></div><span class="sp"></span><span class="pill">‹ Thu 3</span><span class="pill s">Friday 4 Dec</span><span class="pill">Sat 5 ›</span></div>
+ <div class="grid g3" style="grid-template-columns:1fr 1.3fr 1fr">
+  <div class="card" style="--c:var(--gr);--cl:var(--grl)"><h3>Today</h3><div class="in" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+   <div class="ring" style="--p:68"><div><b>1,240</b><span>of 1,800 kcal</span><span style="display:block;color:var(--gr);font-weight:600">560 left</span></div></div>
+   <div class="mac" style="width:100%">
+    <div><span>Protein</span><span class="tiny">72 / 110g</span></div><div class="bar" style="--c:var(--pk);margin-bottom:9px"><i style="width:65%"></i></div>
+    <div><span>Carbs</span><span class="tiny">130 / 200g</span></div><div class="bar" style="--c:var(--ye);margin-bottom:9px"><i style="width:65%"></i></div>
+    <div><span>Fat</span><span class="tiny">41 / 60g</span></div><div class="bar" style="--c:var(--bl);margin-bottom:9px"><i style="width:68%"></i></div>
+    <div><span>Fibre</span><span class="tiny">18 / 30g</span></div><div class="bar" style="--c:var(--gr)"><i style="width:60%"></i></div>
+   </div>
+  </div></div>
+  <div class="card" style="--c:var(--or);--cl:var(--orl)"><h3>What I ate<em>from your meal plan ✓</em></h3><div class="in">
+   <p class="lbl">Breakfast <span class="add">+ Add</span></p><div class="row">Greek yoghurt, berries &amp; granola<span style="margin-left:auto" class="tiny">320 kcal · 18p</span></div>
+   <p class="lbl" style="margin-top:10px">Lunch <span class="add">+ Add</span></p><div class="row">Chicken wrap<span style="margin-left:auto" class="tiny">480 kcal · 34p</span></div><div class="row">Apple<span style="margin-left:auto" class="tiny">80 kcal</span></div>
+   <p class="lbl" style="margin-top:10px">Dinner <span class="add">+ Add</span></p><div class="row" style="color:var(--muted)">Salmon traybake (planned)<span style="margin-left:auto" class="tiny">tap to log 510 kcal</span></div>
+   <p class="lbl" style="margin-top:10px">Snacks <span class="add">+ Add</span></p><div class="row">Protein bar<span style="margin-left:auto" class="tiny">200 kcal · 20p</span></div><div class="row">Latte<span style="margin-left:auto" class="tiny">160 kcal</span></div>
+  </div></div>
+  <div class="grid" style="align-content:start">
+   <div class="card" style="--c:var(--pu);--cl:var(--pul)"><h3>This week<em>avg 1,690</em></h3><div class="in"><div class="week" style="--c:#c7b2ea"><div><i style="height:70%"></i>M</div><div><i style="height:82%"></i>T</div><div><i style="height:64%"></i>W</div><div><i style="height:90%;background:#e8a0b8"></i>T</div><div><i style="height:68%;background:var(--pu)"></i>F</div><div><i style="height:0"></i>S</div><div><i style="height:0"></i>S</div></div><p class="tiny" style="margin-top:6px">Pink = over your target</p></div></div>
+   <div class="card" style="--c:var(--bl);--cl:var(--bll)"><h3>Water</h3><div class="in" style="font-size:22px;letter-spacing:3px;color:var(--bl)">💧💧💧💧💧<span style="opacity:.25">💧💧💧</span><p class="tiny" style="letter-spacing:0">5 of 8 glasses · same as your day page</p></div></div>
+   <div class="card" style="--c:var(--ye);--cl:var(--yel)"><h3>My targets</h3><div class="in tiny" style="line-height:1.8">1,800 kcal · 110g protein · 200g carbs · 60g fat<br><span style="color:var(--pk);font-weight:600">Edit targets</span></div></div>
+  </div>
+ </div>
+ <div class="note"><b>Connects to:</b> meals planned in the meal planner show here ready to log in one tap; recipes can store their calories so you never type them twice; water is the same tracker as the day page; today's calories show in the day page Food &amp; water box. Customers type their own calories (no food database), which keeps it simple and private.</div>
+</div>
+
+<!-- HOUSEHOLD -->
+<div class="page">
+ <div class="ban"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><div><h2>Household</h2><p>Your home binder: chores, upkeep, plants, pets and the info everyone needs</p></div><span class="sp"></span><span class="pill">← Templates</span></div>
+ <div class="tabs" style="--c:var(--pk)"><span class="on">Today</span><span>Chores by room</span><span>Home upkeep</span><span>Plants &amp; pets</span><span>Appliances</span><span>Meters &amp; bills</span><span>Home info</span></div>
+ <div class="grid g3" style="grid-template-columns:1.1fr 1fr 1fr">
+  <div class="card" style="--c:var(--pk);--cl:var(--pkl)"><h3>Due today<em>Fri 4 Dec</em></h3><div class="in">
+   <div class="row"><span class="ck" style="--c:var(--pk)"></span>Clean the fridge<span class="tiny">Kitchen</span><span class="chip od" style="margin-left:auto">5 days late</span></div>
+   <div class="row"><span class="ck" style="--c:var(--pk)"></span>Change the bedding<span class="tiny">Main bedroom</span><span class="chip td" style="margin-left:auto">today</span></div>
+   <div class="row"><span class="ck" style="--c:var(--pk)"></span>Water the monstera<span class="tiny">Plants</span><span class="chip td" style="margin-left:auto">today</span></div>
+   <div class="row"><span class="ck on" style="--c:var(--pk)">✓</span><s style="color:var(--muted)">Bins out (green)</s><span class="chip ok" style="margin-left:auto">done</span></div>
+   <p class="tiny" style="margin-top:8px">Tick one off and it books the next one for you (weekly, monthly, every 3 months...)</p>
+  </div></div>
+  <div class="card" style="--c:var(--or);--cl:var(--orl)"><h3>Rooms<em>this week</em></h3><div class="in">
+   <div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>Kitchen</b><span class="tiny">3 of 5</span></div><div class="bar" style="--c:var(--or);margin-top:5px"><i style="width:60%"></i></div></div>
+   <div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>Bathroom</b><span class="tiny">2 of 4</span></div><div class="bar" style="--c:var(--or);margin-top:5px"><i style="width:50%"></i></div></div>
+   <div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>Living room</b><span class="tiny">4 of 4</span></div><div class="bar" style="--c:var(--gr);margin-top:5px"><i style="width:100%"></i></div></div>
+   <div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>Kids' rooms</b><span class="tiny">1 of 3</span></div><div class="bar" style="--c:var(--or);margin-top:5px"><i style="width:33%"></i></div></div>
+  </div></div>
+  <div class="card" style="--c:var(--ye);--cl:var(--yel)"><h3>Coming up</h3><div class="in">
+   <div class="row"><span class="chip" style="--c:var(--ye)">12 Dec</span>Boiler service<span class="cal" style="margin-left:auto">calendar</span></div>
+   <div class="row"><span class="chip" style="--c:var(--ye)">15 Dec</span>Luna: flea treatment</div>
+   <div class="row"><span class="chip" style="--c:var(--ye)">2 Jan</span>Car MOT<span class="cal" style="margin-left:auto">calendar</span></div>
+   <div class="row"><span class="chip" style="--c:var(--ye)">Mar</span>Washing machine warranty ends</div>
+  </div></div>
+ </div>
+ <div class="grid g4" style="grid-template-columns:repeat(4,1fr);margin-top:14px">
+  <div class="card" style="--c:var(--gr);--cl:var(--grl)"><h3>🪴 Plants</h3><div class="in"><div class="row">Monstera<span class="tiny" style="margin-left:auto">every 7 days</span></div><div class="row">Snake plant<span class="tiny" style="margin-left:auto">every 14</span></div><div class="row">Basil<span class="tiny" style="margin-left:auto">every 2</span></div></div></div>
+  <div class="card" style="--c:var(--bl);--cl:var(--bll)"><h3>🐾 Pets</h3><div class="in"><div class="row"><b>Luna</b> · cat</div><div class="row tiny">Vet: Riverside Vets 01234 567890</div><div class="row tiny">Flea 15 Dec · Worm 3 Jan · Jabs Apr</div></div></div>
+  <div class="card" style="--c:var(--pu);--cl:var(--pul)"><h3>🔧 To fix</h3><div class="in"><div class="row"><span class="ck r" style="--c:var(--pu)"></span>Dripping bath tap</div><div class="row"><span class="ck r" style="--c:var(--pu)"></span>Loose cupboard hinge</div><div class="row"><span class="ck r on" style="--c:var(--pu)">✓</span><s style="color:var(--muted)">Hallway bulb</s></div></div></div>
+  <div class="card" style="--c:var(--pk);--cl:var(--pkl)"><h3>📋 Home info</h3><div class="in tiny" style="line-height:1.9">Bin day: Tuesday (green/black)<br>Wi-Fi: SKY-4F21<br>Stopcock: under the sink<br>Fuse box: under the stairs</div></div>
+ </div>
+ <div class="note"><b>Connects to:</b> chores due show on that day's to do list and the 7-day calendar; upkeep, pet and warranty dates go on the month calendar and Upcoming deadlines; meter readings and home bills link to the budget page. The existing Cleaning schedule and Contacts stay as they are; this sits on top as the "home binder" hub.</div>
+</div>
+
+<!-- EXTRAS -->
+<div class="page">
+ <p class="lbl" style="font-size:13px">Two more I'd suggest (they fit your family and mum audience and your spreadsheet library)</p>
+ <div class="grid g2" style="grid-template-columns:1fr 1fr">
+  <div class="card" style="--c:var(--bl);--cl:var(--bll)"><h3>👨‍👩‍👧 Family hub</h3><div class="in">
+   <div class="tabs" style="--c:var(--bl)"><span class="on">Mia</span><span>Jack</span><span>+ Add</span></div>
+   <div class="row"><b style="width:90px">Clubs</b>Swimming Tue 5pm · Brownies Thu 6pm</div>
+   <div class="row"><b style="width:90px">School</b>Year 3, Miss Patel · PE Mon &amp; Wed</div>
+   <div class="row"><b style="width:90px">Health</b>GP, dentist (next: 14 Jan), allergies, shoe size</div>
+   <div class="row"><b style="width:90px">Coming up</b><span class="chip" style="--c:var(--bl)">11 Dec</span>Nativity play</div>
+   <p class="tiny" style="margin-top:8px">Clubs repeat on the calendar automatically; school dates go on the month view.</p>
+  </div></div>
+  <div class="card" style="--c:var(--pk);--cl:var(--pkl)"><h3>🩺 Health &amp; appointments</h3><div class="in">
+   <div class="row"><span class="chip" style="--c:var(--pk)">9 Dec</span>Dentist check-up, 10:30<span class="cal" style="margin-left:auto">calendar</span></div>
+   <div class="row"><span class="chip" style="--c:var(--pk)">20 Jan</span>Eye test</div>
+   <p class="lbl" style="margin-top:10px">Repeat prescriptions</p><div class="row">Order every 28 days<span class="chip td" style="margin-left:auto">due in 3 days</span></div>
+   <p class="lbl" style="margin-top:10px">Questions for my next appointment</p><div class="row"><span class="ck r" style="--c:var(--pk)"></span>Ask about vitamin D</div>
+  </div></div>
+ </div>
+</div>
+
+</div></body></html>
