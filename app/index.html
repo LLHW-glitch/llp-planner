@@ -2043,6 +2043,34 @@ input,select,textarea{min-width:0}
 .search .srec h4{margin:4px 4px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 :root[data-tone="rainbow"] .wsg .p3.has{background:color-mix(in srgb,var(--dl,var(--light)) 60%,#fff)!important}
 :root[data-tone="rainbow"] .wsg .hr.has{background:color-mix(in srgb,var(--dl,var(--light)) calc(14% + 86% * var(--ri,0) / max(var(--rn,1) - 1, 1)),#fff)}
+
+.bdump,.focuspg{padding-bottom:30px}
+.bdump-add{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:14px 16px 12px;box-shadow:0 8px 22px rgba(60,30,40,.06);margin:4px 0 6px}
+.bdump-add textarea{width:100%;border:0;resize:none;font:inherit;font-size:19px;line-height:1.45;background:none;color:var(--ink);outline:none;padding:2px 2px 8px;border-bottom:1px dashed var(--rule)}
+.bda-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.bda-row .bdday{width:140px;padding:7px 10px}.sp{flex:1}
+.bdhint{margin:4px 2px 10px}
+.bdtabs{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.bdtabs button{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--ink)}
+.bdtabs button b{font-weight:600;color:var(--muted);margin-left:3px}.bdtabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.bdtabs button.on b{color:inherit;opacity:.7}
+.bddone{margin-left:auto;font-size:13px;color:var(--muted)}
+.bboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 18px;padding:6px 4px}
+.bnote{position:relative;min-height:170px;border-radius:4px 4px 16px 4px;padding:22px 14px 10px;display:flex;flex-direction:column;transform:rotate(var(--r));box-shadow:0 10px 18px rgba(60,30,40,.10),0 1px 0 rgba(0,0,0,.04);transition:transform .15s}
+.bnote:hover{transform:rotate(0) scale(1.02)}
+.bn-personal{background:linear-gradient(170deg,#fff3f7,var(--bg,#fde0e9) 55%)}.bn-work{background:linear-gradient(170deg,#f3f8ff,var(--bg,#dcebfb) 55%)}
+.bnote .tape{position:absolute;top:-9px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.04);transform:rotate(-3deg);border-radius:2px}
+.bnote p{flex:1;margin:0;font-size:16.5px;line-height:1.4;color:#2b2427;word-break:break-word}
+.bnf{margin:10px 0 6px}.bnf .bdday{width:auto;max-width:100%;background:rgba(255,255,255,.7);border-color:transparent}
+.bnb{display:flex;align-items:center;gap:6px}
+.bnb .seg.sm button{font-size:11px;padding:2px 8px}
+.bnok,.bnx{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.75);font-size:15px;line-height:1;color:#5b4f54;display:grid;place-items:center;flex:none}
+.bnok:hover{background:#5fae8a;color:#fff}.bnx{font-size:19px}.bnx:hover{background:#d4645a;color:#fff}
+.bempty{text-align:center;color:var(--muted);padding:6px 0 20px}.bempty p{margin-top:18px}
+.bboard.ghost{opacity:.45;pointer-events:none;max-width:860px;margin:0 auto}
+.fwrap{max-width:560px;margin:10px auto 0;display:flex;flex-direction:column;gap:18px}
+.fwrap .timer{padding:36px 20px 28px}
+.fjot{display:flex;align-items:center;gap:10px;border:1px dashed var(--rule);border-radius:16px;padding:10px 12px;background:var(--paper);flex-wrap:wrap}
+.fjot span{font-size:13.5px;color:var(--muted)}.fjot input{flex:1;min-width:160px;border:0;border-bottom:1px solid var(--rule);background:none;padding:6px 2px;font:inherit}
+@media (max-width:640px){.bboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.bnote{min-height:150px;padding:20px 10px 8px}.bnote p{font-size:15px}.bnb{flex-wrap:wrap;row-gap:6px}.bnb .seg.sm{order:3;width:100%;display:flex}.bnb .seg.sm button{flex:1;padding:3px 6px;font-size:11px}.bnf .bdday{font-size:12px!important;padding:4px 8px!important;width:100%!important}.bnok,.bnx{width:30px;height:30px}.bda-row .pill.solid{width:100%}}
 </style>
 
 <div class="app">
@@ -2775,17 +2803,27 @@ function bdDate(str){ const p=parseMD(str); if(p&&!/\d{4}/.test(str)&&p.getMonth
 function bdRows(d,a){ const l=list('brain','list',0).map((x,i)=>Object.assign({i},x)).filter(x=>x&&x.t&&x.date&&(x.area||'personal')===a&&(()=>{ const p=bdDate(x.date); return p&&sameDay(p,d); })());
   return l.length?`<div class="rows">${l.map(x=>`<div class="row bdrow${x.done?' done':''}">${chk('brain',`list.${x.i}.done`,false,'Done',true)}<span class="bdt">${esc(x.t)}</span><a class="bdtag" href="#brain" title="From your brain dump">brain dump</a></div>`).join('')}</div>`:''; }
 function vBrain(){
-  const l=list('brain','list',0).map((x,i)=>Object.assign({i},x)).filter(x=>x&&x.t&&!x.done), C=2*Math.PI*100, ba=UI.brainArea||'personal';
-  const row=x=>`<div class="ibx"><span>${esc(x.t)}</span><div class="seg sm">${[['personal','Personal'],['work','Work']].map(([v,n])=>`<button class="${(x.area||'personal')===v?'on':''}" data-set="brain|list.${x.i}.area|${v}">${n}</button>`).join('')}</div><input class="bdday" data-k="brain" data-f="list.${x.i}.date" value="${esc(x.date)}" placeholder="+ Add to a day" aria-label="Add to a day" data-date readonly data-rr><button data-set="brain|list.${x.i}.done|true" aria-label="Mark done">Done</button><button class="bdx" data-del="brain|list|${x.i}" aria-label="Delete" title="Delete">&times;</button></div>`;
-  const grp=(a,n)=>{ const g=l.filter(x=>(x.area||'personal')===a); return g.length?`<p class="lbl" style="margin:10px 0 2px">${n} <span class="hint">${g.length}</span></p>${g.map(row).join('')}`:''; };
-  const head=`<div class="ph"><h1>Brain dump</h1><span class="sub">Get it out of your head. Sort it later.</span></div>`;
-  const left=`<div class="col"><form class="inbox-add" data-brainform><input id="brainin" value="${esc(UI.brainText||'')}" placeholder="Type anything and press Enter" aria-label="Add to brain dump" autocomplete="off"><div class="seg">${[['personal','Personal'],['work','Work']].map(([v,n])=>`<button type="button" class="${ba===v?'on':''}" data-ui="brainArea|${v}">${n}</button>`).join('')}</div><input id="brainday" class="bdday" value="${esc(UI.brainDay||'')}" placeholder="Day (optional)" aria-label="Add to a day" data-date readonly><button class="pill solid" type="submit">Add</button></form>
-    <p class="note" style="margin:0 0 4px">Give it a day and it shows on that day's to do list. It stays here until you tick it off on the day.</p>
-    <div class="scroll grow">${l.length?grp('personal','Personal')+grp('work','Work'):'<p class="empty">Nothing here yet. Use this for the thoughts that keep popping up while you work.</p>'}</div></div>`;
-  const right=`<div class="col"><div class="timer"><input class="focusin" data-k="brain" data-f="focus" value="${esc(getPath(doc('brain'),'focus'))}" placeholder="What are you focusing on?" aria-label="Focus"><div class="tring"><svg width="220" height="220"><circle cx="110" cy="110" r="100" fill="none" stroke="color-mix(in srgb,var(--line) 18%,var(--paper))" stroke-width="10"/><circle id="tarc" cx="110" cy="110" r="100" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-TM.left/TM.len)}"/></svg><b id="tleft">${fmtT(TM.left)}</b></div>
+  const all=list('brain','list',0).map((x,i)=>Object.assign({i},x)).filter(x=>x&&x.t&&!x.done), ba=UI.brainArea||'personal', bf=UI.brainF||'all';
+  const l=bf==='all'?all:all.filter(x=>(x.area||'personal')===bf), cnt=a=>all.filter(x=>(x.area||'personal')===a).length;
+  const doneN=list('brain','list',0).filter(x=>x&&x.t&&x.done).length, tilt=[-1.6,1.2,-.6,1.8,-1.1,.7];
+  const note=(x,n)=>{ const a=x.area||'personal'; const pal=a==='work'?['#dcebfb','#dcf3e8','#ebe3fa']:['#fde0e9','#ffe7d6','#fdf2c9']; return `<div class="bnote bn-${a}" style="--r:${tilt[n%tilt.length]}deg;--bg:${pal[n%3]}"><span class="tape"></span><p>${esc(x.t)}</p>
+    <div class="bnf"><input class="bdday" data-k="brain" data-f="list.${x.i}.date" value="${esc(x.date)}" placeholder="+ Add to a day" aria-label="Add to a day" data-date readonly data-rr></div>
+    <div class="bnb"><div class="seg sm">${[['personal','Personal'],['work','Work']].map(([v,nm])=>`<button class="${a===v?'on':''}" data-set="brain|list.${x.i}.area|${v}">${nm}</button>`).join('')}</div><span class="sp"></span><button class="bnok" data-set="brain|list.${x.i}.done|true" aria-label="Mark done" title="Done">&#10003;</button><button class="bnx" data-del="brain|list|${x.i}" aria-label="Delete" title="Delete">&times;</button></div></div>`; };
+  const head=`<div class="ph"><h1>Brain dump</h1><span class="sub">Empty your head. Sort it later.</span><a class="pill" href="#focus" style="margin-left:auto">Focus timer ›</a></div>`;
+  const add=`<form class="bdump-add" data-brainform><textarea id="brainin" rows="2" placeholder="What's on your mind? Type it and press Enter" aria-label="Add to brain dump" autocomplete="off">${esc(UI.brainText||'')}</textarea>
+    <div class="bda-row"><div class="seg">${[['personal','Personal'],['work','Work']].map(([v,n])=>`<button type="button" class="${ba===v?'on':''}" data-ui="brainArea|${v}">${n}</button>`).join('')}</div><input id="brainday" class="bdday" value="${esc(UI.brainDay||'')}" placeholder="+ Add to a day" aria-label="Add to a day" data-date readonly><span class="sp"></span><button class="pill solid" type="submit">Add to my dump</button></div></form>`;
+  const tabs=`<div class="bdtabs">${[['all','All',all.length],['personal','Personal',cnt('personal')],['work','Work',cnt('work')]].map(([v,n,c])=>`<button class="${bf===v?'on':''}" data-ui="brainF|${v}">${n} <b>${c}</b></button>`).join('')}${doneN?`<span class="bddone">&#10003; ${doneN} done</span>`:''}</div>`;
+  const board=l.length?`<div class="bboard">${l.map(note).join('')}</div>`:`<div class="bempty"><div class="bboard ghost">${['Book the car MOT','Idea: Sunday reset routine','Reply to Jess','Buy wrapping paper'].map((t,n)=>`<div class="bnote bn-${n%2?'work':'personal'}" style="--r:${tilt[n]}deg"><span class="tape"></span><p>${t}</p></div>`).join('')}</div><p>${all.length?'Nothing in this list.':'Nothing here yet. Every thought that pops into your head, pop it here.'}</p></div>`;
+  return page(head,'minmax(0,1fr)',`<div class="col"><div class="scroll grow bdump">${add}<p class="note bdhint">Give a note a day and it lands on that day's to do list. Tick it off there or here.</p>${tabs}${board}</div></div>`);
+}
+function vFocus(){
+  const C=2*Math.PI*100;
+  const tm=`<div class="timer"><input class="focusin" data-k="brain" data-f="focus" value="${esc(getPath(doc('brain'),'focus'))}" placeholder="What are you focusing on?" aria-label="Focus"><div class="tring"><svg width="220" height="220"><circle cx="110" cy="110" r="100" fill="none" stroke="color-mix(in srgb,var(--line) 18%,var(--paper))" stroke-width="10"/><circle id="tarc" cx="110" cy="110" r="100" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-TM.left/TM.len)}"/></svg><b id="tleft">${fmtT(TM.left)}</b></div>
     <div class="seg tseg">${[15,25,45,60].map(mn=>`<button class="${TM.len===mn*60?'on':''}" data-tlen="${mn}">${mn} min</button>`).join('')}<label class="tcust${[15,25,45,60].includes(TM.len/60)?'':' on'}"><input data-tcustom type="number" min="1" max="300" value="${[15,25,45,60].includes(TM.len/60)?'':TM.len/60}" placeholder="Custom" aria-label="Custom minutes"> min</label></div>
-    <div class="tbtns"><button class="pill solid" id="tplay" data-tplay>${TM.run?'Pause':(TM.left<TM.len?'Resume':'Start')}</button><button class="pill" data-treset>Reset</button></div><p class="note">A soft chime plays when the time is up.</p></div></div>`;
-  return page(head,'minmax(0,1.2fr) minmax(0,1fr)', left+right);
+    <div class="tbtns"><button class="pill solid" id="tplay" data-tplay>${TM.run?'Pause':(TM.left<TM.len?'Resume':'Start')}</button><button class="pill" data-treset>Reset</button></div><p class="note">A soft chime plays when the time is up.</p></div>`;
+  const head=`<div class="ph"><h1>Focus timer</h1><span class="sub">One thing at a time</span><a class="pill" href="#brain" style="margin-left:auto">Brain dump ›</a></div>`;
+  const jot=`<form class="fjot" data-brainform><span>Thought popped up?</span><input id="brainin" placeholder="Jot it in your brain dump and keep going" aria-label="Add to brain dump" autocomplete="off"><button class="pill" type="submit">Add</button></form>`;
+  return page(head,'minmax(0,1fr)',`<div class="col"><div class="scroll grow"><div class="fwrap">${tm}${jot}</div></div></div>`);
 }
 
 /* ---------- debt payoff plan ---------- */
@@ -3869,7 +3907,7 @@ function parseHash(){
   if(m=/^page-([a-z0-9]+)$/.exec(h)) return {v:'page',id:m[1]};
   if(h==='journal') return {v:'jlog'};
   if(['sections','builder'].includes(h)) return {v:h};
-  if(['year','setup','recipes','meals','money','habits','workout','wellness','vision','templates','dashboard','organise','recurring','brain'].includes(h)) return {v:h};
+  if(['year','setup','recipes','meals','money','habits','workout','wellness','vision','templates','dashboard','organise','recurring','brain','focus'].includes(h)) return {v:h};
   if(h==='today') return {v:'day',d:planDay(today())};
   return {v:'dashboard'};
 }
@@ -3895,7 +3933,7 @@ function render(){
   const shown=ADDONS.filter(a=>s.addons[a.id] && (a.id==='recipes' || (a.id==='meals'?weekly:monthly)));
   const here = monthly ? 'm'+(fm+1) : 'year', mine=myPages().filter(x=>(x.loc||'year')===here);
   const sv=p=>`<svg viewBox="0 0 24 24">${p}</svg>`, AI=Object.fromEntries(ADDONS.map(a=>[a.id,a.icon])), mo=fm+1;
-  const colA=`<h6>Add-ons</h6><a href="#templates">${sv('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')}Bonus templates</a><a href="#recurring">${sv('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/>')}Recurring tasks</a><a href="#brain">${sv('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>')}Brain dump and timer</a><a href="#organise">${sv('<rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="13" width="7" height="7" rx="1.5"/><rect x="13.5" y="13" width="7" height="7" rx="1.5"/>')}Organise my pages</a><a href="#" onclick="llpDownload();return false">${sv('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>')}Download my planner</a>`;
+  const colA=`<h6>Add-ons</h6><a href="#templates">${sv('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')}Bonus templates</a><a href="#recurring">${sv('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/>')}Recurring tasks</a><a href="#brain">${sv('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>')}Brain dump</a><a href="#focus">${sv('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>')}Focus timer</a><a href="#organise">${sv('<rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="13" width="7" height="7" rx="1.5"/><rect x="13.5" y="13" width="7" height="7" rx="1.5"/>')}Organise my pages</a><a href="#" onclick="llpDownload();return false">${sv('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>')}Download my planner</a>`;
   const minePg=myPages().filter(x=>(x.loc||'year')==='m'+mo), yearPg=myPages().filter(x=>(x.loc||'year')==='year');
   const colB=`<h6>${MONTHS[fm]} pages</h6><a href="#month-${mo}">${sv(MIC.cal)}Month calendar</a>${['money','habits','workout','wellness'].filter(id=>s.addons[id]).map(id=>`<a href="#${id}-${mo}">${sv(AI[id])}${ADDONS.find(a=>a.id===id).name}</a>`).join('')}<a href="#vision-${mo}">${sv(MIC.moon)}Vision board</a><a href="#reflect-${mo}">${sv(MIC.reflect)}Reflection</a>${minePg.map(x=>`<a href="#page-${x.id}">${art(artFor(x.tpl),'')}<span>${esc(x.title||tplName(x.tpl))}</span></a>`).join('')}${yearPg.length?`<h6 style="margin-top:8px">My pages</h6>${yearPg.map(x=>`<a href="#page-${x.id}">${art(artFor(x.tpl),'')}<span>${esc(x.title||tplName(x.tpl))}</span></a>`).join('')}`:''}`;
   const amenu=document.getElementById('addonsMenu'); amenu.classList.add('am'); amenu.innerHTML=`<div>${colA}</div><div>${colB}</div>`;
@@ -3905,7 +3943,7 @@ function render(){
     case 'month': h=vMonth(route.m); break; case 'quarter': h=vQuarter(route.q); break; case 'setup': h=vSetup(); break;
     case 'meals': h=vMeals(route.d); break; case 'recipes': h=vRecipes(route.id); break; case 'money': h=vMoney(route.m); break;
     case 'habits': h=vHabits(route.m); break; case 'workout': h=vWorkout(route.m); break; case 'wellness': h=vWellness(route.m); break;
-    case 'dashboard': h=vDash(); break; case 'year': h=vYear(); break; case 'vision': h=vVision(); break; case 'mvision': h=vMVision(route.m); break; case 'mreflect': h=vMReflect(route.m); break; case 'templates': h=vTemplates(); break; case 'tpl': h=vTpl(route.id); break; case 'page': h=vPage(route.id); break; case 'organise': h=vOrganise(); break; case 'sections': h=vSections(route.n); break; case 'secpage': h=vSecPage(route.n,route.p); break; case 'jlog': h=vJLog(); break; case 'builder': h=vBuilder(route.step||1); break; case 'recurring': h=vRecurring(); break; case 'brain': h=vBrain(); break;
+    case 'dashboard': h=vDash(); break; case 'year': h=vYear(); break; case 'vision': h=vVision(); break; case 'mvision': h=vMVision(route.m); break; case 'mreflect': h=vMReflect(route.m); break; case 'templates': h=vTemplates(); break; case 'tpl': h=vTpl(route.id); break; case 'page': h=vPage(route.id); break; case 'organise': h=vOrganise(); break; case 'sections': h=vSections(route.n); break; case 'secpage': h=vSecPage(route.n,route.p); break; case 'jlog': h=vJLog(); break; case 'builder': h=vBuilder(route.step||1); break; case 'recurring': h=vRecurring(); break; case 'focus': h=vFocus(); break; case 'brain': h=vBrain(); break;
     default: h=vDash();
   }
   sheet.innerHTML=h; fitPrev();
@@ -4117,7 +4155,8 @@ document.addEventListener('dragend',()=>{ cpDrag=null; document.querySelectorAll
 document.addEventListener('change',e=>{ const t=e.target.closest&&e.target.closest('[data-tcustom]'); if(!t) return; const v=Math.round(+t.value); if(v>0&&v<=300){ TM.len=TM.left=v*60; TM.run=false; clearInterval(TM.iv); rerender(); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-tcustom]')){ e.preventDefault(); e.target.blur(); } });
 document.addEventListener('input',e=>{ if(e.target.id==='brainin') UI.brainText=e.target.value; if(e.target.id==='brainday') UI.brainDay=e.target.value; });
-document.addEventListener('submit',e=>{ if(!e.target.matches('[data-brainform]')) return; e.preventDefault(); const v=document.getElementById('brainin').value.trim(); if(!v) return; const b=listSnap('brain','list'); const dd=(document.getElementById('brainday')||{}).value||''; UI.brainText=''; UI.brainDay=''; list('brain','list').unshift({id:'b'+Date.now().toString(36),t:v,area:UI.brainArea||'personal',date:dd}); saveList('brain','list',b); rerender(); if(dd) toast(`Added to your ${(UI.brainArea||'personal')==='work'?'work':'personal'} to do for ${dd}`); const i=document.getElementById('brainin'); if(i) i.focus(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='brainin'&&e.target.tagName==='TEXTAREA'){ e.preventDefault(); e.target.form.requestSubmit(); } });
+document.addEventListener('submit',e=>{ if(!e.target.matches('[data-brainform]')) return; e.preventDefault(); const v=document.getElementById('brainin').value.trim(); if(!v) return; const b=listSnap('brain','list'); const dd=(document.getElementById('brainday')||{}).value||''; UI.brainText=''; UI.brainDay=''; list('brain','list').unshift({id:'b'+Date.now().toString(36),t:v,area:UI.brainArea||'personal',date:dd}); saveList('brain','list',b); rerender(); if(dd) toast(`Added to your ${(UI.brainArea||'personal')==='work'?'work':'personal'} to do for ${dd}`); else if(!document.getElementById('brainday')) toast('Saved to your brain dump'); const i=document.getElementById('brainin'); if(i) i.focus(); });
 document.addEventListener('click',e=>{
   const bt=e.target.closest('[data-btoday]'); if(bt){ const i=+bt.dataset.btoday, it=list('brain','list')[i]; if(!it) return; const dk='d'+key(curDay()), l=list(dk,'ptodo',6); let j=l.findIndex(x=>!x.t); const b2=listSnap(dk,'ptodo'); if(j<0){ l.push({}); j=l.length-1; } l[j].t=it.t; saveList(dk,'ptodo',b2); const b=listSnap('brain','list'); list('brain','list').splice(i,1); saveList('brain','list',b); toast(`Added to ${DAYS[curDay().getDay()]}'s to do`); rerender(); return; }
   const tl=e.target.closest('[data-tlen]'); if(tl){ TM.len=TM.left=+tl.dataset.tlen*60; TM.run=false; clearInterval(TM.iv); rerender(); return; }
