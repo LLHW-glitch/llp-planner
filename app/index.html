@@ -2059,6 +2059,7 @@ input,select,textarea{min-width:0}
 .bn-personal{background:linear-gradient(170deg,#fff3f7,var(--bg,#fde0e9) 55%)}.bn-work{background:linear-gradient(170deg,#f3f8ff,var(--bg,#dcebfb) 55%)}
 .bnote .tape{position:absolute;top:-9px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.04);transform:rotate(-3deg);border-radius:2px}
 .bnote p{flex:1;margin:0;font-size:16.5px;line-height:1.4;color:#2b2427;word-break:break-word}
+.bnt{flex:1;width:100%;border:0;background:none;resize:none;font:inherit;font-size:16.5px;line-height:1.4;color:#2b2427;padding:2px 4px;margin:-2px -4px;border-radius:6px;outline:none;min-height:66px}.bnt:focus{background:rgba(255,255,255,.6)}
 .bnf{margin:10px 0 6px}.bnf .bdday{width:auto;max-width:100%;background:rgba(255,255,255,.7);border-color:transparent}
 .bnb{display:flex;align-items:center;gap:6px}
 .bnb .seg.sm button{font-size:11px;padding:2px 8px}
@@ -2070,7 +2071,7 @@ input,select,textarea{min-width:0}
 .fwrap .timer{padding:36px 20px 28px}
 .fjot{display:flex;align-items:center;gap:10px;border:1px dashed var(--rule);border-radius:16px;padding:10px 12px;background:var(--paper);flex-wrap:wrap}
 .fjot span{font-size:13.5px;color:var(--muted)}.fjot input{flex:1;min-width:160px;border:0;border-bottom:1px solid var(--rule);background:none;padding:6px 2px;font:inherit}
-@media (max-width:640px){.bboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.bnote{min-height:150px;padding:20px 10px 8px}.bnote p{font-size:15px}.bnb{flex-wrap:wrap;row-gap:6px}.bnb .seg.sm{order:3;width:100%;display:flex}.bnb .seg.sm button{flex:1;padding:3px 6px;font-size:11px}.bnf .bdday{font-size:12px!important;padding:4px 8px!important;width:100%!important}.bnok,.bnx{width:30px;height:30px}.bda-row .pill.solid{width:100%}}
+@media (max-width:640px){.bboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.bnote{min-height:150px;padding:20px 10px 8px}.bnote p,.bnt{font-size:15px}.bnb{flex-wrap:wrap;row-gap:6px}.bnb .seg.sm{order:3;width:100%;display:flex}.bnb .seg.sm button{flex:1;padding:3px 6px;font-size:11px}.bnf .bdday{font-size:12px!important;padding:4px 8px!important;width:100%!important}.bnok,.bnx{width:30px;height:30px}.bda-row .pill.solid{width:100%}}
 </style>
 
 <div class="app">
@@ -2806,7 +2807,7 @@ function vBrain(){
   const all=list('brain','list',0).map((x,i)=>Object.assign({i},x)).filter(x=>x&&x.t&&!x.done), ba=UI.brainArea||'personal', bf=UI.brainF||'all';
   const l=bf==='all'?all:all.filter(x=>(x.area||'personal')===bf), cnt=a=>all.filter(x=>(x.area||'personal')===a).length;
   const doneN=list('brain','list',0).filter(x=>x&&x.t&&x.done).length, tilt=[-1.6,1.2,-.6,1.8,-1.1,.7];
-  const note=(x,n)=>{ const a=x.area||'personal'; const pal=a==='work'?['#dcebfb','#dcf3e8','#ebe3fa']:['#fde0e9','#ffe7d6','#fdf2c9']; return `<div class="bnote bn-${a}" style="--r:${tilt[n%tilt.length]}deg;--bg:${pal[n%3]}"><span class="tape"></span><p>${esc(x.t)}</p>
+  const note=(x,n)=>{ const a=x.area||'personal'; const pal=a==='work'?['#dcebfb','#dcf3e8','#ebe3fa']:['#fde0e9','#ffe7d6','#fdf2c9']; return `<div class="bnote bn-${a}" style="--r:${tilt[n%tilt.length]}deg;--bg:${pal[n%3]}"><span class="tape"></span><textarea class="bnt" data-k="brain" data-f="list.${x.i}.t" rows="3" aria-label="Edit note">${esc(x.t)}</textarea>
     <div class="bnf"><input class="bdday" data-k="brain" data-f="list.${x.i}.date" value="${esc(x.date)}" placeholder="+ Add to a day" aria-label="Add to a day" data-date readonly data-rr></div>
     <div class="bnb"><div class="seg sm">${[['personal','Personal'],['work','Work']].map(([v,nm])=>`<button class="${a===v?'on':''}" data-set="brain|list.${x.i}.area|${v}">${nm}</button>`).join('')}</div><span class="sp"></span><button class="bnok" data-set="brain|list.${x.i}.done|true" aria-label="Mark done" title="Done">&#10003;</button><button class="bnx" data-del="brain|list|${x.i}" aria-label="Delete" title="Delete">&times;</button></div></div>`; };
   const head=`<div class="ph"><h1>Brain dump</h1><span class="sub">Empty your head. Sort it later.</span><a class="pill" href="#focus" style="margin-left:auto">Focus timer ›</a></div>`;
@@ -4063,7 +4064,7 @@ function openDP(input){
     const b=e.target.closest('[data-dpd]'); if(b){ const d=parse(b.dataset.dpd); input.value=`${MS[d.getMonth()]} ${d.getDate()}${d.getFullYear()!==YEAR?' '+d.getFullYear():''}`; input.dispatchEvent(new Event('input',{bubbles:true})); input.dispatchEvent(new Event('change',{bubbles:true})); closeDP(); } });
 }
 sheet.addEventListener('dblclick',e=>{ const t=e.target.closest('input[data-date]'); if(t) openDP(t); });
-sheet.addEventListener('click',e=>{ const t=e.target.closest('input[data-date]'); if(t && (matchMedia('(pointer: coarse)').matches || !t.value)) openDP(t); });
+sheet.addEventListener('click',e=>{ const t=e.target.closest('input[data-date]'); if(t && (t.readOnly || matchMedia('(pointer: coarse)').matches || !t.value)) openDP(t); });
 document.addEventListener('click',e=>{ if(dpEl && !e.target.closest('.dp') && !e.target.closest('input[data-date]')) closeDP(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDP(); });
 window.addEventListener('hashchange',closeDP);
