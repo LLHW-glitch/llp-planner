@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 4 Dec 2026, v134
+Last updated: 4 Dec 2026, v135
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -389,6 +389,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 4 Dec (v132): Vision board previews (vbPreview) show the board exactly as arranged, with photos, stickers and words in place: dashboard card (with the month's vision notes underneath), 2027 at a glance (from the 2027 board, was only reading old vb-year photo slots) and the Q4 '26 December card. Falls back to the old photo grid for boards that only use old photo slots.
 - 4 Dec (v133): Month-type pages (month, budget, vision, reflection, habits, wellness, workout) now show the ‹ › month arrows on phones too (they were hidden under 760px); icons and arrows sit on a second row under the title.
 - 4 Dec (v134): Audit round 1. More space above the planner name (desktop and phone). Vision previews now use the layout for the device you're on (phone, tablet or laptop positions) and remember the real board size per device (localStorage llp-vbg). Dates typed on bonus pages (subscriptions renew, project milestones, travel check in/out, actions 'by', paycheck dates, events etc, via tplDates) now show on the month calendar ('From your pages' colour), Upcoming deadlines and the 7-day widget. Day pages get an 'On this day' row (bills, important dates, workouts, savings goals, content, bonus page dates). Week list shows chips for everything on each day. Time picker no longer breaks if a time was saved as a number. Rule from Christina: customers are using the planner, so changes must be additive, nothing drastic.
+- 4 Dec (v135): Day page on phones: Top 3 priorities now sits above Schedule (order: focus, top 3, schedule, then the rest). Laptop and tablet unchanged.
 - 3 Dec: order confirmation email: guide is now a clear outlined button 'Read the step by step guide' + 'every page explained' link (shopify/order-confirmation-planner.liquid; old copy -v1). NOT yet pasted into Shopify: Christina to paste (Settings > Notifications > Order confirmation). Etsy claim page: guide is now a button too.
 - 2 Dec: site popup back on as an ongoing offer. New code PLANNER20 (20% off 2027 Online Planner, no end date, duplicated from BLACKFRIDAY20). Popup snippet llp-bf-popup.liquid now says 'Special offer', no countdown or end date, pill '20% off my 2027 planner', close key llp-p20-closed. Black Friday version kept as shopify/theme/llp-bf-popup-v2-blackfriday.liquid. Freebie popup stays off.
 - 2 Dec (later): popup changed to 20% off EVERYTHING. New code SAVE20 (Amount off order, 20%, no end date, doesn't combine). PLANNER20 left active (used once). Slideshow = 8 best sellers as fixed CDN image links (Online Planner, 2027 Planner, Budget Planner, ADHD 2026, Fitness Journal, Sheets Task Tracker, 2027 Printable, Shadow Work Journal). Must NOT use all_products in this snippet: the home page hits Shopify's 20-lookup limit and the popup silently disappears. Button goes to /discount/SAVE20?redirect=/collections/all. Shows to everyone except cart/account pages. Previous version: shopify/theme/llp-bf-popup-v3-planner20.liquid.

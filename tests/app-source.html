@@ -2103,6 +2103,7 @@ input,select,textarea{min-width:0}
 .top{padding-top:16px;margin-bottom:10px}
 @media (max-width:760px){.top{padding-top:calc(14px + env(safe-area-inset-top,0px));row-gap:10px;margin-bottom:12px}}
 .onday{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}.onday>span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}.onday .mpill{display:inline-block;max-width:100%;text-decoration:none;font-size:12px;padding:3px 9px;border-radius:999px}
+@media (max-width:739px){.body:has(.dsched){display:flex!important;flex-direction:column;gap:12px}.body:has(.dsched)>.col{display:contents}.body:has(.dsched)>.col>*{order:10}.body:has(.dsched) .onday{order:0}.body:has(.dsched) .dmood{order:1}.body:has(.dsched) .dfocus{order:2}.body:has(.dsched) .dpri{order:3}.body:has(.dsched) .dsched{order:4}}
 </style>
 
 <div class="app">
@@ -2530,7 +2531,7 @@ function vDay(d){
       const c3=`<div class="col">${moodBlk.replace('<div class="blk">','<div class="blk dmood">')}${readBlk}${d2box(k,d,food_)}<div class="blk grow dnotes"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div><div class="blk dmini">${miniCal(d.getFullYear()<YEAR?-1:d.getFullYear()>YEAR?11:d.getMonth())}</div></div>`;
   if(s.dayLayout==='d2'){
     const c1b=c1.replace("Today's focus","Intention for the day").replace('The one thing that would make today a win','How do you want today to feel?');
-    const c2b=`<div class="col">${recurBlock(k,d)}<div class="blk"><p class="lbl">Absolutely must get done <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${bdRows(d,'personal')}${bdRows(d,'work')}${checklist(k,'ptodo',{min:readBlk?5:8})}</div>${readBlk}<div class="blk grow"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div></div>`;
+    const c2b=`<div class="col">${recurBlock(k,d)}<div class="blk dpri"><p class="lbl">Absolutely must get done <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${bdRows(d,'personal')}${bdRows(d,'work')}${checklist(k,'ptodo',{min:readBlk?5:8})}</div>${readBlk}<div class="blk grow"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div></div>`;
     const c3b=`<div class="col">${moodBlk.replace('<div class="blk">','<div class="blk dmood">')}${d2box(k,d,food_)}
       <div class="blk"><p class="lbl">Today I'm grateful for</p>${inp(k,'grat','')}</div>
       <div class="blk"><p class="lbl">One thing just for me</p><div class="row" style="gap:8px">${chk(k,'care.c',true,'Done',true)}${inp(k,'care.t','A bath, a walk, a chapter of my book')}</div></div>
