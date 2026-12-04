@@ -2087,6 +2087,17 @@ input,select,textarea{min-width:0}
 .crop-tip{margin:0;font-size:12.5px;color:var(--muted);text-align:center}
 .crop-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media (max-width:640px){.crop-btns .pill{flex:1}.crop-btns span{display:none}}
+.vcard2{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.vbwrap{display:block;margin:10px 12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);text-decoration:none}
+.vbp{display:block;position:relative;width:100%;overflow:hidden;container-type:inline-size;pointer-events:none}
+.vbps{position:absolute;display:block;width:var(--sw);height:calc(var(--sw) / 1.756)}
+.vbps .stk{position:absolute;display:block}
+.vbps .stk *{pointer-events:none}
+.vbps .sx,.vbps .srs,.vbps .srt{display:none!important}
+.vbnotes{margin:12px 14px;font-family:var(--script);font-size:19px;line-height:1.35;color:var(--ink);white-space:pre-line;overflow:hidden;flex:1;min-height:0;text-decoration:none}
+.vbnotes.empty{font-family:inherit;font-size:13px;color:var(--muted)}
+.ycollage.yprev{display:block;background:var(--paper)}.ycollage.yprev .vbp{position:absolute;top:4px;bottom:4px;left:50%;transform:translateX(-50%);height:calc(100% - 8px);width:auto;max-width:100%}
+.q0prev{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);margin:6px 0}
 </style>
 
 <div class="app">
@@ -2325,7 +2336,7 @@ function vYear(){
   const left=`<div class="yeargrid">${MONTHS.map((_,m)=>`<div>${miniCal(m)}</div>`).join('')}</div>`;
   const right=`<div class="col"><div class="blk grow scroll"><p class="lbl">My 2027 goals</p>${checklist('year','goals',{min:6,ph:'A goal for this year',round:true})}</div>
     <div class="blk"><p class="lbl">Word for the year</p>${inp('year','word','One word to guide your year')}</div>
-    <div class="blk"><p class="lbl">Quarters</p><div class="qcards">${[1,2,3,4].map(q=>`<a class="qcard" href="#quarter-${q}"><b>Q${q}</b><span>${MS[(q-1)*3]} to ${MS[(q-1)*3+2]}</span></a>`).join('')}</div></div>${(()=>{ const im=Array.from({length:12},(_,i)=>getPath(doc('vb-year-'+i),'src')).filter(Boolean).slice(0,5); return `<a class="ycollage n${im.length}" href="#vision" aria-label="Open my 2027 vision board">${im.length?im.map(s=>`<i style="background-image:url(${s})"></i>`).join(''):'<span>+ Add photos to your 2027 vision board</span>'}<b class="tag">My 2027 vision</b></a>`; })()}</div>`;
+    <div class="blk"><p class="lbl">Quarters</p><div class="qcards">${[1,2,3,4].map(q=>`<a class="qcard" href="#quarter-${q}"><b>Q${q}</b><span>${MS[(q-1)*3]} to ${MS[(q-1)*3+2]}</span></a>`).join('')}</div></div>${(()=>{ const yp=vbPreview('#vision',true); if(yp) return `<a class="ycollage yprev" href="#vision" aria-label="Open my 2027 vision board">${yp}<b class="tag">My 2027 vision</b></a>`; const im=Array.from({length:12},(_,i)=>getPath(doc('vb-year-'+i),'src')).filter(Boolean).slice(0,5); return `<a class="ycollage n${im.length}" href="#vision" aria-label="Open my 2027 vision board">${im.length?im.map(s=>`<i style="background-image:url(${s})"></i>`).join(''):'<span>+ Add photos to your 2027 vision board</span>'}<b class="tag">My 2027 vision</b></a>`; })()}</div>`;
   return page(head,'minmax(0,2.3fr) minmax(0,1fr)', left+right);
 }
 function vQ0(){
@@ -2341,7 +2352,7 @@ function vQ0(){
   const mo=money(m);
   right+=`<div class="mcard"><h3><a href="#money-0">December finances</a></h3>${mo.inc||mo.bills||mo.spend||mo.sav?`<div class="q0money"><div><span>Money in</span><b>${fmtMoney(mo.inc,mo.c)}</b></div><div><span>Bills${mo.debt?' and debt':''}</span><b>${fmtMoney(mo.bills+mo.debt,mo.c)}</b></div><div><span>Spending</span><b>${fmtMoney(mo.spend,mo.c)}</b></div><div class="${mo.left<0?'neg':''}"><span>Left</span><b>${fmtMoney(mo.left,mo.c)}</b></div></div>`:`<p class="note">Add your income, bills and spending for December.</p>`}<p class="q0links"><a href="#money-0">Open December budget ›</a></p></div>`;
   const vsrc=[...list('stickers','list',0).filter(x=>x&&x.s==='img'&&x.src&&x.pg==='#vision-0').map(x=>x.src),...[0,1,2,3,4,5].map(i=>getPath(doc(`vb-m0-${i}`),'src')).filter(Boolean)].slice(0,4);
-  right+=`<a class="mcard q0vis" href="#vision-0"><h3>December vision board</h3>${vsrc.length?`<span class="q0imgs n${vsrc.length}">${vsrc.map(x=>`<i style="background-image:url(${x})"></i>`).join('')}</span>`:'<span class="note">Add photos and words for how you want December to feel.</span>'}<span class="q0links"><span>Open my board ›</span></span></a>`;
+  right+=`<a class="mcard q0vis" href="#vision-0"><h3>December vision board</h3>${vbPreview('#vision-0')?`<span class="q0prev">${vbPreview('#vision-0')}</span>`:vsrc.length?`<span class="q0imgs n${vsrc.length}">${vsrc.map(x=>`<i style="background-image:url(${x})"></i>`).join('')}</span>`:'<span class="note">Add photos and words for how you want December to feel.</span>'}<span class="q0links"><span>Open my board ›</span></span></a>`;
   right+='</div></div>';
   return page(head,'minmax(0,1fr) minmax(0,2fr)', left+right);
 }
@@ -2737,7 +2748,8 @@ function vDash(){
   const parts=[{n:'Bills',v:mo.bills,c:L},{n:'Spent',v:mo.spend,c:'#e2a36b'},{n:'Saved',v:mo.sav,c:'#8fb3e0'},{n:'Left',v:Math.max(0,mo.left),c:'color-mix(in srgb,var(--line) 18%,var(--paper))'}];
   const budget= s.addons.money ? `<div class="card" style="grid-column:3;grid-row:2"><h2>Budget · ${MONTHS[m]} <a class="more" href="#money-${m+1}">Budget ›</a></h2>${mo.inc||mo.bills||mo.spend?`<div class="bud"><div class="donut">${donut(parts)}<div class="dc"><b style="${mo.left<0?'color:var(--warn)':''}">${fmtMoney(mo.left,mo.c).replace(/\.00$/,'')}</b><span>left</span></div></div><div class="leg">${parts.slice(0,3).map(p=>`<div><i style="background:${p.c}"></i>${p.n}<b>${fmtMoney(p.v,mo.c).replace(/\.00$/,'')}</b></div>`).join('')}<div class="inc">Income<b>${fmtMoney(mo.inc,mo.c).replace(/\.00$/,'')}</b></div></div></div>`:`<p class="empty">Add your income, bills and spending on the <a href="#money-${m+1}">budget page</a> to see where your money is going.</p>`}</div>` : '';
   const vsrc=[...list('stickers','list',0).filter(x=>x&&x.s==='img'&&x.src&&x.pg==='#vision-'+(m+1)).map(x=>x.src),...[0,1,2,3,4,5].map(i=>getPath(doc(`vb-m${m+1}-${i}`),'src')).filter(Boolean)], vimgs=[0,1,2,3,4].map(i=>vsrc[i]), anyV=vsrc.length>0;
-  const collage=anyV?`<div class="collage" style="grid-column:4;grid-row:1 / span 2">${vimgs.map(src=>src?`<a href="#vision-${m+1}" style="background-image:url(${src})${cfit(src)}" aria-label="${MONTHS[m]} vision board"></a>`:`<a href="#vision-${m+1}">+ Add a photo</a>`).join('')}<a class="tag" href="#vision-${m+1}">${MONTHS[m]} vision</a></div>`:`<a class="vcard" href="#vision-${m+1}" style="grid-column:4;grid-row:1 / span 2" aria-label="${MONTHS[m]} vision board">${VART}<span class="vlab">${MONTHS[m]} vision board</span><span class="vgo">Open my board ›</span></a>`;
+  const vprev=vbPreview('#vision-'+(m+1)), vnotes=String(getPath(doc('m'+(m+1)),'vnotes')||'').trim();
+  const collage=vprev?`<div class="card vcard2" style="grid-column:4;grid-row:1 / span 2"><h2>${MONTHS[m]} vision <a class="more" href="#vision-${m+1}">Open board ›</a></h2><a class="vbwrap" href="#vision-${m+1}" aria-label="Open my ${MONTHS[m]} vision board">${vprev}</a>${vnotes?`<p class="vbnotes">${esc(vnotes)}</p>`:`<a class="vbnotes empty" href="#vision-${m+1}">Add a few words about how you want ${MONTHS[m]} to feel</a>`}</div>`:anyV?`<div class="collage" style="grid-column:4;grid-row:1 / span 2">${vimgs.map(src=>src?`<a href="#vision-${m+1}" style="background-image:url(${src})${cfit(src)}" aria-label="${MONTHS[m]} vision board"></a>`:`<a href="#vision-${m+1}">+ Add a photo</a>`).join('')}<a class="tag" href="#vision-${m+1}">${MONTHS[m]} vision</a></div>`:`<a class="vcard" href="#vision-${m+1}" style="grid-column:4;grid-row:1 / span 2" aria-label="${MONTHS[m]} vision board">${VART}<span class="vlab">${MONTHS[m]} vision board</span><span class="vgo">Open my board ›</span></a>`;
   return head+`<div class="dash3">${agenda}${habits}${month}${dead}${budget||`<div style="grid-column:3;grid-row:2"></div>`}${collage}</div>`;
 }
 
@@ -3091,7 +3103,7 @@ function seedSample(){
   const dd_=n=>{ const x=add(T,n); return `${MS[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==YEAR?' '+x.getFullYear():''}`; };
   put('settings','name','Emma'); put('settings','built',true); put('settings','tone','rainbow');
   { const V='/sample/vision/', st=list('stickers','list'), mk=(pg,arr)=>arr.forEach(([f,x,y,w,r,mx,my,mw],i)=>st.push({id:'sv'+pg.length+i,s:'img',src:V+f,pg,x,y,w,r,mx,my,mw})), lay=[['toast.jpg',13,33,18,-3,28,29,44],['sunset.jpg',54,33,18,3,72,32,44],['tulips.jpg',19,73,15,2,27,57,36],['rose.png',34,27,17,0,70,52,36],['madeformore.png',46,76,25,-4,68,68,40]];
-    mk('#vision-'+mi,lay); mk('#vision',lay); put('year','word','Abundance'); }
+    mk('#vision-'+mi,lay); mk('#vision',lay); put('year','word','Abundance'); put('m'+mi,'vnotes','Calm, cosy and present. Champagne with the girls, fresh flowers on the table and money saved for January.'); }
   put(dk,'focus','Get Christmas organised without the panic');
   [['Order Mia\'s birthday cake',true],['Book the dentist',false],['Finish the client proposal',false]].forEach(([t,c],i)=>{ put(dk,`pri.${i}.t`,t); put(dk,`pri.${i}.c`,c); });
   [['t0700','Gym class',true],['t0900','School run',true],['t1000','Client call',false],['t1200','Lunch with Sophie',false],['t1500','School pick up',false],['t1700','Swimming lessons',false],['t1900','Wrap presents',false]].forEach(([s_,v,c])=>{ put(dk,'sched.'+s_,v); if(c) put(dk,'schedc.'+s_,true); });
@@ -3238,6 +3250,10 @@ let stTab='everyday', stDrag=null, stSel=null;
 const decorating=()=>document.body.classList.contains('decorating');
 const stPage=()=>(location.hash||'#dashboard').split('?')[0];
 function stHtml(s,x){ if(s==='img') return `<img class="stimg own" src="${esc((x&&x.src)||'')}" alt="My image" draggable="false">`; if(IMGMAP[s]) return `<img class="stimg" src="${IMGMAP[s][3]}" alt="${esc(IMGMAP[s][1])}" draggable="false">`; if(STK[s]){ const [n,c,i]=STK[s]; return `<span class="stl" style="--c:${c}"><svg viewBox="0 0 24 24">${i}</svg>${n}</span>`; } return `<svg class="std" viewBox="0 0 64 64">${DECO[s]||''}</svg>`; }
+function vbPreview(pg,yr){ const sts=list('stickers','list',0).filter(x=>x&&x.s&&x.pg===pg); if(!sts.length) return '';
+  const SA=1.756, bx=.0183, by=.0845, bw=yr?.708:.6665, bh=.896;
+  return `<span class="vbp" style="aspect-ratio:${(bw*SA/bh).toFixed(3)}"><span class="vbps" style="--sw:calc(100cqw / ${bw});left:calc(-${bx} * var(--sw));top:calc(-${by} * var(--sw) / ${SA})">${sts.map(x=>{ const i=list('stickers','list',0).indexOf(x), isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5, w=+x.w||8;
+    return `<span class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}" style="left:${+x.x}%;top:${+x.y}%;width:calc(var(--sw) * ${w/100});font-size:calc(var(--sw) * ${w/100/dv});transform:translate(-50%,-50%) rotate(${+x.r||0}deg)">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}</span>`; }).join('')}</span></span>`; }
 function drawStickers(){
   sheet.querySelectorAll('.stlayer').forEach(x=>x.remove());
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
