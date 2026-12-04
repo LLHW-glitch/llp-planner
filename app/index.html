@@ -2164,6 +2164,12 @@ input,select,textarea{min-width:0}
 #sheet .card:not(.vcard2){overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #sheet .card:not(.vcard2)>h2{position:sticky;top:0;z-index:3}
 .blk.pnl>.sched>.slot:last-child{border-bottom:0}
+.gprog{margin:2px 0 8px}.gprog .progress{height:7px;margin-top:2px}.gprog span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.sched[data-snow]{position:relative}
+.snowl{position:absolute;left:0;right:0;height:0;border-top:2px solid #e0607e;z-index:4;pointer-events:none}
+.snowl::before{content:'';position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#e0607e}
+.snowl span{position:absolute;right:6px;top:-10px;font-size:10.5px;font-weight:700;color:#fff;background:#e0607e;border-radius:999px;padding:1px 7px}
+.sched .slot.past{opacity:.55}
 </style>
 
 <div class="app">
@@ -2360,6 +2366,7 @@ function wkLines(){ document.querySelectorAll('.wkcol .wkdays').forEach(w=>{ con
 addEventListener('resize',()=>wkLines());
 function pdone(blk){ const rows=[...blk.querySelectorAll('.row')], tot=rows.filter(r=>{ const i=r.querySelector('input:not([type=checkbox]),textarea'); return i&&i.value.trim(); }).length||rows.length, d=rows.filter(r=>{ const c=r.querySelector('input[type=checkbox]'); return c&&c.checked; }).length, f=tot?Math.min(1,d/tot):0, C=2*Math.PI*7;
   return `<span class="pdone${d&&d>=tot?' all':''}"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><circle class="fg" cx="9" cy="9" r="7" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-f)}"/></svg>${d} of ${tot} done</span>`; }
+function gProg(k,f){ const l=list(k,f,0).filter(x=>x&&x.t&&String(x.t).trim()), d=l.filter(x=>x.c).length, p=l.length?Math.round(d/l.length*100):0; return `<div class="gprog"><div class="progress" aria-label="Goal progress"><i style="width:${p}%"></i></div><span>${l.length?`${d} of ${l.length} done · ${p}%`:'Add your goals, then tick them off'}</span></div>`; }
 function checklist(k,f,o={}){
   const l=list(k,f,o.min??5);
   return `<div class="rows">${rowsHtml(k,f,l,o)}</div>${o.fixed?'':`<button class="add" data-add="${k}|${f}">+ Add</button>`}`;
@@ -2400,7 +2407,7 @@ function micons(m,on){
 function vYear(){
   const head=`<div class="ph"><h1>2027 at a glance</h1><span class="sub">Tap a month, week number or day to open it</span><div class="nav"><a class="pill yrpill" href="#quarter-0">Q4 '26</a><a class="pill solid yrpill" href="#month-0">December 2026 ›</a></div></div>`;
   const left=`<div class="yeargrid">${MONTHS.map((_,m)=>`<div>${miniCal(m)}</div>`).join('')}</div>`;
-  const right=`<div class="col"><div class="blk grow scroll"><p class="lbl">My 2027 goals</p>${checklist('year','goals',{min:6,ph:'A goal for this year',round:true})}</div>
+  const right=`<div class="col"><div class="blk grow scroll"><p class="lbl">My 2027 goals</p>${gProg('year','goals')}${checklist('year','goals',{min:6,ph:'A goal for this year',round:true})}</div>
     <div class="blk"><p class="lbl">Word for the year</p>${inp('year','word','One word to guide your year')}</div>
     <div class="blk"><p class="lbl">Quarters</p><div class="qcards">${[1,2,3,4].map(q=>`<a class="qcard" href="#quarter-${q}"><b>Q${q}</b><span>${MS[(q-1)*3]} to ${MS[(q-1)*3+2]}</span></a>`).join('')}</div></div>${(()=>{ const yp=vbPreview('#vision',true,stMob()?{}:{fit:'cover'}); if(yp) return `<a class="ycollage yprev" href="#vision" aria-label="Open my 2027 vision board"><b class="ytag">My 2027 vision ›</b><span class="ypv">${yp}</span></a>`; const im=Array.from({length:12},(_,i)=>getPath(doc('vb-year-'+i),'src')).filter(Boolean).slice(0,5); return `<a class="ycollage n${im.length}" href="#vision" aria-label="Open my 2027 vision board">${im.length?im.map(s=>`<i style="background-image:url(${s})"></i>`).join(''):'<span>+ Add photos to your 2027 vision board</span>'}<b class="tag">My 2027 vision</b></a>`; })()}</div>`;
   return page(head,'minmax(0,2.3fr) minmax(0,1fr)', left+right);
@@ -2481,7 +2488,7 @@ function vMonth(m){
   cal+=`</table><div class="mlegend">${ETYPES.map(([y,n])=>`<span><i class="y-${y}"></i>${n}</span>`).join('')}</div></div>`;
   const side=`<div class="col"><div class="blk"><p class="lbl">This month's focus</p>${area(k,'focus','What is this month about?')}</div>
     <div class="blk"><p class="lbl">Top priorities</p>${checklist(k,'pri',{min:3,numbered:true,fixed:true})}</div>
-    <div class="blk"><p class="lbl">Goals this month</p>${checklist(k,'goals',{min:3,round:true,ph:'A goal for this month'})}</div>
+    <div class="blk"><p class="lbl">Goals this month</p>${gProg(k,'goals')}${checklist(k,'goals',{min:3,round:true,ph:'A goal for this month'})}</div>
     <div class="blk grow scroll"><p class="lbl">Important dates</p>${dateList(k)}</div>
     <div class="blk grow"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div></div>`;
   return page(head,'minmax(0,2.7fr) minmax(0,1fr)', cal+side);
@@ -2570,7 +2577,7 @@ function vDay(d){
   const [rbtn,rpop]=remBell(k,d,false);
   const head=`<div class="ph dayph"><h1>${fmtLong(d)}</h1>${nav('day-'+key(add(d,-1)),'day-'+key(add(d,1)),`${hmood}${rbtn}${s.journal?`<a class="pill" href="#journal-${key(d)}">Journal</a>`:''}<a class="pill" href="#week-${key(wk)}">Week ${weekNo(wk)}</a>`)}${rpop}</div>`;
   const st=stepOf(s), slots=[]; for(let t=s.from*60; t<s.to*60; t+=st) slots.push(t);
-  let sched=`<div class="sched" style="--sr:repeat(${slots.length},minmax(0,1fr));grid-template-rows:var(--sr)">`;
+  let sched=`<div class="sched"${sameDay(d,new Date())?` data-snow="${s.from*60}|${st}"`:''} style="--sr:repeat(${slots.length},minmax(0,1fr));grid-template-rows:var(--sr)">`;
   slots.forEach(t=>{ const v=getPath(doc(k),'sched.t'+hm(t))||'';
     const dn_=getPath(doc(k),'schedc.t'+hm(t))===true;
     sched+=`<div class="slot${st<60&&t%60===0?' mid':''}${dn_?' done':''}${v?' filled':''}"><span class="t${t%60?' h':''}">${label12(t)}</span><span class="sc">${chk(k,'schedc.t'+hm(t),false,'Done '+label12(t),true)}</span><input data-k="${k}" data-f="sched.t${hm(t)}" value="${esc(v)}" aria-label="${label12(t)}"><a class="gcal${v?' has':''}" data-gs="${k}|${key(d)}|${t}|${st}" href="${calLink(v,d,t,st)}" ${set().cal==='apple'?'':'target="_blank" '}rel="noopener" title="Add to my calendar" aria-label="Add ${label12(t)} to my calendar">${icoCal}</a></div>`; });
@@ -3355,7 +3362,7 @@ function fitVB(){ document.querySelectorAll('.vbp').forEach(v=>{ const bb=v.quer
   const H=auto?W*ch/cw:v.clientHeight, k=cover?Math.max(W/cw,H/ch):Math.min(W/cw,H/ch);
   bb.style.setProperty('--B',(W*k)+'px'); bb.style.left=((W-cw*k)/2-x0*k)+'px'; bb.style.top=(cover?-y0*k:(H-ch*k)/2-y0*k)+'px'; }); }
 document.addEventListener('load',e=>{ if(e.target.tagName==='IMG'&&e.target.closest('.vbb')) requestAnimationFrame(fitVB); },true);
-addEventListener('resize',()=>requestAnimationFrame(fitVB));
+addEventListener('resize',()=>requestAnimationFrame(()=>{ fitVB(); placeSchedNow(); }));
 function drawStickers(){
   sheet.querySelectorAll('.stlayer').forEach(x=>x.remove());
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
@@ -4235,8 +4242,13 @@ function celebrate(t){ const k=t.dataset.k, f=t.dataset.f||''; if(!t.checked) re
   if(/^(tpl|pg)-/.test(k) && /^items\.\d+\.d\./.test(f)){ const i=f.split('.')[1]; if(Object.values(getPath(doc(k),`items.${i}.d`)||{}).filter(v=>v===true).length===30) confetti(); }
   if(/^(q\d|year)$/.test(k)) confetti();
   if(t.closest('.mfdone')) confetti();
+  if(/^m\d+$/.test(k) && /^goals\.\d+\.c$/.test(f)){ const l=list(k,'goals',0).filter(x=>x&&x.t); if(l.length&&l.every(x=>x.c)){ confetti(); toast('Every goal this month done!'); } }
 }
-sheet.addEventListener('change',e=>{ if(e.target.type==='checkbox'&&e.target.dataset.k) celebrate(e.target); });
+function habitWin(k,f){ const m=/^g\.h(\d+)\.d(\d+)$/.exec(f||''), y=/^hb(\d{4})(\d{2})$/.exec(k||''); if(!m||!y) return; const hi=m[1], day=mk(+y[1],+y[2]-1,+m[2]); let n=0; for(let i=0;i<400;i++){ const dd=add(day,-i); if(getPath(doc(hbKey(dd)),`g.h${hi}.d${dd.getDate()}`)===true) n++; else break; } if(n>0&&n%7===0){ confetti(); toast(n===7?'7 day streak! Keep it going':n+' day streak!'); } }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-set]'); if(!b) return; const [k,f,v]=b.dataset.set.split('|'); if(v==='true') setTimeout(()=>habitWin(k,f),60); },true);
+const _svPrev={}; document.addEventListener('focusin',e=>{ const t=e.target; if(t.dataset&&/^items\.\d+\.saved$/.test(t.dataset.f||'')) _svPrev[t.dataset.k+t.dataset.f]=num(getPath(doc(t.dataset.k),t.dataset.f)); });
+document.addEventListener('change',e=>{ const t=e.target; if(!t.dataset||!/^items\.\d+\.saved$/.test(t.dataset.f||'')) return; setTimeout(()=>{ const i=t.dataset.f.split('.')[1], it=getPath(doc(t.dataset.k),'items.'+i)||{}, tg=num(it.target), sv=num(it.saved); if(tg>0&&sv>=tg&&(_svPrev[t.dataset.k+t.dataset.f]||0)<tg){ confetti(); toast('Savings goal reached! '+(it.name||'')); } },80); });
+sheet.addEventListener('change',e=>{ if(e.target.type==='checkbox'&&e.target.dataset.k){ celebrate(e.target); if(e.target.checked) setTimeout(()=>habitWin(e.target.dataset.k,e.target.dataset.f),60); } });
 /* search across everything typed into the planner */
 function where(id, path){
   let m;
@@ -4459,13 +4471,18 @@ function noConnect(kind){ const BUY='https://liveloveplanners.com/products/2027-
 })();
 
 /* v102 dashboard: running "now" line through today's schedule */
-function placeNow(){ document.querySelectorAll('.agenda[data-now]').forEach(ag=>{ const n=new Date(), m=n.getHours()*60+n.getMinutes(); let ln=ag.querySelector('.anow');
+function placeSchedNow(){ document.querySelectorAll('.sched[data-snow]').forEach(sc=>{ const [from,st]=sc.dataset.snow.split('|').map(Number), n=new Date(), m=n.getHours()*60+n.getMinutes(), rows=[...sc.querySelectorAll(':scope>.slot')]; let ln=sc.querySelector('.snowl');
+  const idx=(m-from)/st; if(idx<0||idx>=rows.length){ if(ln) ln.remove(); rows.forEach(r=>r.classList.remove('past')); return; }
+  if(!ln){ ln=document.createElement('div'); ln.className='snowl'; ln.setAttribute('aria-hidden','true'); sc.appendChild(ln); }
+  const r=rows[Math.floor(idx)]; ln.style.top=(r.offsetTop+(idx%1)*r.offsetHeight)+'px'; const h=n.getHours()%12||12; ln.innerHTML='<span>'+h+':'+String(n.getMinutes()).padStart(2,'0')+(n.getHours()<12?'am':'pm')+'</span>';
+  rows.forEach((x,i)=>x.classList.toggle('past',i<Math.floor(idx))); }); }
+function placeNow(){ placeSchedNow(); document.querySelectorAll('.agenda[data-now]').forEach(ag=>{ const n=new Date(), m=n.getHours()*60+n.getMinutes(); let ln=ag.querySelector('.anow');
   const rows=[...ag.querySelectorAll('.arow[data-t]')].filter(r=>+r.dataset.t>=0); if(!rows.length){ if(ln) ln.remove(); return; }
   if(!ln){ ln=document.createElement('div'); ln.className='anow'; ln.setAttribute('aria-hidden','true'); }
   const h=n.getHours()%12||12, lbl=h+':'+String(n.getMinutes()).padStart(2,'0')+(n.getHours()<12?' am':' pm'); ln.innerHTML='<span>'+lbl+'</span>';
   const next=rows.find(r=>+r.dataset.t>m); if(next) next.before(ln); else rows[rows.length-1].after(ln);
   rows.forEach(r=>r.classList.toggle('past',+r.dataset.t + 59 < m)); }); }
-new MutationObserver(()=>{ const ag=document.querySelector('.agenda[data-now]'); if(ag&&!ag.querySelector('.anow')) placeNow(); }).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{ const ag=document.querySelector('.agenda[data-now]'), sc=document.querySelector('.sched[data-snow]'); if((ag&&!ag.querySelector('.anow'))||(sc&&!sc.querySelector('.snowl'))) placeNow(); }).observe(document.body,{childList:true,subtree:true});
 setInterval(placeNow,30000);
 </script>
 </body></html>
