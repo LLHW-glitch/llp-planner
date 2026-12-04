@@ -2228,6 +2228,8 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 .gpc .pjbud{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gpc .pjf{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
 .gch .hint{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:6px}
 .pjr1{grid-template-columns:1fr}
+:root[data-tone="rainbow"] .cl .ed{color:color-mix(in srgb,var(--line) 80%,#000)}
+:root[data-tone="rainbow"] .cwsh{filter:hue-rotate(var(--rbh,190deg)) drop-shadow(0 1px 1px rgba(0,0,0,.08))}:root[data-tone="rainbow"] .cqte{filter:hue-rotate(var(--rbh,190deg))}
 </style>
 
 <div class="app">
@@ -3454,11 +3456,15 @@ function fitVB(){ document.querySelectorAll('.vbp').forEach(v=>{ const bb=v.quer
   bb.style.setProperty('--B',(W*k)+'px'); bb.style.left=((W-cw*k)/2-x0*k)+'px'; bb.style.top=(cover?-y0*k:(H-ch*k)/2-y0*k)+'px'; }); }
 document.addEventListener('load',e=>{ if(e.target.tagName==='IMG'&&e.target.closest('.vbb')) requestAnimationFrame(fitVB); },true);
 addEventListener('resize',()=>requestAnimationFrame(()=>{ fitVB(); placeSchedNow(); }));
+const RBK=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return RAINBOW[h%RAINBOW.length]; };
+const rbOn=()=>document.documentElement.dataset.tone==='rainbow';
+const rbSt=s=>{ const [l,c]=RBK(s); return `--light:${l};--line:${c};--edge:color-mix(in srgb,${c} 30%,transparent);`; };
+const rbKind=s=>{ s=String(s); if(s.startsWith('w:')) return true; const k=s.startsWith('c:')?s.slice(2).split('|')[0]:null; return !!k&&k!=='washi'&&k!=='quote'; };
 function drawStickers(){
-  sheet.querySelectorAll('.stlayer').forEach(x=>x.remove());
+  sheet.querySelectorAll('.stlayer').forEach(x=>x.remove()); if(document.body.classList.contains('decorating')) stLock(true);
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
   const lay=document.createElement('div'); lay.className='stlayer';
-  lay.innerHTML=l.map((x,i)=>{ if(!(x&&x.s&&x.pg===pg)) return ''; const isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5; return `<div class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}${x.id===stSel?' sel':''}" data-kind="${ck||''}" data-sti="${i}" data-dv="${dv}" style="left:${PX(x)}%;top:${PY(x)}%;width:${PW(x)*W/100}px;transform:translate(-50%,-50%) rotate(${+x.r||0}deg);font-size:${PW(x)*W/100/dv}px">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}<button class="sx" data-stx="${i}" aria-label="Remove sticker">×</button><button class="sdup" data-stdup="${i}" aria-label="Copy sticker" title="Duplicate">⧉</button><span class="srs" data-strs="${i}" aria-label="Resize"></span><span class="srt" data-strt="${i}" aria-label="Rotate">⟳</span></div>`; }).join('');
+  lay.innerHTML=l.map((x,i)=>{ if(!(x&&x.s&&x.pg===pg)) return ''; const isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5; return `<div class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}${x.id===stSel?' sel':''}" data-kind="${ck||''}" data-sti="${i}" data-dv="${dv}" style="${rbOn()&&rbKind(x.s)?rbSt(x.s):''}left:${PX(x)}%;top:${PY(x)}%;width:${PW(x)*W/100}px;transform:translate(-50%,-50%) rotate(${+x.r||0}deg);font-size:${PW(x)*W/100/dv}px">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}<button class="sx" data-stx="${i}" aria-label="Remove sticker">×</button><button class="sdup" data-stdup="${i}" aria-label="Copy sticker" title="Duplicate">⧉</button><span class="srs" data-strs="${i}" aria-label="Resize"></span><span class="srt" data-strt="${i}" aria-label="Rotate">⟳</span></div>`; }).join('');
   sheet.appendChild(lay);
   if(/^#vision/.test(pg)){ const vb=sheet.querySelector('.vboard'); if(vb){ const sr=sheet.getBoundingClientRect(), br=vb.getBoundingClientRect(); if(sr.width&&sr.height&&br.width){ VBG[(tb?'t':mob?'m':'d')+(pg==='#vision'?'y':'')]={asp:sr.width/sr.height,bx:(br.left-sr.left)/sr.width,by:(br.top-sr.top)/sr.height,bw:br.width/sr.width,bh:br.height/sr.height}; try{ localStorage.setItem('llp-vbg',JSON.stringify(VBG)); }catch(e){} } } }
 }
@@ -3469,10 +3475,12 @@ function trayHtml(){ const items=stTab==='labels'||stTab==='notes'||stTab==='ico
     ${stTab==='everyday'||stTab==='lifestyle'||stTab==='labels'||stTab==='icons'?'<input id="stsearch" class="stsearch" placeholder="Search stickers, e.g. coffee" aria-label="Search stickers" autocomplete="off">':''}<p class="note">${stTab==='icons'?'They change colour with your planner. Search for things like dentist, gym or bill.':stTab==='labels'?'They change colour with your planner. Double-click one on the page to write on it. Drop a label on a day in your month view and it shows in that day\'s entries.':stTab==='notes'?'Double-click a note to write on it. Pull the corner of a time block to stretch it over your schedule. Washi tape changes colour with your planner too.':stTab==='everyday'||stTab==='lifestyle'||stTab==='shapes'?'Drag onto any page. Move, resize or turn them however you like.':stTab==='widgets'?'Live widgets you can type in. Currently reading fills itself from your book library.':stTab==='planner'?'Drop one on a day in your month view and it shows in that day\'s entries too.':'Drag onto any page. Move, resize or turn them however you like.'}</p>
     ${stTab==='labels'||stTab==='notes'||stTab==='icons'?`<div class="stscroll">${cTray(stTab)}</div>`:''}<div class="stgrid ${stTab}"${items.length?'':' hidden'}>${items.map(s=>{ const w=s.startsWith('w:')&&WIDG.find(x=>'w:'+x[0]===s); const nm=w?w[1]:STK[s]?STK[s][0]:IMGMAP[s]?IMGMAP[s][1]:s; return `<button class="sti${w?' wti':''}${IMGMAP[s]?' imgi':''}" draggable="true" data-stadd="${s}" data-name="${esc(nm.toLowerCase())}" title="${esc(nm)}">${w?`<span class="wprev"><b>${w[1]}</b>${wi(w[2])}</span>`:stHtml(s)}</button>`; }).join('')}</div>
     <p class="note" style="margin-top:auto">Drag a sticker onto your page, or tap it to drop it in the middle. Drag to move, use the corner to resize and ⟳ to turn it.</p>`; }
+function stLock(on){ if(on){ sheet.querySelectorAll('input:not([readonly]),textarea:not([readonly])').forEach(e=>{ if(e.closest('.stlayer')) return; e.readOnly=true; e.dataset.sro='1'; }); }
+  else document.querySelectorAll('[data-sro]').forEach(e=>{ e.readOnly=false; delete e.dataset.sro; }); }
 function openTray(on){ let t=document.getElementById('sttray'); document.body.classList.toggle('decorating',on);
-  if(!on){ if(t) t.remove(); return; }
+  if(!on){ if(t) t.remove(); stLock(false); return; }
   if(!t){ t=document.createElement('aside'); t.id='sttray'; t.className='sttray'; document.body.appendChild(t); }
-  t.innerHTML=trayHtml(); }
+  t.innerHTML=trayHtml(); if(rbOn()) t.querySelectorAll('[data-stadd]').forEach(b=>{ if(rbKind(b.dataset.stadd)) b.style.cssText+=';'+rbSt(b.dataset.stadd); }); stLock(true); }
 
 let STCLIP=null;
 function stClone(src,pg,dx){ const b=listSnap('stickers','list'); const it=JSON.parse(JSON.stringify(src)); it.id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); it.pg=pg; delete it.day; ['x','tx','mx'].forEach(k=>{ if(it[k]!=null) it[k]=Math.min(96,+it[k]+dx); }); ['y','ty','my'].forEach(k=>{ if(it[k]!=null) it[k]=Math.min(96,+it[k]+dx); }); list('stickers','list').push(it); saveList('stickers','list',b); stSel=it.id; drawStickers(); return it; }
@@ -3567,9 +3575,13 @@ document.addEventListener('pointermove',e=>{ if(!stMove) return; const m=stMove,
   else if(m.mode==='size'&&(m.el.dataset.kind==='tb'||m.el.dataset.kind==='tbp')){ it[m.kw]=Math.max(3,Math.min(95,m.w0+2*(e.clientX-m.sx)/m.r.width*100)); it.h=Math.max(2,Math.min(90,m.h0+2*(e.clientY-m.sy)/m.r.height*100)); m.el.style.width=it[m.kw]*m.r.width/100+'px'; const tbx=m.el.querySelector('.ctb'); if(tbx) tbx.style.height=it.h*m.r.height/100+'px'; }
   else if(m.mode==='size'){ const d0=Math.hypot(m.sx-m.cx,m.sy-m.cy), d1=Math.hypot(e.clientX-m.cx,e.clientY-m.cy); it[m.kw]=Math.max(3,Math.min(95,m.w0*d1/Math.max(d0,1))); const px=it[m.kw]*m.r.width/100; m.el.style.width=px+'px'; m.el.style.fontSize=px/(+m.el.dataset.dv||7.5)+'px'; }
   else { it.r=Math.round(Math.atan2(e.clientY-m.cy,e.clientX-m.cx)*180/Math.PI+90); m.el.style.transform=`translate(-50%,-50%) rotate(${it.r}deg)`; } });
-document.addEventListener('pointerup',()=>{ if(!stMove) return; const {i,it,el,kx,ky,kw,moved,wasSel}=stMove; el.classList.remove('moving');
-  if(!moved){ stMove=null; const ed=(el.querySelector('.ed:not(.pre)')||el.querySelector('.ed')); if(wasSel&&ed&&!el.classList.contains('isw')){ el.classList.add('editing'); ed.focus(); } return; }
-  [kx,ky,kw,'r'].concat(it.h!=null?['h']:[]).filter(f=>it[f]!=null).forEach(f=>{ it[f]=+(+it[f]).toFixed(2); saveField('stickers',`list.${i}.${f}`,it[f]); }); stMove=null; });
+function stEnd(cancel){ if(!stMove) return; const {i,it,el,kx,ky,kw,moved,wasSel}=stMove; el.classList.remove('moving');
+  if(!moved){ stMove=null; if(cancel) return; const ed=(el.querySelector('.ed:not(.pre)')||el.querySelector('.ed')); if(wasSel&&ed&&!el.classList.contains('isw')){ el.classList.add('editing'); ed.focus(); } return; }
+  [kx,ky,kw,'r'].concat(it.h!=null?['h']:[]).filter(f=>it[f]!=null).forEach(f=>{ it[f]=+(+it[f]).toFixed(2); saveField('stickers',`list.${i}.${f}`,it[f]); }); stMove=null; }
+document.addEventListener('pointerup',()=>stEnd(false)); document.addEventListener('pointercancel',()=>stEnd(true));
+
+const stTouch=e=>{ if(stMove){ e.preventDefault(); return; } const el=e.target.closest&&e.target.closest('.stk'); if(!el) return; if(e.target.closest('.wi,.wta,textarea,[data-stx],[data-stdup],.ckb')||(el.classList.contains('editing')&&e.target.closest('.ed'))) return; if(el.classList.contains('isw')&&!e.target.closest('.wgh,[data-strs],[data-strt]')) return; e.preventDefault(); };
+document.addEventListener('touchstart',stTouch,{passive:false}); document.addEventListener('touchmove',stTouch,{passive:false});
 let stRz; window.addEventListener('resize',()=>{ clearTimeout(stRz); stRz=setTimeout(drawStickers,150); });
 
 /* ---------- widgets (live stickers) ---------- */

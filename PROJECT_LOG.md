@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 4 Dec 2026, v150
+Last updated: 4 Dec 2026, v151
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -405,6 +405,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 4 Dec (v148): Sticker tray thumbnails now fit whole (pencils no longer cropped/huge); tall stickers drop at a sensible size. Copy/paste stickers: selected sticker shows a ⧉ duplicate button (copies it too); 'Paste copied sticker' button in the tray pastes onto any page; keyboard Cmd/Ctrl+C, V, D.
 - 4 Dec (v149): press and hold to drag tasks. Works on day page (top 3, schedule, personal/work to do), week page (priorities, to do, schedule, day boxes) and any checklist. Reorders within a list, moves between lists, into a schedule slot or a week day box; schedule/top 3 swap if the target is full. Undo-aware. Mouse and touch.
 - 4 Dec (v150): Project planner redesigned in the goal planner style (slim rainbow banner with name, start, due, who, countdown and ring; milestones as a path ending in a due-date flag; Next up card with mark done and add to my day; tasks card; budget card with spent bar and amount left; notes). Same saved fields, nothing lost. Goal and project tabs get a × delete on the selected tab (click once to arm "Delete project?", again to delete; undo brings it back). Long goal/project names wrap on phone.
+- 4 Dec (v151): sticker drag on iPad fixed (stickers snapped back when iPad cancelled the gesture; now pointercancel keeps the new spot; touch on stickers no longer scrolls). Apple Pencil Scribble: page fields are made read-only while the sticker tray is open so Scribble can't take over, back to normal on Done. Rainbow theme: labels, icons, widgets and sticky-note style stickers get rainbow colours (each type its own colour, same in tray and on the page); washi tape and quotes are pink instead of green.
 - 4 Dec: content videos. december-fast-cut.mp4 (45s, jump cuts between month, day and week, includes drag and mixed stickers) and stickers-week-and-day.mp4 (48s: lifestyle, everyday, labels, icon search, washi, quote, widget). Saved to Desktop/content. Scripts in content/ (lib.js, dec.js, stickers.js) so new videos can be made by editing the steps.
 - 4 Dec: Content video 'December planned' (92s, 1440x900) made with Playwright in demo mode as 'Chrissy', Rainbow: typing focus/priorities/goals/dates, dropping Lifestyle stickers on days, filling a day page, then the full month. Saved to her Desktop/content/december-planned-online-planner.mp4; script in content/december-recording.js (re-run for other months). Note: bills/workouts only reach the calendar in demo if their page was opened first (demo loads docs lazily).
 - 4 Dec: Mockups for new bonus pages in mockups/new-bonus-pages/ (Hobbies, Nutrition, Household hub, plus suggested Family hub and Health & appointments). Waiting on Christina's approval before building.
