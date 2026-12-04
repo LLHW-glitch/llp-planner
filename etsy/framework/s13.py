@@ -1,0 +1,7 @@
+from gen import *
+P=[('laptop-dash','Dashboard'),('laptop-month','Month'),('laptop-week','Week'),('laptop-wsched','Week schedule'),('laptop-day','Day'),('laptop-habits','Habits'),
+ ('laptop-goal','Goal planner'),('laptop-project','Projects'),('laptop-myear','Year budget'),('laptop-money','Monthly budget'),('laptop-vision','Vision board'),('laptop-meals','Meal planner'),
+ ('np-zone','Zone cleaning'),('np-chores','Chore chart'),('np-classes','Class schedule'),('np-plants','Plant care'),('np-grocbudget','Grocery budget'),('np-famchores','Reward chart'),
+ ('np-birthdays','Birthdays'),('np-places','Places to visit'),('np-ideas','Ideas board'),('np-env100','100 envelopes'),('np-giftbudget','Gift budget'),('np-social','Social growth')]
+cells=''.join(f'<div style="position:absolute;left:{40+(i%6)*197}px;top:{250+(i//6)*178}px;width:185px"><img src="shots/{s}.png" style="width:185px;height:116px;object-fit:cover;object-position:top left;border-radius:9px;box-shadow:0 8px 18px rgba(70,40,50,.14),0 0 0 3px #fff;display:block"><span style="display:block;text-align:center;font-size:13px;font-weight:600;margin-top:7px;color:#4a3f44">{n}</span></div>' for i,(s,n) in enumerate(P))
+plain('13-pages','Every page','you\'ll ever need','Core pages plus 50+ bonus pages. Add only the ones you want.',cells,'top:42px;left:0;right:0;width:auto;text-align:center;font-size:60px','top:200px;left:0;right:0;width:auto;text-align:center','margin:0 auto;font-size:68px')

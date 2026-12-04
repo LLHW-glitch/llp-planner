@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Forum;src:url(fonts/forum.woff2)}
+@font-face{font-family:Fig;font-weight:400;src:url(fonts/fig400.woff2)}
+@font-face{font-family:Fig;font-weight:600;src:url(fonts/fig600.woff2)}
+@font-face{font-family:Fig;font-weight:700;src:url(fonts/fig700.woff2)}
+@font-face{font-family:Dance;src:url(fonts/dance.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1250px;height:1000px;overflow:hidden;font-family:Fig,sans-serif;color:#2b2427;position:relative;
+ background:linear-gradient(120deg,#fde3ec 0%,#ffeedd 22%,#fdf5d6 40%,#e2f4ea 60%,#e0eefb 80%,#eee5fb 100%)}
+.wash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+h1{position:absolute;top:30px;left:0;right:0;text-align:center;font-family:Forum;font-weight:400;font-size:80px;line-height:1;color:#2b2427}
+h1 em{display:inline-block;padding:0 14px;font-family:Dance;font-style:normal;font-size:88px;line-height:1;
+ background:linear-gradient(90deg,#e0789a 0%,#ef9a6a 25%,#d9b54a 45%,#56b48a 65%,#4f92d4 82%,#9b74d2 100%);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;top:208px;left:0;right:0;text-align:center;font-size:21px;color:#5f5257}
+.mac{position:absolute;left:175px;top:258px;width:900px;z-index:1}
+.mac .lid{background:#1d1d1f;border-radius:28px 28px 8px 8px;padding:17px 17px 23px;box-shadow:0 40px 70px rgba(80,40,30,.25),inset 0 0 0 2px #3a3a3d}
+.mac .lid img{display:block;width:100%;border-radius:6px}
+.mac .base{height:26px;margin:0 -66px;background:linear-gradient(#e9e7ea,#bdbbc0 70%,#8f8d92);border-radius:0 0 28px 28px;position:relative;box-shadow:0 22px 34px rgba(80,40,30,.22)}
+.mac .base:before{content:"";position:absolute;left:50%;top:0;width:140px;margin-left:-70px;height:9px;background:#a9a7ac;border-radius:0 0 10px 10px}
+.co{position:absolute;width:214px;background:#fff;border-radius:18px;padding:14px 16px 15px;z-index:4;box-shadow:0 16px 32px rgba(70,40,50,.18);border-top:7px solid var(--c)}
+.co b{display:block;font-size:19px;font-weight:700;color:#2b2427}
+.co span{display:block;font-size:14.5px;line-height:1.4;color:#6b5d62;margin-top:4px}
+.co i{position:absolute;top:-19px;left:16px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:3;margin:-11px 0 0 -11px}
+svg.ln{position:absolute;inset:0;width:1250px;height:1000px;z-index:2;pointer-events:none}
+.chips{position:absolute;left:0;right:0;top:902px;display:flex;justify-content:center;gap:12px}
+.chips span{display:flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:600;box-shadow:0 8px 18px rgba(70,40,50,.10)}
+.chips span:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+</style></head><body>
+<div class="wash"></div>
+<h1>Write it once,<br><em>see it everywhere</em></h1>
+<p class="sub">Add something once and it shows up everywhere it should. Nothing gets missed.</p>
+<div class="mac"><div class="lid"><img src="../etsymk/laptop-dash.png"></div><div class="base"></div></div>
+<svg class="ln" viewBox="0 0 1250 1000" fill="none" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round">
+ <path d="M176 407 L 216 407" stroke="#e0789a"/>
+ <path d="M176 637 L 216 637" stroke="#56b48a"/>
+ <path d="M1036 637 L 836 637" stroke="#4f92d4"/>
+ <path d="M1036 469 L 1006 469" stroke="#9b74d2"/>
+</svg>
+<span class="dot" style="--c:#e0789a;left:216px;top:407px"></span>
+<span class="dot" style="--c:#56b48a;left:216px;top:637px"></span>
+<span class="dot" style="--c:#4f92d4;left:836px;top:637px"></span>
+<span class="dot" style="--c:#9b74d2;left:1006px;top:469px"></span>
+<div class="co" style="--c:#e0789a;left:16px;top:350px;width:160px"><i>1</i><b>Today, sorted</b><span>Top 3, schedule and to dos together</span></div>
+<div class="co" style="--c:#56b48a;left:16px;top:580px;width:160px"><i>2</i><b>Nothing slips</b><span>Bills, birthdays and reminders from every page</span></div>
+<div class="co" style="--c:#4f92d4;left:1036px;top:585px;width:198px"><i>4</i><b>Money at a glance</b><span>Your budget updates as you spend</span></div>
+<div class="co" style="--c:#9b74d2;left:1036px;top:400px;width:198px"><i>3</i><b>Your vision, daily</b><span>Vision board photos on your home page</span></div>
+<div class="chips"><span style="--c:#e0789a">Backed up automatically</span><span style="--c:#ef9a6a">Every device, in sync</span><span style="--c:#4f92d4">Google &amp; Apple Calendar</span><span style="--c:#9b74d2">Pay once, no subscription</span></div>
+</body></html>

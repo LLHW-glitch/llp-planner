@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 4 Dec 2026, v157
+Last updated: 4 Dec 2026, v158
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -412,6 +412,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 4 Dec (v155): fix overflowing fields on plant care cards (inputs now shrink to fit, labels never wrap, example text only on the first card and paler). Same input fix applies to every page using the .gf field style.
 - 4 Dec (v156): gift budget cards rebuilt (gift icon instead of "?" until a name is typed, spent of budget with a bar, gift rows with tick, cost and remove; no cramped table). All placeholder text paler across the planner. Device pass on all 54 bonus pages at desktop, iPad portrait and iPhone: multi-column pages drop to 2 columns on tablet and 1 on phone; grocery categories, emergency, birthdays, brainstorm, chore calendar, food diary, reward chart and step chart adjusted for small screens.
 - 4 Dec (v157): reward chart stars now centred under their day; cycle tracker days centred too. Wellness page shows one full-month table on iPad and phone (the second half had lost its header). Product ideas: each note has stage pills (Ideas, Maybe, Making, Live) to move it, plus drag a note to another column on desktop. New check: tests/align-check.js compares column headers against cells for every grid and table at desktop, iPad and phone; run it after layout changes.
+- 4 Dec (v158): Rainbow theme accents on new pages were grey (rainbow --line is grey); step bars, 100 envelopes, declutter, class calendar today and year budget bars now use pink/green. Etsy full set (13 images) built as a layered PowerPoint for Canva: etsy/framework.
 - 4 Dec: content videos (stickers re-recorded as stickers-rainbow.mp4 after v151 colours, placed only in empty space). december-fast-cut.mp4 (45s, jump cuts between month, day and week, includes drag and mixed stickers) and stickers-week-and-day.mp4 (48s: lifestyle, everyday, labels, icon search, washi, quote, widget). Saved to Desktop/content. Scripts in content/ (lib.js, dec.js, stickers.js) so new videos can be made by editing the steps.
 - 4 Dec: new-chat starter prompts written for two more online systems: READING_SYSTEM_PROMPT.md (reading.liveloveplanners.com) and MONTHLY_SYSTEM_PROMPT.md (monthly.liveloveplanners.com), with Etsy research included.
 - 4 Dec: Content video 'December planned' (92s, 1440x900) made with Playwright in demo mode as 'Chrissy', Rainbow: typing focus/priorities/goals/dates, dropping Lifestyle stickers on days, filling a day page, then the full month. Saved to her Desktop/content/december-planned-online-planner.mp4; script in content/december-recording.js (re-run for other months). Note: bills/workouts only reach the calendar in demo if their page was opened first (demo loads docs lazily).
