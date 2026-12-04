@@ -2565,8 +2565,8 @@ function d2box_(k,d,food){ const s=set(), v=D2BOX.some(x=>x[0]===s.d2box)?s.d2bo
 }
 function vDay(d){
   const k='d'+key(d), s=set(), wk=wstart(d);
-  const wk0='wellness'+(d.getMonth()+1), wf0='days.d'+d.getDate(), mood0=getPath(doc(wk0),wf0+'.mood');
-  const hmood = s.mood && d.getFullYear()===YEAR ? `<span class="hmood" role="group" aria-label="Mood of the day">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood0===x?'on':''}" data-set="${wk0}|${wf0}.mood|${mood0===x?'':x}" title="${x}" aria-label="Mood: ${x}">${e}</button>`).join('')}</span>` : '';
+  const wk0='wellness'+(mIdx(d)+1), wf0='days.d'+d.getDate(), mood0=getPath(doc(wk0),wf0+'.mood');
+  const hmood = s.mood && mIdx(d)>=-1 && mIdx(d)<=11 ? `<span class="hmood" role="group" aria-label="Mood of the day">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood0===x?'on':''}" data-set="${wk0}|${wf0}.mood|${mood0===x?'':x}" title="${x}" aria-label="Mood: ${x}">${e}</button>`).join('')}</span>` : '';
   const [rbtn,rpop]=remBell(k,d,false);
   const head=`<div class="ph dayph"><h1>${fmtLong(d)}</h1>${nav('day-'+key(add(d,-1)),'day-'+key(add(d,1)),`${hmood}${rbtn}${s.journal?`<a class="pill" href="#journal-${key(d)}">Journal</a>`:''}<a class="pill" href="#week-${key(wk)}">Week ${weekNo(wk)}</a>`)}${rpop}</div>`;
   const st=stepOf(s), slots=[]; for(let t=s.from*60; t<s.to*60; t+=st) slots.push(t);
@@ -2580,10 +2580,10 @@ function vDay(d){
   const onday=od.length?`<div class="onday"><span>On this day</span>${od.map(e=>`<a class="mpill y-${e.y}${e.done?' done':''}" href="${e.href||ODL[e.y]||'#month-'+(mIdx(d)+1)}">${e.done?'✓ ':''}${esc(e.t)}</a>`).join('')}</div>`:'';
   const c1=`<div class="col">${onday}<div class="blk dfocus"><p class="lbl">Today's focus</p>${area(k,'focus','The one thing that would make today a win')}</div><div class="blk grow dsched"><p class="lbl">Schedule<button class="add r" style="padding:0;margin-left:auto" data-copytom="${key(d)}">Copy to tomorrow ›</button></p><p class="schint">Type your event, then tap the calendar to add it</p>${sched}</div></div>`;
   const c2=`<div class="col">${recurBlock(k,d)}<div class="blk dpri"><p class="lbl">Top 3 priorities <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll dper"><p class="lbl">Personal to do</p>${bdRows(d,'personal')}${checklist(k,'ptodo',{min:6})}</div><div class="blk grow scroll dwork"><p class="lbl">Work to do</p>${bdRows(d,'work')}${checklist(k,'wtodo',{min:6})}</div></div>`;
-  const wk_='wellness'+(d.getMonth()+1), wf_='days.d'+d.getDate(), mood=getPath(doc(wk_),wf_+'.mood');
-  const moodBlk = s.mood && d.getFullYear()===YEAR ? `<div class="blk"><p class="lbl">Mood of the day</p><div class="moodpick">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood===x?'on':''}" data-set="${wk_}|${wf_}.mood|${mood===x?'':x}" aria-label="${x}"><span>${e}</span>${x}</button>`).join('')}</div></div>` : '';
+  const wk_='wellness'+(mIdx(d)+1), wf_='days.d'+d.getDate(), mood=getPath(doc(wk_),wf_+'.mood');
+  const moodBlk = s.mood && mIdx(d)>=-1 && mIdx(d)<=11 ? `<div class="blk"><p class="lbl">Mood of the day</p><div class="moodpick">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood===x?'on':''}" data-set="${wk_}|${wf_}.mood|${mood===x?'':x}" aria-label="${x}"><span>${e}</span>${x}</button>`).join('')}</div></div>` : '';
   const readBlk = s.reading ? readCard(k,d) : '';
-  const ws=wstart(d), mkk='meals'+key(ws), di=Math.round((d-ws)/864e5), w=+getPath(doc(wk_),wf_+'.water')||0;
+  const ws=wstart(d), mkk='meals'+key(ws), di=Math.round((d-ws)/864e5), w=+getPath(doc(wk_),wf_+'.water')||(mIdx(d)===-1?+getPath(doc('wellness12'),wf_+'.water')||0:0);
     const meal=(m,n)=>`<label class="d2m"><span>${n}</span><input data-k="${mkk}" data-f="days.d${di}.${m}" value="${esc(getPath(doc(mkk),`days.d${di}.${m}`))}" aria-label="${n}"></label>`;
   const food_=`<div class="blk"><p class="lbl">Meals <a class="lblic" href="#meals-${key(ws)}" data-mealfrom="${key(d)}" title="Open meal planner" aria-label="Open meal planner"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 21V3c2.5 1.5 3 4.5 3 8h-3"/></svg></a></p><div class="d2meals">${meal('b','Breakfast')}${meal('l','Lunch')}${meal('d','Dinner')}${meal('s','Snacks')}</div></div>
       <div class="blk"><p class="lbl">Water</p><div class="water d2w">${Array.from({length:8},(_,j)=>`<button class="${j<w?'on':''}" data-set="${wk_}|${wf_}.water|${j+1===w?j:j+1}" aria-label="${j+1} glasses"><svg viewBox="0 0 24 24"><path d="M12 2.8c3.4 4.6 6.6 8 6.6 12a6.6 6.6 0 0 1-13.2 0c0-4 3.2-7.4 6.6-12z"/></svg></button>`).join('')}</div></div>
@@ -2838,6 +2838,7 @@ function vDash(){
 
 /* ---------- book library ---------- */
 let bkPage=0, bkSel=null, bkView='spines';
+function bkTint(b){ let h=0; for(const ch of String(b.id)) h=(h*31+ch.charCodeAt(0))>>>0; const RB=['#fde0e9','#ffe5d2','#fdf0c8','#dcf3e8','#dcebfb','#ebe3fa']; return document.documentElement.dataset.tone==='rainbow'?`background:${RB[h%6]}`:`background:color-mix(in srgb,var(--line) ${18+h%4*10}%,#fff)`; }
 function vBooks(k){
   const all=list(k,'books',0), books=all.map((b,i)=>Object.assign({i},b)).filter(b=>b&&b.id), cover=b=>getPath(doc(`${k}-cover-${b.id}`),'src');
   const stars=(f,v,small)=>`<span class="bstars${small?' sm':''}">${[1,2,3,4,5].map(n=>`<button class="${n<=v?'on':''}" data-set="${k}|${f}|${n===v?0:n}" aria-label="${n} stars">★</button>`).join('')}</span>`;
@@ -2850,7 +2851,9 @@ function vBooks(k){
     const hash=str=>{ let h=0; for(const ch of String(str)) h=(h*31+ch.charCodeAt(0))>>>0; return h; };
     const tones=['var(--line)','color-mix(in srgb,var(--line) 55%,var(--paper))','color-mix(in srgb,var(--line) 75%,#000)','var(--light)','#e9dccb','color-mix(in srgb,var(--line) 35%,var(--paper))','#d8c3b0','color-mix(in srgb,var(--line) 85%,#fff)'];
     const NEON=['#ff5fa2','#a66bff','#3fd9ff','#b6ff5c','#ff9f43','#ffe45c','#4dffc3','#ff6b8b'], neon=document.documentElement.dataset.tone==='afterdark';
-    const spine=b=>{ const h=hash(b.id), w=Math.max(22,Math.min(46,Math.round((+b.pages||300)/11))), ht=128+h%42, bg=neon?NEON[h%NEON.length]:tones[h%tones.length], dark=!neon&&(/75%,#000|var\(--line\)$/.test(bg)||bg==='var(--line)');
+    let SPN=0; const RB=['#f2a3bb','#f4b183','#f0cc6b','#8fd0b4','#93bde8','#b9a0e3','#e57a9a','#e8925a','#d9ab2e','#50b694','#5a9fdc','#9b7ad6'], rain=document.documentElement.dataset.tone==='rainbow';
+    const SH=[22,38,55,70,85,100,45,62,30,78], shade=n=>`linear-gradient(90deg,color-mix(in srgb,var(--line) ${n}%,#fff),color-mix(in srgb,var(--line) ${Math.min(100,n+14)}%,${n>70?'#000':'#fff'}) )`;
+    const spine=b=>{ const h=hash(b.id), w=Math.max(22,Math.min(46,Math.round((+b.pages||300)/11))), ht=128+h%42, ri=(SPN++)%12, si=(SPN*7+h)%SH.length, bg=neon?NEON[h%NEON.length]:rain?`linear-gradient(90deg,${RB[ri]},color-mix(in srgb,${RB[ri]} 82%,#000))`:shade(SH[si]), dark=!neon&&(rain?ri>=6:SH[si]>=70);
       return `<button class="spine${dark?' dk':''}${neon?' neon':''}" data-bksel="${b.id}" style="width:${w}px;height:${ht}px;--bg:${bg}" title="${esc(b.title||'Untitled')}${b.author?' by '+esc(b.author):''}"><span>${esc(b.title||'Untitled')}</span>${(+b.prog||0)>=100?'<i class="rib"></i>':''}${(+b.rating||0)>=4?'<b>★</b>':''}</button>`; };
     const perShelf=Math.max(8,Math.floor((innerWidth-340)/36)), shelves=[];
     for(let i=0;i<Math.max(books.length,1);i+=perShelf) shelves.push(books.slice(i,i+perShelf));
@@ -2864,7 +2867,7 @@ function vBooks(k){
   const pages=Math.max(1,Math.ceil((books.length+1)/per)); if(bkPage>=pages) bkPage=pages-1;
   const slice=books.slice(bkPage*per, bkPage*per+per-(bkPage===pages-1?1:0));
   const shelf=`${top}${pages>1?`<div class="bk-pages">${Array.from({length:pages},(_,i)=>`<button class="${i===bkPage?'on':''}" data-bkpage="${i}">${i+1}</button>`).join('')}</div>`:''}</div>
-    <div class="shelf">${slice.map(b=>{ const c=cover(b); return `<button class="book" data-bksel="${b.id}"><span class="cov" style="${c?`background-image:url(${c})`:''}">${c?'':`<em>${esc(b.title||'Add cover')}</em>`}${b.prog?`<b class="prog" style="width:${b.prog}%"></b>`:''}</span><span class="bstars sm">${[1,2,3,4,5].map(n=>`<i class="${n<=(+b.rating||0)?'on':''}">★</i>`).join('')}</span><span class="bt">${esc(b.title||'Title')}</span><span class="ba">${esc(b.author||'Author')}</span></button>`; }).join('')}${bkPage===pages-1?`<button class="book newbk" data-bknew><span class="cov"><em>+ Add a book</em></span></button>`:''}</div>`;
+    <div class="shelf">${slice.map(b=>{ const c=cover(b); return `<button class="book" data-bksel="${b.id}"><span class="cov" style="${c?`background-image:url(${c})`:bkTint(b)}">${c?'':`<em>${esc(b.title||'Add cover')}</em>`}${b.prog?`<b class="prog" style="width:${b.prog}%"></b>`:''}</span><span class="bstars sm">${[1,2,3,4,5].map(n=>`<i class="${n<=(+b.rating||0)?'on':''}">★</i>`).join('')}</span><span class="bt">${esc(b.title||'Title')}</span><span class="ba">${esc(b.author||'Author')}</span></button>`; }).join('')}${bkPage===pages-1?`<button class="book newbk" data-bknew><span class="cov"><em>+ Add a book</em></span></button>`:''}</div>`;
   return `<div class="col" style="flex:1;min-height:0;position:relative">${shelf}${pop()}</div>`;
   function pop(){ let pop='';
   const b=books.find(x=>x.id===bkSel);
