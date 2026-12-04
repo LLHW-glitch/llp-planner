@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 4 Dec 2026, v137
+Last updated: 4 Dec 2026, v138
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -392,6 +392,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 4 Dec (v135): Day page on phones: Top 3 priorities now sits above Schedule (order: focus, top 3, schedule, then the rest). Laptop and tablet unchanged.
 - 4 Dec (v136): Phone day page in Rainbow: blocks get their own colours in order (focus pink, top 3 orange, schedule yellow, personal green, work blue) so neighbours never match after the reorder. 2027 at a glance vision preview: label sits above the preview instead of on top of it; on phones the preview is full width and as tall as the board needs.
 - 4 Dec (v137): Phone month-type headers back on one row: month name, year, icons and arrows (smaller circles, bigger arrows). Title shrinks a little on narrow phones so September fits at 360px wide.
+- 4 Dec (v138): FIX v137 bug: long phone titles (e.g. 'September vision board') pushed the page wider than the screen. Titles now wrap onto two lines; icons and arrows stay on the right. 2027 at a glance on laptop: vision box stays the same size and shows a zoomed-in view of the 2027 board (top row of photos, cropped to where the photos are); goals list scrolls on short laptop screens so the vision box is never pushed off.
 - 3 Dec: order confirmation email: guide is now a clear outlined button 'Read the step by step guide' + 'every page explained' link (shopify/order-confirmation-planner.liquid; old copy -v1). NOT yet pasted into Shopify: Christina to paste (Settings > Notifications > Order confirmation). Etsy claim page: guide is now a button too.
 - 2 Dec: site popup back on as an ongoing offer. New code PLANNER20 (20% off 2027 Online Planner, no end date, duplicated from BLACKFRIDAY20). Popup snippet llp-bf-popup.liquid now says 'Special offer', no countdown or end date, pill '20% off my 2027 planner', close key llp-p20-closed. Black Friday version kept as shopify/theme/llp-bf-popup-v2-blackfriday.liquid. Freebie popup stays off.
 - 2 Dec (later): popup changed to 20% off EVERYTHING. New code SAVE20 (Amount off order, 20%, no end date, doesn't combine). PLANNER20 left active (used once). Slideshow = 8 best sellers as fixed CDN image links (Online Planner, 2027 Planner, Budget Planner, ADHD 2026, Fitness Journal, Sheets Task Tracker, 2027 Printable, Shadow Work Journal). Must NOT use all_products in this snippet: the home page hits Shopify's 20-lookup limit and the popup silently disappears. Button goes to /discount/SAVE20?redirect=/collections/all. Shows to everyone except cart/account pages. Previous version: shopify/theme/llp-bf-popup-v3-planner20.liquid.
