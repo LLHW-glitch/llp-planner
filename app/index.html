@@ -2170,6 +2170,46 @@ input,select,textarea{min-width:0}
 .snowl::before{content:'';position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#e0607e}
 .snowl span{position:absolute;right:6px;top:-10px;font-size:10.5px;font-weight:700;color:#fff;background:#e0607e;border-radius:999px;padding:1px 7px}
 .sched .slot.past{opacity:.55}
+
+.gp2{display:flex;flex-direction:column;gap:16px;padding-bottom:10px}
+.gph2{position:relative;display:flex;align-items:flex-end;gap:16px;min-height:150px;border-radius:18px;padding:18px 22px;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--line) 28%,#fff),color-mix(in srgb,var(--line) 10%,#fff) 60%,color-mix(in srgb,var(--line) 22%,#fff));border:0}
+:root[data-tone="rainbow"] .gph2:not(.img){background:linear-gradient(120deg,#fde0e9,#ffe7d6 30%,#fdf2c9 50%,#dcf3e8 70%,#dcebfb 85%,#ebe3fa)}
+.gph2.img{background:linear-gradient(to top,rgba(25,15,18,.62),rgba(25,15,18,.1) 75%),var(--gimg) center/cover;border:0;color:#fff}
+.gph2t{flex:1;min-width:0;position:relative;z-index:1}
+#sheet .gph2 .gpgoal{color:var(--ink);font-family:var(--script);font-size:46px;line-height:1.1;padding:2px 0 4px}
+.gph2.img .gpgoal,.gph2.img .gpkick,.gph2.img .gpby,.gph2.img .gpby input{color:#fff}.gph2.img .gpgoal::placeholder{color:rgba(255,255,255,.75)}
+.gph2.img .gpby input{border-bottom-color:rgba(255,255,255,.6)}
+.gph2s{display:flex;gap:10px;align-items:center;position:relative;z-index:1;flex:none}
+.gph2s .gpcd{background:rgba(255,255,255,.94);border:0;border-radius:16px;padding:10px 16px;min-width:96px}
+.gpring{background:rgba(255,255,255,.94);border-radius:16px;padding:6px 10px;color:var(--ink)}
+.gphoto{position:absolute;right:12px;top:10px;z-index:2;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.9);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+.gplbl{display:flex;align-items:center;gap:8px;margin:0}.gplbl .add{margin-left:auto}
+.gpath{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0 4px}
+.gline{position:absolute;left:var(--ge);right:var(--ge);top:24px;border-top:3px dashed color-mix(in srgb,var(--line) 45%,#fff);z-index:0}.gline i{position:absolute;left:0;top:-3px;width:var(--gw);border-top:3px solid #e0789a}
+.gst{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.gdot{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-bottom:6px;background:#fff;border:2.5px solid var(--c);color:var(--c);font-weight:700;font-size:17px;cursor:pointer;flex:none}
+.gdot input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.gdot i{font-style:normal;pointer-events:none}
+.gst.done .gdot{background:var(--c);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.gst.nx .gdot{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.gst.add .gdot{border-style:dashed;cursor:default}
+.gst.gift .gdot{background:linear-gradient(135deg,#f8e3a1,#f0cc6b);border:0;font-size:22px;cursor:default}
+.gst textarea{width:100%;border:0;background:none;resize:none;text-align:center;font:inherit;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--ink);padding:2px;border-radius:6px}
+.gst textarea:focus{background:var(--fill);outline:0}
+.gst.done textarea{color:var(--muted)}
+.gsd{width:100%;border:0;background:none;text-align:center;font-size:11.5px;color:var(--muted);padding:2px;cursor:pointer}
+.gst small{font-size:11.5px;color:var(--muted)}
+.gpr3{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}.gpr2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gpc{border:1.5px solid var(--c);border-radius:16px;overflow:hidden;background:#fff;min-width:0}
+#sheet .gpc .gch{background:color-mix(in srgb,var(--c) 13%,#fff);border-bottom:1.5px solid var(--c);padding:10px 14px;font-size:15px;font-weight:600;text-align:left}
+#sheet .gpc .gbd{padding:12px 14px;text-align:left}
+.gnext{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,#fff),#fff)}
+#sheet .gnbig{font-family:var(--display);font-size:26px;line-height:1.15;margin:0 0 4px}
+.gpc .tiny{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.gnb{display:flex;gap:8px;flex-wrap:wrap}
+.gwhy{width:100%;min-height:96px;border:0;resize:none;font-family:var(--script);font-size:23px;line-height:32px;color:var(--ink);background:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--c) 18%,#fff) 31px 32px);padding:0 4px}
+@media (max-width:739px){.gpath{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;gap:4px}.gline{display:none}
+ .gst{flex-direction:row;text-align:left;gap:10px}.gst textarea{text-align:left}.gst .gdot{margin:0;width:40px;height:40px}.gsd{width:auto;text-align:right}
+ .gpr3,.gpr2{grid-template-columns:1fr}.gph2{flex-direction:column;align-items:stretch;min-height:0;padding-top:34px}#sheet .gph2 .gpgoal{font-size:36px!important}.gph2s{justify-content:flex-start}}
 </style>
 
 <div class="app">
@@ -3181,12 +3221,30 @@ function vProject(k,head){
 function vGoalPlan(k,head){
   const items=list(k,'items',1), [sel,tabs]=tabsFor(k,'g',items,(x,i)=>(x.goal||'').trim().slice(0,24)||'Goal '+(i+1),'+ New goal'), it=items[sel]||{}, f=n=>`items.${sel}.${n}`;
   const steps=list(k,f('steps'),6), [d,t,pc]=pctOf(steps), days=countdown(it.by);
-  return head+tabs+`<div class="gphero"><div class="gpmain"><span class="gpkick">My goal</span><textarea class="gpgoal" data-k="${k}" data-f="${f('goal')}" rows="1" placeholder="Run my first 5k" aria-label="My goal" data-rr>${esc(it.goal)}</textarea><label class="gpby"><span>By</span><input data-k="${k}" data-f="${f('by')}" value="${esc(it.by)}" data-date readonly placeholder="Pick a date" aria-label="Deadline"></label></div>
-      <div class="gpcd"><b>${days==null?'·':days>0?days:days===0?'Today':'·'}</b><span>${days==null?'days to go':days>0?(days===1?'day to go':'days to go'):days===0?'is the day':'date passed'}</span></div>${ring(pc,Math.round(pc*100)+'%','there',78)}</div>
-    <div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)">
-    <div class="col"><div class="blk"><p class="lbl">Why it matters to me</p>${area(k,f('why'),'How will life feel when you get there?','box white')}</div><div class="blk"><p class="lbl">My reward</p>${inp(k,f('reward'),'Something lovely to look forward to')}</div><div class="blk grow"><p class="lbl">My motivation</p>${(()=>{ const key=`${k}-motiv-${it.id||sel}`, src=getPath(doc(key),'src'); return `<label class="gpmot${src?' has':''}" style="${src?`background-image:url(${src})`:''}">${src?'':'<span>+ Add a picture that keeps you going</span>'}<input type="file" accept="image/*" data-vimg="${key}" hidden></label>`; })()}</div></div>
-    <div class="col"><div class="blk"><p class="lbl">Steps to get there <span class="hint">${t?`${d} of ${t}`:''}</span></p>${pbar(pc)}${checklist(k,f('steps'),{min:6,round:true,ph:'Buy running shoes'})}</div></div>
-    <div class="col"><div class="blk"><p class="lbl">Habits that help</p>${checklist(k,f('habits'),{min:3,ph:'Run 3 times a week'})}</div><div class="blk"><p class="lbl">What might get in the way</p>${area(k,f('block'),'And what I\'ll do about it','box white')}</div><div class="blk grow"><p class="lbl">Notes</p>${area(k,f('notes'),'','box white fill')}</div></div></div>`;
+  const mkey=`${k}-motiv-${it.id||sel}`, src=getPath(doc(mkey),'src');
+  const C=['#e0789a','#ef9a6a','#d9b54a','#56b48a','#4f92d4','#9b74d2'];
+  const filled=steps.map((x,i)=>({x,i})).filter(o=>o.x&&o.x.t&&String(o.x.t).trim()), blank=steps.findIndex(x=>!x||!x.t||!String(x.t).trim());
+  const nxt=filled.find(o=>!o.x.c), show=[...filled, ...(blank>-1?[{x:{},i:blank,blank:true}]:[])];
+  const stone=(o,n)=>{ const c=C[n%C.length], st=o.blank?'add':o.x.c?'done':(nxt&&o.i===nxt.i)?'nx':'todo';
+    return `<div class="gst ${st}" style="--c:${c}">${o.blank?`<span class="gdot">+</span>`:`<label class="gdot" title="${o.x.c?'Done':'Mark done'}">${chk(k,f(`steps.${o.i}.c`),true,'Step done')}<i>${o.x.c?'✓':n+1}</i></label>`}
+      <textarea data-k="${k}" data-f="${f(`steps.${o.i}.t`)}" rows="2" placeholder="${o.blank?'Add a step':''}" aria-label="Step ${n+1}" data-rr>${esc(o.x.t||'')}</textarea>
+      ${o.blank?'':`<input class="gsd" data-k="${k}" data-f="${f(`steps.${o.i}.d`)}" value="${esc(o.x.d||'')}" placeholder="${o.x.c?'done':'by when?'}" data-date readonly aria-label="Step date">`}</div>`; };
+  const nDone=filled.filter(o=>o.x.c).length, lineW=nDone?Math.min(1,nDone/show.length):0;
+  const hero=`<div class="gph2${src?' img':''}" style="${src?`--gimg:url(${src})`:''}">
+    <div class="gph2t"><span class="gpkick">My goal</span><textarea class="gpgoal" data-k="${k}" data-f="${f('goal')}" rows="1" placeholder="Run my first 5k" aria-label="My goal" data-rr>${esc(it.goal)}</textarea>
+      <label class="gpby"><span>By</span><input data-k="${k}" data-f="${f('by')}" value="${esc(it.by)}" data-date readonly placeholder="Pick a date" aria-label="Deadline"></label></div>
+    <div class="gph2s"><div class="gpcd"><b>${days==null?'·':days>0?days:days===0?'Today':'·'}</b><span>${days==null?'pick a date':days>0?(days===1?'day to go':'days to go'):days===0?'is the day':'date passed'}</span></div><div class="gpring">${ring(pc,Math.round(pc*100)+'%','there',78)}</div></div>
+    <label class="gphoto">${src?'Change photo':'+ Add your motivation photo'}<input type="file" accept="image/*" data-vimg="${mkey}" hidden></label></div>`;
+  const path=`<p class="lbl gplbl">My path <span class="hint">${t?`${d} of ${t} steps done`:'Break it into small steps'}</span><button class="add" data-add="${k}|${f('steps')}">+ Add a step</button></p>
+    <div class="gpath" style="--gw:${(lineW*100).toFixed(1)}%;--ge:calc(50% / ${show.length+1})"><span class="gline"><i></i></span>${show.map(stone).join('')}<div class="gst gift"><span class="gdot">🎁</span><textarea data-k="${k}" data-f="${f('reward')}" rows="2" placeholder="My reward" aria-label="My reward" data-rr>${esc(it.reward||'')}</textarea><small>my reward</small></div></div>`;
+  const nd=nxt?countdown(nxt.x.d):null;
+  const next=`<div class="gpc gnext" style="--c:#e0789a"><div class="gch">⭐ Next step</div><div class="gbd">${nxt?`<p class="gnbig">${esc(nxt.x.t)}</p><p class="tiny">${nxt.x.d?`Do it by ${esc(nxt.x.d)}${nd!=null&&nd>=0?` · ${nd===0?'today':nd+' day'+(nd===1?'':'s')+' left'}`:''}`:'Give it a date on your path'}</p>
+      <div class="gnb"><button class="pill solid" data-set="${k}|${f(`steps.${nxt.i}.c`)}|true">✓ Mark done</button><button class="pill" data-gpday="${k}|${f(`steps.${nxt.i}.t`)}">+ Add to my day</button></div>`:filled.length?`<p class="gnbig">You did it! 🎉</p><p class="tiny">Every step is done. Time for your reward.</p>`:`<p class="tiny">Add your first step on the path above and it shows here.</p>`}</div></div>`;
+  const why=`<div class="gpc" style="--c:#9b74d2"><div class="gch">💜 Why it matters to me</div><div class="gbd">${area(k,f('why'),'How will life feel when you get there?','gwhy')}</div></div>`;
+  const hab=`<div class="gpc" style="--c:#56b48a"><div class="gch">🌱 Habits that help</div><div class="gbd">${checklist(k,f('habits'),{min:3,ph:'Run 3 times a week'})}</div></div>`;
+  const blk=`<div class="gpc" style="--c:#ef9a6a"><div class="gch">🚧 What might get in the way, and my plan</div><div class="gbd">${area(k,f('block'),'Dark evenings → run at lunchtime instead','box white')}</div></div>`;
+  const notes=`<div class="gpc" style="--c:#4f92d4"><div class="gch">📝 Progress notes</div><div class="gbd">${area(k,f('notes'),'How it\'s going, wins along the way','box white')}</div></div>`;
+  return head+tabs+`<div class="gp2">${hero}${path}<div class="gpr3">${next}${why}${hab}</div><div class="gpr2">${blk}${notes}</div></div>`;
 }
 
 /* ---------- sample planner for the preview link (?demo&sample) ---------- */
@@ -4241,8 +4299,10 @@ function celebrate(t){ const k=t.dataset.k, f=t.dataset.f||''; if(!t.checked) re
   if(/^(tpl|pg)-/.test(k) && /^items\.\d+\.d\./.test(f)){ const i=f.split('.')[1]; if(Object.values(getPath(doc(k),`items.${i}.d`)||{}).filter(v=>v===true).length===30) confetti(); }
   if(/^(q\d|year)$/.test(k)) confetti();
   if(t.closest('.mfdone')) confetti();
+  if(/^items\.\d+\.steps\.\d+\.c$/.test(f) && t.closest('.gpath')){ confetti(); const l=list(k,f.split('.steps')[0]+'.steps',0).filter(x=>x&&x.t); if(l.length&&l.every(x=>x.c)) toast('Goal complete! Enjoy your reward 🎁'); }
   if(/^m\d+$/.test(k) && /^goals\.\d+\.c$/.test(f)){ const l=list(k,'goals',0).filter(x=>x&&x.t); if(l.length&&l.every(x=>x.c)){ confetti(); toast('Every goal this month done!'); } }
 }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-gpday]'); if(!b) return; const [k,f]=b.dataset.gpday.split('|'), txt=String(getPath(doc(k),f)||'').trim(); if(!txt) return; const dk='d'+key(curDay()), l=list(dk,'ptodo',6); let i=l.findIndex(x=>!x||!x.t||!String(x.t).trim()); if(i<0) i=l.length; setPath(doc(dk),`ptodo.${i}.t`,txt); saveField(dk,`ptodo.${i}.t`,txt); toast('Added to today\'s to do'); });
 function habitWin(k,f){ const m=/^g\.h(\d+)\.d(\d+)$/.exec(f||''), y=/^hb(\d{4})(\d{2})$/.exec(k||''); if(!m||!y) return; const hi=m[1], day=mk(+y[1],+y[2]-1,+m[2]); let n=0; for(let i=0;i<400;i++){ const dd=add(day,-i); if(getPath(doc(hbKey(dd)),`g.h${hi}.d${dd.getDate()}`)===true) n++; else break; } if(n>0&&n%7===0){ confetti(); toast(n===7?'7 day streak! Keep it going':n+' day streak!'); } }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-set]'); if(!b) return; const [k,f,v]=b.dataset.set.split('|'); if(v==='true') setTimeout(()=>habitWin(k,f),60); },true);
 const _svPrev={}; document.addEventListener('focusin',e=>{ const t=e.target; if(t.dataset&&/^items\.\d+\.saved$/.test(t.dataset.f||'')) _svPrev[t.dataset.k+t.dataset.f]=num(getPath(doc(t.dataset.k),t.dataset.f)); });
