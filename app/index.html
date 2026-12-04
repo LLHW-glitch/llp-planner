@@ -3141,8 +3141,7 @@ function vIncome(k,head){
   return head+pills+`<div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">${left}${right}</div>`;
 }
 function vLaunch(k,head){
-  const g=f=>getPath(doc(k),f), ld=g('date'); let days=null;
-  if(ld&&/^\d{8}$/.test(String(ld).replace(/\D/g,'').slice(0,8))){ const s=String(ld).replace(/\D/g,''); const d=mk(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)); days=Math.round((d-curDay())/864e5); }
+  const g=f=>getPath(doc(k),f), ld=g('date'); let days=countdown(ld);
   const ph={pre:['Finish the product files','Write the listing and description','Make the listing images','Plan launch emails','Schedule pins and posts'],day:['Publish the listing','Send the launch email','Share on Pinterest and Instagram','Reply to comments and messages'],post:['Send a reminder email','Ask early buyers for reviews','Check what sold and why','Plan the next promotion']};
   const cols=[['pre','Before launch'],['day','Launch day'],['post','After launch']].map(([id,n])=>{ const l=list(k,id,5), tot=l.filter(x=>x.t).length, done=l.filter(x=>x.t&&x.c).length;
     return `<div class="blk lcol"><p class="lbl">${n}<span class="hint">${tot?`${done} of ${tot}`:''}</span></p>${bar(tot?done/tot*100:0)}<div class="rows">${l.map((r,i)=>`<div class="row${r.c?' done':''}">${chk(k,`${id}.${i}.c`,true,'Done',true)}${inp(k,`${id}.${i}.t`,ph[id][i]||'')}<button class="del" data-del="${k}|${id}|${i}" aria-label="Remove">×</button></div>`).join('')}</div><button class="add" data-add="${k}|${id}">+ Add</button></div>`; }).join('');
@@ -3166,7 +3165,7 @@ function vBgoals(k,head){
 /* ---------- project planner ---------- */
 const pctOf=l=>{ const t=l.filter(x=>x&&x.t), d=t.filter(x=>x.c); return [d.length,t.length,t.length?d.length/t.length:0]; };
 const pbar=f=>`<div class="pbar"><i style="width:${Math.round(f*100)}%"></i></div>`;
-function countdown(ds){ const s=String(ds||'').replace(/\D/g,''); if(s.length<8) return null; const d=mk(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)); return Math.round((d-curDay())/864e5); }
+function countdown(ds){ const s=String(ds||'').replace(/\D/g,''); let d=null; if(/^\d{8}$/.test(s)) d=mk(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)); else d=bdDate(String(ds||''))||parseMD(String(ds||'')); return d?Math.round((d-curDay())/864e5):null; }
 function vProject(k,head){
   const items=list(k,'items',1), [sel,tabs]=tabsFor(k,'p',items,(x,i)=>(x.name||'').trim()||'Project '+(i+1),'+ New project'), it=items[sel]||{}, f=n=>`items.${sel}.${n}`;
   const tasks=list(k,f('tasks'),8), ms=list(k,f('ms'),4), [d,t,pc]=pctOf(tasks), days=countdown(it.due);
@@ -3626,7 +3625,7 @@ function vChristmas(k,head){
 /* events */
 function vEvents(k,head){
   const items=list(k,'items',1), [sel,tabs]=tabsFor(k,'e',items,(x,i)=>x.name||'Event '+(i+1),'+ New event'), it=items[sel]||{}, f=n=>`items.${sel}.${n}`;
-  let days=null; const pd=parseMD(it.date); if(pd) days=Math.round((pd-curDay())/864e5);
+  let days=countdown(it.date);
   const guests=Array.isArray(it.guests)?it.guests.filter(r=>r&&r.name):[], yes=guests.filter(r=>r.rsvp).length, cost=(Array.isArray(it.budget)?it.budget:[]).reduce((a,r)=>a+num((r||{}).amt),0);
   return head+tabs+`<div class="evhero"><input class="evname" data-k="${k}" data-f="${f('name')}" value="${esc(it.name)}" placeholder="Name your event, e.g. Mia's 5th birthday" aria-label="Event name"><div class="evmeta"><label><span>Date</span><input data-k="${k}" data-f="${f('date')}" value="${esc(it.date)}" data-date readonly></label><label><span>Time</span><input data-k="${k}" data-f="${f('time')}" value="${esc(it.time)}"></label><label><span>Where</span><input data-k="${k}" data-f="${f('venue')}" value="${esc(it.venue)}"></label><label><span>Theme</span><input data-k="${k}" data-f="${f('theme')}" value="${esc(it.theme)}"></label></div><div class="evcd"><b>${days==null?'·':days>0?days:days===0?'Today!':'Done'}</b><span>${days==null?'pick a date':days>0?'days to go':''}</span></div></div>
     <div class="tgrid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px"><div class="col"><div class="blk grow"><p class="lbl">Guest list <span class="hint">${guests.length?`${yes} of ${guests.length} coming`:''}</span></p>${tbl(k,f('guests'),['Name','Coming'],[['name'],['rsvp','chk']],8,true)}</div></div><div class="col"><div class="blk grow"><p class="lbl">Budget <span class="hint">${cost?money_(cost):''}</span></p>${tbl(k,f('budget'),['Item','Cost','Paid'],[['t'],['amt','num'],['paid','chk']],6,true)}</div></div><div class="col"><div class="blk grow"><p class="lbl">To do</p>${checklist(k,f('todo'),{min:8,ph:'Send invites'})}</div></div></div>`;
@@ -3697,7 +3696,7 @@ function vPasswords(k,head){ const l=list(k,'logins',10);
 /* wedding planner */
 const WED_TL=[['m12','12+ months to go',['Set the budget','Choose a date','Book the venue','Start the guest list']],['m9','9 months',['Book photographer','Book caterer','Find the dress','Send save the dates']],['m6','6 months',['Book flowers','Order the cake','Plan the honeymoon','Book hair and makeup']],['m3','3 months',['Send invitations','Buy the rings','Plan the menu','Book transport']],['m1','1 month',['Final dress fitting','Seating plan','Confirm suppliers','Write vows']],['w1','Wedding week',['Pack for honeymoon','Pay final balances','Rehearsal','Relax!']]];
 function vWedding(k,head){
-  const tab=UI[k+':t']||'plan', g=f=>getPath(doc(k),f); let days=null; const pd=parseMD(g('date')); if(pd) days=Math.round((pd-curDay())/864e5);
+  const tab=UI[k+':t']||'plan', g=f=>getPath(doc(k),f); let days=countdown(g('date'));
   const bud=list(k,'budget',0), bT=bud.reduce((a,r)=>a+num((r||{}).budget),0), bA=bud.reduce((a,r)=>a+num((r||{}).actual),0), gs=list(k,'guests',0).filter(r=>r&&r.name), yes=gs.filter(r=>r.rsvp).length;
   const hero=`<div class="wdhero"><div class="wdnames"><input data-k="${k}" data-f="n1" value="${esc(g('n1'))}" placeholder="Name" aria-label="Partner one"><span>&amp;</span><input data-k="${k}" data-f="n2" value="${esc(g('n2'))}" placeholder="Name" aria-label="Partner two"></div><div class="wdmeta"><label><span>Date</span><input data-k="${k}" data-f="date" value="${esc(g('date'))}" data-date readonly></label><label><span>Venue</span><input data-k="${k}" data-f="venue" value="${esc(g('venue'))}"></label><label><span>Total budget</span><input data-k="${k}" data-f="total" value="${esc(g('total'))}" inputmode="decimal" data-rr></label></div><div class="wdstats"><div><b>${days==null?'·':days>0?days:days===0?'Today!':'Married!'}</b><span>${days>0?'days to go':'countdown'}</span></div><div><b>${money_(bA)}</b><span>spent of ${money_(num(g('total'))||bT)}</span></div><div><b>${yes}/${gs.length}</b><span>guests coming</span></div></div></div>`;
   const tabs=`<div class="seg" style="margin:10px 0 8px;align-self:flex-start">${[['plan','Checklist'],['mood','Mood board'],['budget','Budget'],['guests','Guests'],['vendors','Suppliers']].map(([v,n])=>`<button class="${tab===v?'on':''}" data-ui="${k}:t|${v}">${n}</button>`).join('')}</div>`;
