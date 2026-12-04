@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 4 Dec 2026, v151
+Last updated: 4 Dec 2026, v151 (Reading Journal v1 preview on branch reading-journal)
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -422,3 +422,15 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 30 Nov 19:00: Etsy listing in progress. Christina chose the claim page. Edge functions etsy-auth (one-time OAuth, tokens in private table public.etsy_auth) and etsy-claim (checks the Etsy receipt includes the Online Planner, matches the buyer email when Etsy provides it, codes = LLP27 + HMAC(ETSY_SHARED_SECRET, 'etsy-<receipt>-<n>'), saved in access_codes with shopify_order_id 'etsy:<receipt>'). Claim page at app.liveloveplanners.com/etsy. Delivery PDF and listing copy in etsy/. WAITING ON: Christina to create an Etsy app (redirect URI https://hanqpldjcegadyrrxzvw.supabase.co/functions/v1/etsy-auth) and paste ETSY_KEYSTRING and ETSY_SHARED_SECRET into Supabase Edge Function secrets, then open .../etsy-auth?start=1 to connect.
 - 30 Nov 20:00: Etsy work PARKED by Christina part way through creating the Etsy developer app (form filled: Seller Tools, just myself, not commercial, read sales data). Next: approval, callback URL, secrets, connect, test, draft listing.
 - 30 Nov 20:00: Christina's next project is an online Budget Planner system (first of a range of online systems, aimed to take off in January), to be built in a new chat. Handover written: BUDGET_SYSTEM_HANDOVER.md, starter prompt BUDGET_SYSTEM_PROMPT.md, screenshots in design-reference/.
+
+## Online Reading Journal (reading.liveloveplanners.com), started 4 Dec 2026
+
+Branch `reading-journal` (not merged, not live). App is one file: `reading/index.html` (copy `reading/index-v1.html`). Screenshots in `reading/screens/`, screenshot script `reading/shot.js` (Playwright; routes the app, fonts from @fontsource and a fake Open Library reply).
+
+- Decisions (4 Dec): **undated** (books carry over every year, year filter on dashboard and wrap up); **same Live Love Planners login** as the planner, using NEW tables so planner data is never touched; **£12 / $12** pay once; planner owners get a **discount code + planner and reading bundle**, not a free copy.
+- Research (4 Dec): Etsy only shows 4 or 5 reviews per listing (all 5 star), so which features buyers value can't be confirmed. Repeated praise across her listing and both Sheets competitors is "easy to use" and "looks great". Competitors: 1454699914 (£13.86 list, 430 reviews, ISBN covers in Sheets only), 4533582716 (£13.60 list, 57 reviews).
+- Covers: Open Library search (no key, ~1 request/second per visitor) first; Google Books as a fallback through an edge function with a free key Christina pastes herself (`window.LLP_BOOKS_FN`, not built yet). Books with no cover get a made-up pastel cover with the title.
+- v1 built (demo only, `?demo` and `?demo&sample`): setup builder (name, colour, goal, extras), dashboard (goal ring, pages, hours listened, books owned, streak, currently reading, top genres donut, formats, books per month, recently finished), library (planner-style spines + covers gallery, search, filter, sort incl. series and rainbow), book review popup (status, star + spice, formats physical/ebook/Kindle/audio, listening time, owned/library/borrowed, price, series, dates, progress, review, notes, several quotes), lists (reading, TBR, wishlist total + spent this year, DNF), month pages (calendar of starts and finishes, days read, book of the month, numbers, wrap up notes), quotes wall, year wrapped.
+- Found: database `entitlements` / `access_codes` only have `year`, no product. The budget system was never built in this repo or database.
+- To do next: Supabase tables `system_entitlements(user_id, product, source_code)` + `system_docs(user_id, product, doc_key, data)` with RLS, `claim-code` + `shopify-order` aware of product 'reading' (codes for products with 'Reading Journal' in the title), sign in / claim screens reusing the planner's, Vercel project (root `reading/`) and domain, DNS CNAME `reading`, Shopify product £12/$12, discount code for planner owners, bundle.
+- v2 (waits): challenges (bingo, A to Z, 52 in 52), series overview, library/lending trackers, spending page, new releases, stickers and photos, link with the planner's reading tracker.
