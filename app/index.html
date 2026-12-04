@@ -558,7 +558,7 @@ input[data-date]{cursor:pointer}
 .dstat div{border:1px solid var(--rule);border-radius:12px;padding:8px 12px}.dstat span{font-size:11.5px;color:var(--muted);display:block}.dstat b{font-family:var(--display);font-weight:400;font-size:22px}
 .order{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--on-accent);font-size:12px;font-weight:600;flex:none}
 .hstats{width:100%;border-collapse:collapse;font-size:12.5px}.hstats th{font-weight:500;color:var(--muted);font-size:11.5px;text-align:left;padding:4px 6px;border-bottom:1px solid var(--rule)}.hstats td{padding:5px 6px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.y-recur{--c:#7a8a99}
+.y-recur{--c:#7a8a99}.y-plan{--c:#c26fa0}
 .bigtext .app{zoom:1.1}
 
 /* book library */
@@ -2092,7 +2092,7 @@ input,select,textarea{min-width:0}
 .vcard2{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .vbwrap{display:block;margin:10px 12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);text-decoration:none}
 .vbp{display:block;position:relative;width:100%;overflow:hidden;container-type:inline-size;pointer-events:none}
-.vbps{position:absolute;display:block;width:var(--sw);height:calc(var(--sw) / 1.756)}
+.vbps{position:absolute;display:block;width:var(--sw)}
 .vbps .stk{position:absolute;display:block}
 .vbps .stk *{pointer-events:none}
 .vbps .sx,.vbps .srs,.vbps .srt{display:none!important}
@@ -2100,6 +2100,9 @@ input,select,textarea{min-width:0}
 .vbnotes.empty{font-family:inherit;font-size:13px;color:var(--muted)}
 .ycollage.yprev{display:block;background:var(--paper)}.ycollage.yprev .vbp{position:absolute;top:4px;bottom:4px;left:50%;transform:translateX(-50%);height:calc(100% - 8px);width:auto;max-width:100%}
 .q0prev{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);margin:6px 0}
+.top{padding-top:16px;margin-bottom:10px}
+@media (max-width:760px){.top{padding-top:calc(14px + env(safe-area-inset-top,0px));row-gap:10px;margin-bottom:12px}}
+.onday{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}.onday>span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}.onday .mpill{display:inline-block;max-width:100%;text-decoration:none;font-size:12px;padding:3px 9px;border-radius:999px}
 </style>
 
 <div class="app">
@@ -2372,10 +2375,19 @@ function vQuarter(q){
   right+='</div></div>';
   return page(head,'minmax(0,1fr) minmax(0,2fr)', left+right);
 }
-const ETYPES=[['task','Priorities & schedule','var(--line)'],['bill','Bills','#d9a441'],['date','Important dates','#e07a95'],['rem','Reminders','#9b7fd1'],['workout','Workouts','#3fa7a0'],['goal','Goal deadlines','#5b8fc9'],['content','Content','#e2884f'],['recur','Recurring','#7a8a99']];
+const ETYPES=[['task','Priorities & schedule','var(--line)'],['bill','Bills','#d9a441'],['date','Important dates','#e07a95'],['rem','Reminders','#9b7fd1'],['workout','Workouts','#3fa7a0'],['goal','Goal deadlines','#5b8fc9'],['content','Content','#e2884f'],['recur','Recurring','#7a8a99'],['plan','From your pages','#c26fa0']];
+function tplDates(){ const out=[], DK={date:'',by:'By',due:'Due',renew:'Renews',in:'Check in',out:'Check out',d:'',when:'',start:'Starts',end:'Ends',deadline:'Deadline'}, LB=['t','name','title','what','event','act','task','item','label','dest','place','who','sub','goal'];
+  const srcs=Object.keys(docs).filter(k=>/^tpl-/.test(k)).map(k=>[k,k.slice(4),'#'+k]).concat(myPages().map(x=>['pg-'+x.id,x.tpl,'#page-'+x.id,x.title]));
+  srcs.forEach(([k,tpl,href,title])=>{ if(['savings','content'].includes(tpl)) return; const nm=title||tplName(tpl);
+    const walk=(o,path)=>{ if(!o||typeof o!=='object') return; if(/(^|\.)(log|spend|logs|meas|weights|entries|hist|water|days)(\.|$)/.test(path)) return;
+      if(!Array.isArray(o)){ const lab=LB.map(f=>o[f]).find(v=>typeof v==='string'&&v.trim()); Object.keys(DK).forEach(f=>{ const v=o[f]; if(typeof v==='string'&&/[A-Za-z]{3}\s+\d{1,2}/.test(v)){ const d=bdDate(v); if(d) out.push({d,t:[DK[f],lab].filter(Boolean).join(' ')||nm,src:nm,href}); } }); }
+      Object.entries(o).forEach(([kk,v])=>{ if(v&&typeof v==='object') walk(v,path?path+'.'+kk:kk); }); };
+    walk(docs[k],''); });
+  return out; }
 function bdOn(d,incDone){ return list('brain','list',0).filter(x=>x&&x.t&&x.date&&(incDone||!x.done)&&(()=>{ const p=bdDate(x.date); return p&&sameDay(p,d); })()); }
 const hasDay = d => has(docs['d'+key(d)]) || bdOn(d).length>0;
-function monthEntries(m){
+let MEC={}; const monthEntries=m=>MEC[m]||(MEC[m]=_monthEntries(m));
+function _monthEntries(m){
   const E={}, put=(d,e)=>{ if(!d) return; const k=key(d); (E[k]=E[k]||[]).push(e); };
   const first=wstart(mk(YEAR,m,1)), last=add(mk(YEAR,m+1,0),7);
   for(let d=first; d<=last; d=add(d,1)){ bdOn(d,true).forEach(x=>put(d,{y:'task',t:x.t,done:!!x.done})); const dd=docs['d'+key(d)]; if(!dd) continue;
@@ -2391,6 +2403,7 @@ function monthEntries(m){
   [['tpl-savings'],...myPages().filter(p=>p.tpl==='savings').map(p=>['pg-'+p.id])].forEach(([k])=>(Array.isArray((docs[k]||{}).items)?docs[k].items:[]).forEach(it=>{ if(it&&it.name) put(parseMD(it.by),{y:'goal',t:it.name}); }));
   [['tpl-content'],...myPages().filter(p=>p.tpl==='content').map(p=>['pg-'+p.id])].forEach(([k])=>(Array.isArray((docs[k]||{}).posts)?docs[k].posts:[]).forEach(p=>{ if(p&&p.id&&p.date) put(parse(p.date),{y:'content',t:p.title||'Post',done:p.status==='posted'}); }));
   list('stickers','list',0).forEach(x=>{ if(!x||!x.day) return; const t=STK[x.s]?STK[x.s][0]:(x.s==='c:lbl'||x.s==='c:plbl')?[x.p&&x.s==='c:plbl'?x.p:'',x.t||(x.s==='c:lbl'?'':'')].filter(Boolean).join(': '):''; if(t) put(parse(x.day),{y:'date',t}); });
+  tplDates().forEach(x=>{ if(x.d>=first&&x.d<=last) put(x.d,{y:'plan',t:x.t,href:x.href}); });
   for(let d=mk(YEAR,m,1); d<=mk(YEAR,m+1,0); d=add(d,1)) recurOn(d).filter(r=>r.freq==='days'||r.freq==='monthly').forEach(r=>put(d,{y:'recur',t:'↻ '+r.t,done:getPath(docs['d'+key(d)]||{},'rc.'+r.id)===true}));
   return E;
 }
@@ -2421,7 +2434,7 @@ function vWeek(ws){
   const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('week-'+key(add(ws,-7)),'week-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a class="on" href="#week-${key(ws)}">Week list</a><a href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
   let days=`<div class="wkdays">`;
   for(let i=0;i<7;i++){ const d=add(ws,i);
-    days+=`<div class="wkday${key(d)===key(today())?' tdy':''}"${RBDAY(i)}><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${hasDay(d)?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}${(()=>{ const b=bdOn(d); return b.length?`<div class="wkbd">${b.map(x=>`<a href="#brain" title="From your brain dump">${esc(x.t)}</a>`).join('')}</div>`:''; })()}</div>`; }
+    days+=`<div class="wkday${key(d)===key(today())?' tdy':''}"${RBDAY(i)}><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${hasDay(d)?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}${(()=>{ const it=dayItems(d).filter(x=>!x.done&&x.tag!=='Priority').map(x=>x.v); const ex=(monthEntries(mIdx(d))[key(d)]||[]).filter(e=>['bill','date','workout','goal','content','plan'].includes(e.y)).map(e=>e.t); const all=[...new Set([...ex,...it])]; return all.length?`<div class="wkbd">${all.slice(0,4).map(t=>`<a href="#day-${key(d)}" title="${esc(t)}">${esc(t)}</a>`).join('')}${all.length>4?`<a href="#day-${key(d)}">+${all.length-4}</a>`:''}</div>`:''; })()}</div>`; }
   days+='</div>';
   const mid=`<div class="col wpcol"><div class="blk"><p class="lbl">Priorities this week</p>${checklist(k,'pri',{min:3,numbered:true,fixed:true})}</div><div class="blk grow scroll"><p class="lbl">To do</p>${checklist(k,'todo',{min:10})}</div><div class="blk wknotes"><p class="lbl">Notes</p>${area(k,'notes','Anything to remember this week','box white fill')}</div></div>`;
   const right=`<div class="col wpcol"><div class="blk"><p class="lbl">Habit tracker <a class="lblic" href="#habits-${mIdx(add(ws,3))+1}" title="Open my habit tracker" aria-label="Open my habit tracker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.2"/></svg></a><a class="hint r" href="#setup" style="margin-right:8px">edit habits</a></p>${habitTable(k,ws)}</div>
@@ -2500,7 +2513,10 @@ function vDay(d){
     const dn_=getPath(doc(k),'schedc.t'+hm(t))===true;
     sched+=`<div class="slot${st<60&&t%60===0?' mid':''}${dn_?' done':''}${v?' filled':''}"><span class="t${t%60?' h':''}">${label12(t)}</span><span class="sc">${chk(k,'schedc.t'+hm(t),false,'Done '+label12(t),true)}</span><input data-k="${k}" data-f="sched.t${hm(t)}" value="${esc(v)}" aria-label="${label12(t)}"><a class="gcal${v?' has':''}" data-gs="${k}|${key(d)}|${t}|${st}" href="${calLink(v,d,t,st)}" ${set().cal==='apple'?'':'target="_blank" '}rel="noopener" title="Add to my calendar" aria-label="Add ${label12(t)} to my calendar">${icoCal}</a></div>`; });
   sched+='</div>';
-  const c1=`<div class="col"><div class="blk dfocus"><p class="lbl">Today's focus</p>${area(k,'focus','The one thing that would make today a win')}</div><div class="blk grow dsched"><p class="lbl">Schedule<button class="add r" style="padding:0;margin-left:auto" data-copytom="${key(d)}">Copy to tomorrow ›</button></p><p class="schint">Type your event, then tap the calendar to add it</p>${sched}</div></div>`;
+  const ODL={bill:'#money-'+(mIdx(d)+1),date:'#month-'+(mIdx(d)+1),workout:'#workout-'+(mIdx(d)+1),goal:'#tpl-savings',content:'#tpl-content'};
+  const od=(monthEntries(mIdx(d))[key(d)]||[]).filter(e=>['bill','date','workout','goal','content','plan'].includes(e.y));
+  const onday=od.length?`<div class="onday"><span>On this day</span>${od.map(e=>`<a class="mpill y-${e.y}${e.done?' done':''}" href="${e.href||ODL[e.y]||'#month-'+(mIdx(d)+1)}">${e.done?'✓ ':''}${esc(e.t)}</a>`).join('')}</div>`:'';
+  const c1=`<div class="col">${onday}<div class="blk dfocus"><p class="lbl">Today's focus</p>${area(k,'focus','The one thing that would make today a win')}</div><div class="blk grow dsched"><p class="lbl">Schedule<button class="add r" style="padding:0;margin-left:auto" data-copytom="${key(d)}">Copy to tomorrow ›</button></p><p class="schint">Type your event, then tap the calendar to add it</p>${sched}</div></div>`;
   const c2=`<div class="col">${recurBlock(k,d)}<div class="blk dpri"><p class="lbl">Top 3 priorities <span class="pdone"></span></p>${checklist(k,'pri',{min:3,fixed:true})}</div><div class="blk grow scroll dper"><p class="lbl">Personal to do</p>${bdRows(d,'personal')}${checklist(k,'ptodo',{min:6})}</div><div class="blk grow scroll dwork"><p class="lbl">Work to do</p>${bdRows(d,'work')}${checklist(k,'wtodo',{min:6})}</div></div>`;
   const wk_='wellness'+(d.getMonth()+1), wf_='days.d'+d.getDate(), mood=getPath(doc(wk_),wf_+'.mood');
   const moodBlk = s.mood && d.getFullYear()===YEAR ? `<div class="blk"><p class="lbl">Mood of the day</p><div class="moodpick">${[['Low','😞'],['Meh','😕'],['OK','😐'],['Good','🙂'],['Great','😄']].map(([x,e])=>`<button class="${mood===x?'on':''}" data-set="${wk_}|${wf_}.mood|${mood===x?'':x}" aria-label="${x}"><span>${e}</span>${x}</button>`).join('')}</div></div>` : '';
@@ -2695,6 +2711,7 @@ function deadlines(from){
   for(let i=0;i<=14;i++){ const d=add(from,i); (Array.isArray(doc('d'+key(d)).rem)?doc('d'+key(d)).rem:[]).forEach(r=>{ if(r&&r.t) out.push({d,t:r.t,x:t12(r.time),kind:'Reminder'}); }); }
   for(let w=wstart(from); w<=add(from,14); w=add(w,7)) (Array.isArray(doc('w'+key(w)).rem)?doc('w'+key(w)).rem:[]).forEach(r=>{ if(r&&r.t){ const d=add(w,+(r.day||0)); if(inR(d)) out.push({d,t:r.t,x:t12(r.time),kind:'Reminder'}); } });
   [['tpl-savings',null],...myPages().filter(p=>p.tpl==='savings').map(p=>['pg-'+p.id,p])].forEach(([k])=>{ (Array.isArray(doc(k).items)?doc(k).items:[]).forEach(it=>{ if(it&&it.name){ const d=parseMD(it.by); if(inR(d)) out.push({d,t:`Savings goal: ${it.name}`,kind:'Goal'}); } }); });
+  tplDates().forEach(x=>{ if(inR(x.d)) out.push({d:x.d,t:x.t,kind:x.src}); });
   for(let i=0;i<=14;i++){ const d=add(from,i); bdOn(d).forEach(x=>out.push({d,t:x.t,kind:'To do',x:(x.area||'personal')==='work'?'Work':'Personal'})); }
   return out.sort((a,b)=>a.d-b.d);
 }
@@ -2708,6 +2725,7 @@ function dayItems(dd){
   Object.entries(D.sched||{}).filter(([s,v])=>typeof v==='string'&&v.trim()).forEach(([s,v])=>out.push({t:+s.slice(1,3)*60+ +s.slice(3,5),v,k,f:'schedc.'+s,done:getPath(D,'schedc.'+s)===true}));
   recurOn(dd).forEach(r=>out.push({t:r.time?tmins(r.time):-1,v:r.t,tag:'↻',k,f:'rc.'+r.id,done:getPath(D,'rc.'+r.id)===true}));
   (Array.isArray(D.rem)?D.rem:[]).forEach(r=>{ if(r&&r.t) out.push({t:r.time?tmins(r.time):-1,v:r.t,tag:'Reminder'}); });
+  tplDates().forEach(x=>{ if(sameDay(x.d,dd)) out.push({t:-1,v:x.t,tag:x.src}); });
   [['ptodo','Personal'],['wtodo','Work']].forEach(([f,n])=>(Array.isArray(D[f])?D[f]:[]).forEach((x,i)=>{ if(x&&x.t&&String(x.t).trim()) out.push({t:-1,v:x.t,tag:n,k,f:`${f}.${i}.c`,done:!!x.c}); }));
   list('brain','list',0).forEach(x=>{ if(x&&x.t&&!x.done&&x.date){ const p=bdDate?bdDate(x.date):parseMD(x.date); if(p&&sameDay(p,dd)) out.push({t:-1,v:x.t,tag:'Brain dump'}); } });
   return out.sort((a,b)=>a.t-b.t);
@@ -2813,7 +2831,7 @@ function occurs(r,d){ const w=d.getDay();
   if(r.freq==='weekdays') return w>0&&w<6; if(r.freq==='days') return !!getPath(r,'days.d'+w); if(r.freq==='monthly') return d.getDate()===(+r.dom||1); return true; }
 const recurOn = d => recurring().filter(r=>occurs(r,d)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
 function timeOpts(cur){ const st=set(), a=Math.max(0,(st.from??6)-1)*60, z=Math.min(24,(st.to??22)+1)*60, l=[]; for(let m=a;m<z;m+=15) l.push(m);
-  const val=m=>pad(Math.floor(m/60))+':'+pad(m%60); if(cur&&!l.map(val).includes(cur)){ const [h,mm]=cur.split(':').map(Number); l.push(h*60+mm); l.sort((x,y)=>x-y); }
+  const val=m=>pad(Math.floor(m/60))+':'+pad(m%60); if(cur!=null&&typeof cur!=='string') cur=String(cur); if(cur&&/^\d{1,2}:\d{2}$/.test(cur)&&!l.map(val).includes(cur)){ const [h,mm]=cur.split(':').map(Number); l.push(h*60+mm); l.sort((x,y)=>x-y); }
   return `<option value="">No set time</option>`+l.map(m=>`<option value="${val(m)}" ${val(m)===cur?'selected':''}>${label12(m)}</option>`).join(''); }
 function vRecurring(){
   const l=list('recur','list',0), o=set().ws===1?[1,2,3,4,5,6,0]:[0,1,2,3,4,5,6];
@@ -3252,16 +3270,20 @@ let stTab='everyday', stDrag=null, stSel=null;
 const decorating=()=>document.body.classList.contains('decorating');
 const stPage=()=>(location.hash||'#dashboard').split('?')[0];
 function stHtml(s,x){ if(s==='img') return `<img class="stimg own" src="${esc((x&&x.src)||'')}" alt="My image" draggable="false">`; if(IMGMAP[s]) return `<img class="stimg" src="${IMGMAP[s][3]}" alt="${esc(IMGMAP[s][1])}" draggable="false">`; if(STK[s]){ const [n,c,i]=STK[s]; return `<span class="stl" style="--c:${c}"><svg viewBox="0 0 24 24">${i}</svg>${n}</span>`; } return `<svg class="std" viewBox="0 0 64 64">${DECO[s]||''}</svg>`; }
-function vbPreview(pg,yr){ const sts=list('stickers','list',0).filter(x=>x&&x.s&&x.pg===pg); if(!sts.length) return '';
-  const SA=1.756, bx=.0183, by=.0845, bw=yr?.708:.6665, bh=.896;
-  return `<span class="vbp" style="aspect-ratio:${(bw*SA/bh).toFixed(3)}"><span class="vbps" style="--sw:calc(100cqw / ${bw});left:calc(-${bx} * var(--sw));top:calc(-${by} * var(--sw) / ${SA})">${sts.map(x=>{ const i=list('stickers','list',0).indexOf(x), isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5, w=+x.w||8;
-    return `<span class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}" style="left:${+x.x}%;top:${+x.y}%;width:calc(var(--sw) * ${w/100});font-size:calc(var(--sw) * ${w/100/dv});transform:translate(-50%,-50%) rotate(${+x.r||0}deg)">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}</span>`; }).join('')}</span></span>`; }
+let VBG={}; try{ VBG=JSON.parse(localStorage.getItem('llp-vbg')||'{}')||{}; }catch(e){}
+const VBDEF={d:{asp:1.756,bx:.0183,by:.0845,bw:.6665,bh:.896},dy:{asp:1.756,bx:.0183,by:.0847,bw:.708,bh:.896},m:{asp:.4293,bx:.0475,by:.1637,bw:.905,bh:.6275},my:{asp:.4293,bx:.0475,by:.0923,bw:.905,bh:.546},t:{asp:.702,bx:.0336,by:.0997,bw:.6338,bh:.886},ty:{asp:.702,bx:.0336,by:.0619,bw:.6734,bh:.924}};
+function vbPreview(pg,yr){ const L=list('stickers','list',0), sts=L.filter(x=>x&&x.s&&x.pg===pg); if(!sts.length) return '';
+  const mob=stMob(), tb=stTabl(), mode=(tb?'t':mob?'m':'d')+(yr?'y':''), G=VBG[mode]||VBDEF[mode];
+  const PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
+  return `<span class="vbp" style="aspect-ratio:${(G.bw*G.asp/G.bh).toFixed(3)}"><span class="vbps" style="--sw:calc(100cqw / ${G.bw});height:calc(var(--sw) / ${G.asp});left:calc(-${G.bx} * var(--sw));top:calc(-${G.by} * var(--sw) / ${G.asp})">${sts.map(x=>{ const i=L.indexOf(x), isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5, w=PW(x);
+    return `<span class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}" style="left:${PX(x)}%;top:${PY(x)}%;width:calc(var(--sw) * ${w/100});font-size:calc(var(--sw) * ${w/100/dv});transform:translate(-50%,-50%) rotate(${+x.r||0}deg)">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}</span>`; }).join('')}</span></span>`; }
 function drawStickers(){
   sheet.querySelectorAll('.stlayer').forEach(x=>x.remove());
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
   const lay=document.createElement('div'); lay.className='stlayer';
   lay.innerHTML=l.map((x,i)=>{ if(!(x&&x.s&&x.pg===pg)) return ''; const isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5; return `<div class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}${x.id===stSel?' sel':''}" data-kind="${ck||''}" data-sti="${i}" data-dv="${dv}" style="left:${PX(x)}%;top:${PY(x)}%;width:${PW(x)*W/100}px;transform:translate(-50%,-50%) rotate(${+x.r||0}deg);font-size:${PW(x)*W/100/dv}px">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}<button class="sx" data-stx="${i}" aria-label="Remove sticker">×</button><span class="srs" data-strs="${i}" aria-label="Resize"></span><span class="srt" data-strt="${i}" aria-label="Rotate">⟳</span></div>`; }).join('');
   sheet.appendChild(lay);
+  if(/^#vision/.test(pg)){ const vb=sheet.querySelector('.vboard'); if(vb){ const sr=sheet.getBoundingClientRect(), br=vb.getBoundingClientRect(); if(sr.width&&sr.height&&br.width){ VBG[(tb?'t':mob?'m':'d')+(pg==='#vision'?'y':'')]={asp:sr.width/sr.height,bx:(br.left-sr.left)/sr.width,by:(br.top-sr.top)/sr.height,bw:br.width/sr.width,bh:br.height/sr.height}; try{ localStorage.setItem('llp-vbg',JSON.stringify(VBG)); }catch(e){} } } }
 }
 function trayHtml(){ const items=stTab==='labels'||stTab==='notes'||stTab==='icons'?[]:stTab==='planner'?Object.keys(STK):stTab==='widgets'?WIDG.map(w=>'w:'+w[0]):stTab==='shapes'?IMGSTK.filter(x=>x[0].startsWith('shape')).map(x=>x[0]):IMGSTK.filter(x=>x[0].startsWith('misc')).map(x=>x[0]);
   return `<div class="sthead"><b>Stickers</b><button class="pill solid" data-stdone>Done</button></div>
@@ -3973,7 +3995,7 @@ function parseHash(){
   return {v:'dashboard'};
 }
 const sheet=document.getElementById('sheet');
-function render(){
+function render(){ MEC={};
   route=parseHash(); const s=set();
   const base = route.d || (route.v==='dashboard'?curDay():null) || (route.m!=null? mk(YEAR,route.m,1) : route.q? mk(YEAR,(route.q-1)*3,1) : planDay(today()));
   const fm = base.getFullYear()===YEAR ? base.getMonth() : (base>=PLAN0()?-1:base.getFullYear()<YEAR?0:11);
