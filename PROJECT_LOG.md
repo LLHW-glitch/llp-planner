@@ -432,3 +432,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 30 Nov 20:00: Christina's next project is an online Budget Planner system (first of a range of online systems, aimed to take off in January), to be built in a new chat. Handover written: BUDGET_SYSTEM_HANDOVER.md, starter prompt BUDGET_SYSTEM_PROMPT.md, screenshots in design-reference/.
 
 - 5 Dec 2026: "4 things you didn't know you needed" email built in Shopify Messaging as a "Code your own" draft (images hosted at app.liveloveplanners.com/email/4-things/). Test sent to skydynamixco@gmail.com. Not sent to customers yet; audience still to pick.
+- 5 Dec 2026: "4 things" email rewritten to sell (price £17 was £37, what you get list, 2 CTAs); v4 images (readable budget bubble, bigger drag + sticker shots) hosted as *-v4.jpg. Second test sent.
