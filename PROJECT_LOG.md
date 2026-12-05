@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 5 Dec 2026, v159
+Last updated: 5 Dec 2026, v159 + "4 things" email test sent
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -430,3 +430,5 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 30 Nov 19:00: Etsy listing in progress. Christina chose the claim page. Edge functions etsy-auth (one-time OAuth, tokens in private table public.etsy_auth) and etsy-claim (checks the Etsy receipt includes the Online Planner, matches the buyer email when Etsy provides it, codes = LLP27 + HMAC(ETSY_SHARED_SECRET, 'etsy-<receipt>-<n>'), saved in access_codes with shopify_order_id 'etsy:<receipt>'). Claim page at app.liveloveplanners.com/etsy. Delivery PDF and listing copy in etsy/. WAITING ON: Christina to create an Etsy app (redirect URI https://hanqpldjcegadyrrxzvw.supabase.co/functions/v1/etsy-auth) and paste ETSY_KEYSTRING and ETSY_SHARED_SECRET into Supabase Edge Function secrets, then open .../etsy-auth?start=1 to connect.
 - 30 Nov 20:00: Etsy work PARKED by Christina part way through creating the Etsy developer app (form filled: Seller Tools, just myself, not commercial, read sales data). Next: approval, callback URL, secrets, connect, test, draft listing.
 - 30 Nov 20:00: Christina's next project is an online Budget Planner system (first of a range of online systems, aimed to take off in January), to be built in a new chat. Handover written: BUDGET_SYSTEM_HANDOVER.md, starter prompt BUDGET_SYSTEM_PROMPT.md, screenshots in design-reference/.
+
+- 5 Dec 2026: "4 things you didn't know you needed" email built in Shopify Messaging as a "Code your own" draft (images hosted at app.liveloveplanners.com/email/4-things/). Test sent to skydynamixco@gmail.com. Not sent to customers yet; audience still to pick.
