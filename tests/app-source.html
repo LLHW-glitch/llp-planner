@@ -2325,6 +2325,17 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 :root[data-tone="rainbow"] .env{border-color:#efb3c6}:root[data-tone="rainbow"] .env:before{border-color:#efb3c6;background:#fde6ee}:root[data-tone="rainbow"] .env.on{background:#e0789a;border-color:#e0789a}
 :root[data-tone="rainbow"] .dcl.on .dcn{background:#56b48a;border-color:#56b48a}:root[data-tone="rainbow"] .dcl.on{background:#eef8f2}
 :root[data-tone="rainbow"] .clc.today{box-shadow:0 0 0 2px #e0789a}:root[data-tone="rainbow"] .ymr em{background:#e0789a}
+.talk{position:relative;display:flex;align-items:flex-start;gap:12px;background:#fff;border-radius:18px;padding:12px 16px;margin:10px 0;box-shadow:0 6px 18px rgba(70,40,50,.08);border:1.5px solid var(--c,#e0789a);--c:#9b74d2;flex:none}
+.talk:after{content:"";position:absolute;left:26px;top:-8px;width:14px;height:14px;background:#fff;border-left:1.5px solid var(--c);border-top:1.5px solid var(--c);transform:rotate(45deg)}
+.talk.k-ok{--c:#56b48a}.talk.k-win{--c:#d9b54a;background:linear-gradient(120deg,#fffaf0,#fff)}.talk.k-warn{--c:#e0789a}.talk.k-tip{--c:#4f92d4}.talk.k-day{--c:#9b74d2}
+.tki{font-size:22px;line-height:1.2;flex:none}.talk p{flex:1;margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}.talk b{color:var(--c);filter:brightness(.85)}.talk a{color:var(--c)}
+.tkn{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);flex:none}.tkn button{border:0;background:var(--fill);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--ink)}
+.card .talk{margin:4px 0 8px;padding:8px 10px;font-size:12.5px}.card .talk p{font-size:12.5px}.card .talk:after{display:none}
+.paydayin{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:0 0 6px auto;flex:none;align-self:flex-end}.paydayin select{border:1px solid var(--rule);border-radius:999px;padding:2px 8px;font-size:12px;background:var(--paper)}
+.mwrap{border-radius:18px;padding:14px 18px;margin:10px 0;background:linear-gradient(120deg,#fde3ec,#fff4d6 40%,#e2f4ea 75%,#e0eefb);flex:none}.mwh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.mwh>span{font-size:26px}.mwh b{display:block;font-size:16px}.mwh small{color:var(--muted);font-size:12px}
+.mwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}.mwg div{background:rgba(255,255,255,.8);border-radius:12px;padding:6px 10px}.mwg span{display:block;font-size:11.5px;color:var(--muted)}.mwg b{font-family:var(--display);font-weight:400;font-size:20px}
+.mwrap p{margin:2px 0;font-size:13.5px}.mwtip{color:#4a3f44}
+@media (max-width:739px){.mwg{grid-template-columns:1fr 1fr}.talk p{font-size:13.5px}}
 </style>
 
 <div class="app">
@@ -2850,10 +2861,50 @@ function money(m){
   return {inc,bills,debt,spend,daily,sav,left:inc-bills-debt-spend-sav,c};
 }
 const fmtMoney = (v,c) => (v<0?'-':'')+c+Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+/* ---------- v159: budget that talks to you ---------- */
+function moneyTalk(m){
+  const out=[], c=set().cur, F=v=>fmtMoney(v,c).replace(/\.00$/,''), mo=money(m), d=doc('money'+(m+1)), T=curDay(), isNow=mIdx(T)===m;
+  const first=mk(YEAR,m,1), last=new Date(YEAR,m+1,0).getDate(), today=isNow?T.getDate():last;
+  const bills=(Array.isArray(d.bills)?d.bills:[]).filter(b=>b&&b.name);
+  const unpaid=bills.filter(b=>!b.paid).reduce((a,b)=>a+num(b.amt),0);
+  // 1. what's left a day until payday
+  if(isNow&&mo.inc){ const pd=+set().payday||0; let end; if(pd>=1&&pd<=31){ end=new Date(T.getFullYear(),T.getMonth(),pd); if(end<=T) end=new Date(T.getFullYear(),T.getMonth()+1,pd); } else end=new Date(T.getFullYear(),T.getMonth()+1,1);
+    const days=Math.max(1,Math.round((end-T)/864e5)), avail=mo.inc-mo.bills-mo.debt-mo.sav-mo.spend;
+    out.push(avail>0?{ic:'💷',k:'day',t:`You've got <b>${F(avail/days)} a day</b> to spend until ${pd?'payday':'the end of the month'} (${days} day${days===1?'':'s'}).`}:{ic:'⚠️',k:'warn',t:`Your spending has gone past what's left this month by <b>${F(-avail)}</b>. A few no-spend days could help.`}); }
+  // 2. bill heads-up
+  if(isNow){ const soon=bills.filter(b=>!b.paid&&b.due).map(b=>[b,countdown(b.due)]).filter(([,n])=>n!=null&&n>=0&&n<=7).sort((a,b)=>a[1]-b[1]);
+    if(soon.length){ const [b,n]=soon[0], left=mo.inc-mo.spend-mo.sav-(mo.bills-unpaid)-mo.debt, ok=left>=unpaid;
+      out.push({ic:'📅',k:ok?'ok':'warn',t:`<b>${esc(b.name)}</b> (${F(num(b.amt))}) comes out ${n===0?'today':n===1?'tomorrow':'in '+n+' days'}. ${ok?'You\'ve got enough to cover it.':'Heads up, you might be short for your bills this month.'}${soon.length>1?` ${soon.length-1} more bill${soon.length>2?'s':''} due this week.`:''}`}); } }
+  // 3. spending pace
+  if(isNow&&mo.inc){ const pot=mo.inc-mo.bills-mo.debt-mo.sav; if(pot>0&&mo.spend>0){ const used=mo.spend/pot, time=today/last;
+    if(used>time+0.12) out.push({ic:'🐢',k:'warn',t:`You've used <b>${Math.round(used*100)}%</b> of your spending money and it's only the ${today}${['th','st','nd','rd'][(today%10<4&&(today<11||today>13))?today%10:0]}. Slowing down a little now makes payday less stressful.`});
+    else if(used<time-0.1) out.push({ic:'🌿',k:'ok',t:`Nice pace. You're ${Math.round(time*100)}% through the month but have only used <b>${Math.round(used*100)}%</b> of your spending money.`}); } }
+  // 4. wins vs last month
+  if(m>-1){ const pm=money(m-1); if(pm.spend>0&&mo.spend>0){ const pd=mk(YEAR,m-1,Math.min(today,new Date(YEAR,m,0).getDate()));
+      let prevTo=0; dayDocsIn(YEAR,m-1).forEach(([dd,o])=>{ if(dd.getDate()<=pd.getDate()) (Array.isArray(o.spend)?o.spend:[]).forEach(r=>{ if(r) prevTo+=numv(r.amt); }); });
+      const prev=isNow?(prevTo||pm.spend*today/new Date(YEAR,m,0).getDate()):pm.spend, diff=prev-mo.spend;
+      if(diff>5) out.push({ic:'🎉',k:'win',t:`You've spent <b>${F(diff)} less</b> than ${MONTHS[(m+11)%12]} ${isNow?'at this point':'in total'}. That's a win.`}); }
+    if(mo.sav>0&&pm.sav>0&&mo.sav>pm.sav) out.push({ic:'🐷',k:'win',t:`You've saved <b>${F(mo.sav-pm.sav)} more</b> than last month. Keep going.`}); }
+  if(bills.length&&!unpaid) out.push({ic:'✅',k:'win',t:`Every bill this month is paid. That's one less thing to think about.`});
+  // 7. subscriptions
+  const subs=list('tpl-subs','rows',0).filter(r=>r&&r.name); if(subs.length){ const mon=subs.reduce((a,r)=>a+(r.freq==='y'?num(r.amt)/12:num(r.amt)),0), keep=subs.filter(r=>!r.keep).length;
+    out.push({ic:'🔁',k:'tip',t:`You pay <b>${F(mon)} a month</b> (${F(mon*12)} a year) for ${subs.length} subscription${subs.length===1?'':'s'}. Still using them all? <a href="#tpl-subs">Check them ›</a>`}); }
+  return out;
+}
+function moneyWrap(m){ // 8. month wrap-up: last month, shown in the first week of a month
+  const T=curDay(); if(mIdx(T)!==m+1&&!(m===mIdx(T)-1)) return ''; if(T.getDate()>7) return '';
+  const mo=money(m); if(!(mo.inc||mo.spend||mo.bills)) return ''; const c=set().cur, F=v=>fmtMoney(v,c).replace(/\.00$/,''), d=doc('money'+(m+1));
+  const sp=[...(Array.isArray(d.spend)?d.spend:[])]; dayDocsIn(YEAR,m).forEach(([dd,o])=>(Array.isArray(o.spend)?o.spend:[]).forEach(r=>sp.push(r)));
+  const by={}; sp.forEach(r=>{ if(r&&(r.what||r.t)&&num(r.amt)){ const k=String(r.what||r.t).trim().toLowerCase(); by[k]=(by[k]||0)+num(r.amt); } }); const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  const tip=mo.left<0?'Next month, try setting aside your savings on payday so it doesn\'t get spent.':mo.sav<mo.inc*0.05?'Try moving a little into savings as soon as you get paid next month.':'You did brilliantly. Could you push your savings up a little next month?';
+  return `<div class="mwrap"><div class="mwh"><span>📬</span><div><b>Your ${MONTHS[(m+12)%12]} wrap-up</b><small>How last month went, in one look</small></div></div><div class="mwg"><div><span>Came in</span><b>${F(mo.inc)}</b></div><div><span>Went out</span><b>${F(mo.bills+mo.debt+mo.spend)}</b></div><div><span>Saved</span><b>${F(mo.sav)}</b></div><div><span>Left over</span><b style="${mo.left<0?'color:var(--warn)':''}">${F(mo.left)}</b></div></div>${top?`<p>Biggest spend: <b>${esc(top[0][0].toUpperCase()+top[0].slice(1))}</b> (${F(top[1])})</p>`:''}<p class="mwtip">💡 ${tip}</p></div>`; }
+function talkCard(m,where){ const l=moneyTalk(m); if(!l.length) return ''; const i=((+UI['talk:'+where]||0)%l.length+l.length)%l.length, x=l[i];
+  return `<div class="talk k-${x.k}" data-where="${where}"><span class="tki">${x.ic}</span><p>${x.t}</p>${l.length>1?`<div class="tkn"><button data-ui="talk:${where}|${i-1}" aria-label="Previous">‹</button><span>${i+1}/${l.length}</span><button data-ui="talk:${where}|${i+1}" aria-label="Next">›</button></div>`:''}</div>`; }
+
 function moneyTiles(m){ const x=money(m); return `<div class="tile"><span>Money in</span><b>${fmtMoney(x.inc,x.c)}</b></div><div class="tile"><span>${x.debt?'Bills and debt':'Bills'}</span><b>${fmtMoney(x.bills+x.debt,x.c)}</b></div><div class="tile"><span>Spending</span><b>${fmtMoney(x.spend,x.c)}</b></div><div class="tile ${x.left<0?'neg':''}"><span>Left after saving ${fmtMoney(x.sav,x.c)}</span><b>${fmtMoney(x.left,x.c)}</b></div>`; }
 function vMoney(m){
   const k='money'+(m+1);
-  const head=`<div class="ph"><h1>${MONTHS[m]} budget</h1><span class="sub">Income, bills, spending and savings</span>${nav(m>-1?'money-'+m:'',m<11?'money-'+(m+2):'',micons(m,'money'))}<a class="pill" href="#budget-year" style="margin-left:6px">${YEAR} overview</a></div><div class="tiles" id="mtiles">${moneyTiles(m)}</div><div class="mgoal"><span class="mgl">Financial goal this month</span>${inp(k,'goal','Pay off the credit card, save £200 for Christmas...')}</div>`;
+  const head=`<div class="ph"><h1>${MONTHS[m]} budget</h1><span class="sub">Income, bills, spending and savings</span>${nav(m>-1?'money-'+m:'',m<11?'money-'+(m+2):'',micons(m,'money'))}<a class="pill" href="#budget-year" style="margin-left:6px">${YEAR} overview</a></div><div class="tiles" id="mtiles">${moneyTiles(m)}</div>${moneyWrap(m-1)}${talkCard(m,'money')}<label class="paydayin">Payday <select data-k="settings" data-f="payday" data-rr aria-label="Payday">${['',...Array.from({length:31},(_,i)=>i+1)].map(v=>`<option value="${v}" ${String(set().payday||'')===String(v)?'selected':''}>${v?(v+(['th','st','nd','rd'][(v%10<4&&(v<11||v>13))?v%10:0])+' of the month'):'End of month'}</option>`).join('')}</select></label><div class="mgoal"><span class="mgl">Financial goal this month</span>${inp(k,'goal','Pay off the credit card, save £200 for Christmas...')}</div>`;
   const c1=`<div class="col"><div class="blk grow minc"><p class="lbl">Income</p>${tbl(k,'inc',['Source','Expected','Amount'],[['src'],['exp','num'],['amt','num']],3)}</div><div class="blk grow msave"><p class="lbl">Savings and sinking funds</p>${tbl(k,'save',['Saving for','Amount'],[['goal'],['amt','num']],4)}</div></div>`;
   const c2=`<div class="col"><div class="blk grow mbills"><p class="lbl">Bills</p>${tbl(k,'bills',['Bill','Due','Amount','Paid'],[['name'],['due','date'],['amt','num'],['paid','chk']],8)}</div><div class="blk mdebt"><p class="lbl">Debt payments</p>${tbl(k,'debt',['Debt','Paid this month','Left to pay'],[['name'],['amt','num'],['left','num']],3)}</div></div>`;
   const c3=`<div class="col"><div class="blk grow mspend"><p class="lbl">Spending</p>${(()=>{ const ds=daySpend(YEAR,m); return ds?`<a class="d2from" href="#day-${key(curDay().getMonth()===m&&curDay().getFullYear()===YEAR?curDay():mk(YEAR,m,1))}">${fmtMoney(ds,set().cur)} logged on your daily pages, included in your total ›</a>`:''; })()}${tbl(k,'spend',['Date','What','Amount'],[['date','date'],['what'],['amt','num']],8)}</div><div class="blk mnotes"><p class="lbl">Notes</p>${area(k,'notes','','box white')}</div></div>`;
@@ -2991,7 +3042,7 @@ function vDash(){
   // budget donut
   const mo=money(m), cs=getComputedStyle(document.documentElement), L=cs.getPropertyValue('--line').trim()||'#50b694';
   const parts=[{n:'Bills',v:mo.bills,c:L},{n:'Spent',v:mo.spend,c:'#e2a36b'},{n:'Saved',v:mo.sav,c:'#8fb3e0'},{n:'Left',v:Math.max(0,mo.left),c:'color-mix(in srgb,var(--line) 18%,var(--paper))'}];
-  const budget= s.addons.money ? `<div class="card" style="grid-column:3;grid-row:2"><h2>Budget · ${MONTHS[m]} <a class="more" href="#money-${m+1}">Budget ›</a></h2>${mo.inc||mo.bills||mo.spend?`<div class="bud"><div class="donut">${donut(parts)}<div class="dc"><b style="${mo.left<0?'color:var(--warn)':''}">${fmtMoney(mo.left,mo.c).replace(/\.00$/,'')}</b><span>left</span></div></div><div class="leg">${parts.slice(0,3).map(p=>`<div><i style="background:${p.c}"></i>${p.n}<b>${fmtMoney(p.v,mo.c).replace(/\.00$/,'')}</b></div>`).join('')}<div class="inc">Income<b>${fmtMoney(mo.inc,mo.c).replace(/\.00$/,'')}</b></div></div></div>`:`<p class="empty">Add your income, bills and spending on the <a href="#money-${m+1}">budget page</a> to see where your money is going.</p>`}</div>` : '';
+  const budget= s.addons.money ? `<div class="card" style="grid-column:3;grid-row:2"><h2>Budget · ${MONTHS[m]} <a class="more" href="#money-${m+1}">Budget ›</a></h2>${talkCard(m,'dash')}${mo.inc||mo.bills||mo.spend?`<div class="bud"><div class="donut">${donut(parts)}<div class="dc"><b style="${mo.left<0?'color:var(--warn)':''}">${fmtMoney(mo.left,mo.c).replace(/\.00$/,'')}</b><span>left</span></div></div><div class="leg">${parts.slice(0,3).map(p=>`<div><i style="background:${p.c}"></i>${p.n}<b>${fmtMoney(p.v,mo.c).replace(/\.00$/,'')}</b></div>`).join('')}<div class="inc">Income<b>${fmtMoney(mo.inc,mo.c).replace(/\.00$/,'')}</b></div></div></div>`:`<p class="empty">Add your income, bills and spending on the <a href="#money-${m+1}">budget page</a> to see where your money is going.</p>`}</div>` : '';
   const vsrc=[...list('stickers','list',0).filter(x=>x&&x.s==='img'&&x.src&&x.pg==='#vision-'+(m+1)).map(x=>x.src),...[0,1,2,3,4,5].map(i=>getPath(doc(`vb-m${m+1}-${i}`),'src')).filter(Boolean)], vimgs=[0,1,2,3,4].map(i=>vsrc[i]), anyV=vsrc.length>0;
   const vprev=vbPreview('#vision-'+(m+1),false,stMob()?{}:{lay:'m'}), vnotes=String(getPath(doc('m'+(m+1)),'vnotes')||'').trim();
   const collage=vprev?`<div class="card vcard2" style="grid-column:4;grid-row:1 / span 2"><h2>${MONTHS[m]} vision <a class="more" href="#vision-${m+1}">Open board ›</a></h2><a class="vbwrap" href="#vision-${m+1}" aria-label="Open my ${MONTHS[m]} vision board">${vprev}</a></div>`:anyV?`<div class="collage" style="grid-column:4;grid-row:1 / span 2">${vimgs.map(src=>src?`<a href="#vision-${m+1}" style="background-image:url(${src})${cfit(src)}" aria-label="${MONTHS[m]} vision board"></a>`:`<a href="#vision-${m+1}">+ Add a photo</a>`).join('')}<a class="tag" href="#vision-${m+1}">${MONTHS[m]} vision</a></div>`:`<a class="vcard" href="#vision-${m+1}" style="grid-column:4;grid-row:1 / span 2" aria-label="${MONTHS[m]} vision board">${VART}<span class="vlab">${MONTHS[m]} vision board</span><span class="vgo">Open my board ›</span></a>`;
