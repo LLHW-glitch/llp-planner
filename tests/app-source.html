@@ -2337,13 +2337,7 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 .mwrap p{margin:2px 0;font-size:13.5px}.mwtip{color:#4a3f44}
 @media (max-width:739px){.mwg{grid-template-columns:1fr 1fr}.talk p{font-size:13.5px}}
 
-/* v160: yearly pages */
-.yrnav{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;flex-grow:0;flex-shrink:0;height:auto!important;min-height:0;align-items:center;align-content:flex-start}
-.yrnav a{align-self:center}
-.yrnav a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--paper);white-space:nowrap}
-.yrnav a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.yrnav a.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.banner .yrnav{margin-top:8px;flex-wrap:nowrap;overflow-x:auto}.banner .yrnav svg{display:none}
+/* v160/161: yearly pages */
 .ysp{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
 .ysp table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:860px}
 .ysp th{position:sticky;top:0;z-index:2;background:var(--fill);font-size:12px;font-weight:700;padding:6px 2px;border-bottom:1px solid var(--line)}
@@ -2364,15 +2358,47 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 .ysp td .yc:hover{background:color-mix(in srgb,var(--line) 14%,transparent)}
 .yleg2{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted);margin:0 0 8px;flex:none}
 .yleg2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
-.ydg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
-.ydg .blk{min-height:150px}
-.ydg .lbl a{text-decoration:none;color:inherit}
-.ydg .ydauto{margin-top:6px;display:grid;gap:3px}
-.ydg .ydauto a{display:flex;gap:6px;font-size:12px;text-decoration:none;color:var(--ink)}
-.ydg .ydauto a b{flex:none;min-width:44px;font-weight:600;color:var(--muted)}
-@media (max-width:1180px){.ydg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:980px){.ydg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:739px){.ydg{grid-template-columns:minmax(0,1fr)}.yrnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.ysp td{height:26px}}
+.yicons a svg{opacity:.78}.yicons a.on svg{opacity:1}
+.banner .yicons{margin-right:6px}
+.lbllink{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}.lbllink:hover{color:var(--ink)}
+.mini td.imp a{position:relative}.mini td.imp a::after{content:'';position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#e07a95}
+.ydwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,3fr);gap:16px;overflow:auto}
+.ydside{display:flex;flex-direction:column;gap:14px;min-height:0}
+.ydadd,.ydup{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--paper)}
+.ydup{flex:1;min-height:0;overflow:auto}
+.ydh{font-family:var(--display);font-size:21px;margin:0 0 10px}
+.ydrow1{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px}
+.ydq{border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;background:var(--paper);min-width:0}
+.ydtys{display:flex;gap:4px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ydtys button[data-ydty]{width:32px;height:32px;border-radius:9px;border:1px solid transparent;background:var(--fill);display:grid;place-items:center;cursor:pointer;padding:0}
+.ydtys button[data-ydty].on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--paper))}
+.ydtys svg,.ydic svg,.ydu small svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ydtys .pill{margin-left:auto;padding:6px 16px}
+.ydnote{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.ydu{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:7px 4px;border-bottom:1px dashed color-mix(in srgb,var(--line) 50%,transparent)}
+.ydu:last-child{border-bottom:0}
+.ydtile{flex:none;width:48px;height:52px;border-radius:12px;background:var(--mc);border:1.5px solid var(--me);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ydtile b{font-family:var(--display);font-size:22px;font-weight:400}.ydtile i{font-style:normal;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:3px;color:color-mix(in srgb,var(--me) 70%,var(--ink))}
+.yduw{min-width:0;display:flex;flex-direction:column;gap:3px}.yduw b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yduw small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11.5px}.ydu small svg{width:13px;height:13px}
+.ydempty{color:var(--muted);font-size:12.5px;margin:4px 2px}
+.ydgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:start}
+.ydm{border-radius:16px;border:1.5px solid var(--me);background:var(--paper);overflow:hidden;min-height:128px;display:flex;flex-direction:column}
+.ydm header{display:flex;align-items:center;gap:8px;background:var(--mc);padding:8px 10px 8px 14px}
+.ydm header a{font-family:var(--display);font-size:19px;text-decoration:none;color:var(--ink)}
+.ydm header span{font-size:11px;font-weight:700;background:var(--paper);border-radius:99px;padding:1px 7px;color:color-mix(in srgb,var(--me) 70%,var(--ink))}
+.ydplus{margin-left:auto;width:26px;height:26px;border-radius:50%;border:0;background:var(--paper);font-size:17px;line-height:1;cursor:pointer;color:var(--ink)}
+.ydl{padding:6px 8px 8px;display:flex;flex-direction:column;gap:2px}
+.ydr{display:flex;align-items:center;gap:6px;min-height:30px;text-decoration:none;color:var(--ink)}
+.ydr .ydday{flex:none;width:52px;border:0;border-radius:8px;background:color-mix(in srgb,var(--mc) 70%,var(--paper));font:inherit;font-size:11.5px;font-weight:700;text-align:center;padding:4px 2px;color:color-mix(in srgb,var(--me) 60%,var(--ink))}
+.ydr .ydic{flex:none;width:24px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center;color:color-mix(in srgb,var(--me) 75%,var(--ink));cursor:pointer}
+.ydr .ydt{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:13px;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ydr .del{opacity:0}.ydr:hover .del,.ydr:focus-within .del{opacity:1}
+.ydr.auto .ydt{color:var(--muted)}
+@media (max-width:1180px){.ydgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.ydwrap{grid-template-columns:minmax(0,1fr)}.ydgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ydup{max-height:none}}
+@media (max-width:760px){.ph .nav:has(.yicons){flex-wrap:wrap;justify-content:flex-end;row-gap:6px;max-width:100%}.ph .nav:has(.yicons) .yrpill{font-size:11.5px}}
+@media (max-width:739px){.ydgrid{grid-template-columns:minmax(0,1fr)}.ysp td{height:26px}.ydr .del{opacity:1}}
 </style>
 
 <div class="app">
@@ -2584,7 +2610,7 @@ function miniCal(m){
   let h=`<table class="mini"><caption><a href="#month-${m+1}">${MONTHS[m]}</a></caption><tr><th></th>${hd.map(x=>`<th>${x}</th>`).join('')}</tr>`;
   monthWeeks(m).forEach(w=>{
     h+=`<tr><td class="w"><a href="#week-${key(w)}" aria-label="Week ${weekNo(w)}">W${weekNo(w)}</a></td>`;
-    for(let i=0;i<7;i++){ const d=add(w,i); const cls=[d.getMonth()!==(m+12)%12?'o':'', hasDay(d)?'has':'', sameDay(d,t)?'today':''].join(' ');
+    for(let i=0;i<7;i++){ const d=add(w,i); const cls=[d.getMonth()!==(m+12)%12?'o':'', hasDay(d)?'has':'', sameDay(d,t)?'today':'', d.getMonth()===(m+12)%12&&(monthEntries(m)[key(d)]||[]).some(e=>e.y==='date')?'imp':''].join(' ');
       h+=`<td class="${cls}"><a href="#day-${key(d)}" aria-label="${fmtLong(d)}">${d.getDate()}</a></td>`; }
     h+='</tr>';
   });
@@ -2608,7 +2634,7 @@ function micons(m,on){
 }
 /* ---------- planner views ---------- */
 function vYear(){
-  const head=`<div class="ph"><h1>2027 at a glance</h1><span class="sub">Tap a month, week number or day to open it</span><div class="nav"><a class="pill yrpill" href="#quarter-0">Q4 '26</a><a class="pill solid yrpill" href="#month-0">December 2026 ›</a></div>${yrNav('year')}</div>`;
+  const head=`<div class="ph"><h1>2027 at a glance</h1><span class="sub">Tap a month, week number or day to open it</span><div class="nav">${yrNav('year')}<a class="pill yrpill" href="#quarter-0">Q4 '26</a><a class="pill solid yrpill" href="#month-0">December 2026 ›</a></div></div>`;
   const left=`<div class="yeargrid">${MONTHS.map((_,m)=>`<div>${miniCal(m)}</div>`).join('')}</div>`;
   const right=`<div class="col"><div class="blk grow scroll"><p class="lbl">My 2027 goals</p>${gProg('year','goals')}${checklist('year','goals',{min:6,ph:'A goal for this year',round:true})}</div>
     <div class="blk"><p class="lbl">Word for the year</p>${inp('year','word','One word to guide your year')}</div>
@@ -2693,7 +2719,7 @@ function vMonth(m){
   const side=`<div class="col"><div class="blk"><p class="lbl">This month's focus</p>${area(k,'focus','What is this month about?')}</div>
     <div class="blk"><p class="lbl">Top priorities</p>${checklist(k,'pri',{min:3,numbered:true,fixed:true})}</div>
     <div class="blk"><p class="lbl">Goals this month</p>${gProg(k,'goals')}${checklist(k,'goals',{min:3,round:true,ph:'A goal for this month'})}</div>
-    <div class="blk grow scroll"><p class="lbl">Important dates</p>${dateList(k)}</div>
+    <div class="blk grow scroll"><p class="lbl">Important dates <a class="lbllink" href="#year-dates" title="All ${YEAR} important dates">All ${YEAR} ›</a></p>${dateList(k)}</div>
     <div class="blk grow"><p class="lbl">Notes</p>${area(k,'notes','','box white fill')}</div></div>`;
   return page(head,'minmax(0,2.7fr) minmax(0,1fr)', cal+side);
 }
@@ -3104,15 +3130,15 @@ function vMoneyYear(){
   let bp=0,bt=0; MONTHS.forEach((_,i)=>{ const d=doc('money'+(i+1)); (Array.isArray(d.bills)?d.bills:[]).forEach(r=>{ if(r&&r.name){ bt++; if(r.paid) bp++; } }); });
   const dcard=(t,parts,mid,sub)=>`<div class="blk ydc"><p class="lbl">${t}</p><div class="ydw"><div class="donut">${donut(parts,170)}<div class="dc"><b>${mid}</b><span>${sub}</span></div></div><div class="leg">${parts.map(p=>`<div><i style="background:${p.c}"></i>${esc(p.n)}<b>${F(p.v)}</b></div>`).join('')||'<p class="empty">Nothing yet</p>'}</div></div></div>`;
   const rows=ms.map((x,i)=>{ const out=x.bills+x.debt+x.spend; return `<a class="ymr" href="#money-${i+1}"><b>${MONTHS[i]}</b><span>${F(x.inc)}</span><span>${F(out)}</span><span>${F(x.sav)}</span><span class="${x.left<0?'neg':''}">${F(x.left)}</span><i><em style="width:${x.inc?Math.min(100,out/x.inc*100):0}%"></em></i></a>`; }).join('');
-  const head=`<div class="ph"><h1>${YEAR} budget</h1><span class="sub">Every month adds up here on its own</span><div class="nav"><a class="pill" href="#money-${(curDay().getFullYear()===YEAR?curDay().getMonth():0)+1}">This month's budget</a></div>${yrNav('budget-year')}</div>`;
+  const head=`<div class="ph"><h1>${YEAR} budget</h1><span class="sub">Every month adds up here on its own</span><div class="nav">${yrNav('budget-year')}<a class="pill" href="#money-${(curDay().getFullYear()===YEAR?curDay().getMonth():0)+1}">This month's budget</a></div></div>`;
   return head+`<div class="scroll" style="flex:1;min-height:0"><div class="yks">${tiles}</div><div class="tgrid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);flex:none"><div class="col"><div class="blk"><p class="lbl">Month by month <span class="hint">tap a month to open it</span></p>${chart}</div><div class="blk"><p class="lbl">Every month</p><div class="ymh"><b></b><span>In</span><span>Out</span><span>Saved</span><span>Left</span><i>Spent of income</i></div>${rows}</div></div><div class="col">${dcard('Where your money went',where,F(left),'left over')}${dcard('Saved this year',gp,F(sav),'saved')}<div class="blk ydc"><p class="lbl">Bills paid</p><div class="ydw">${ring(bt?bp/bt:0,bp+'/'+bt,'paid',130)}<p class="note">${bt?(bt-bp?`${bt-bp} still to pay`:'Every bill paid. Nice.'):'Add bills on your monthly budget pages'}</p></div></div></div></div></div>`;
 }
 
 /* ---------- v160: yearly pages, all linked ---------- */
-const YRP=[['year','At a glance','<rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9h17M8 3v3M16 3v3"/>'],['year-spread','Year spread','<path d="M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M14 4v16"/>'],['year-dates','Important dates','<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/>'],['budget-year','Finances','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>'],['vision','Vision board','<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/>'],['tpl-newyear','Year reset','<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/>']];
-const yrNav=on=>`<div class="yrnav">${YRP.map(([h,n,ic])=>`<a href="#${h}" class="${h===on?'on':''}"><svg viewBox="0 0 24 24">${ic}</svg>${n}</a>`).join('')}</div>`;
+const YRP=[['year','2027 at a glance','<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 3v3M16 3v3"/><rect x="6.5" y="11.5" width="4" height="3" rx=".8"/><rect x="13.5" y="11.5" width="4" height="3" rx=".8"/><rect x="6.5" y="16" width="4" height="2" rx=".8"/>'],['year-spread','Year spread: every day of 2027','<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 8.5h17M9 3.5v17M14.5 3.5v17M3.5 13h17M3.5 17h17"/>'],['year-dates','Important dates','<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 18s-3.3-1.9-3.3-4.2a1.7 1.7 0 0 1 3.3-.6 1.7 1.7 0 0 1 3.3.6c0 2.3-3.3 4.2-3.3 4.2z"/>'],['budget-year','2027 finances',MIC.money],['vision','2027 vision board',MIC.moon],['tpl-newyear','Goodbye 2026, hello 2027: your reset','<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/>']];
+const yrNav=on=>`<span class="micons yicons">${YRP.map(([h,n,ic])=>`<a href="#${h}" class="${h===on?'on':''}" title="${n}" aria-label="${n}"><svg viewBox="0 0 24 24">${ic}</svg></a>`).join('')}</span>`;
 function vYearSpread(){
-  const head=`<div class="ph"><h1>${YEAR} year spread</h1><span class="sub">Jot straight into any day. Tap the day letter to open that day. Dots show what's already planned</span>${yrNav('year-spread')}</div>`;
+  const head=`<div class="ph"><h1>${YEAR} year spread</h1><span class="sub">Jot straight into any day</span><div class="nav">${yrNav('year-spread')}</div></div>`;
   const sp=doc('yspread'), t=today(), rb=document.documentElement.dataset.tone==='rainbow', PRI=['date','bill','goal','rem','plan','content','workout','recur','task'];
   const leg=ETYPES.filter(([y])=>y!=='recur').map(([y,n,c])=>`<span><i class="y-${y}" style="--c:${y==='task'?'var(--line)':c}"></i>${n}</span>`).join('');
   let tb=`<table><tr><th class="dn"></th>${MS.map((n,i)=>`<th${rb?` style="background:${RAINBOW[i][0]}"`:''}><a href="#month-${i+1}">${n}</a></th>`).join('')}</tr>`;
@@ -3125,14 +3151,32 @@ function vYearSpread(){
   tb+='</table>';
   return head+`<div class="yleg2">${leg}</div><div class="ysp">${tb}</div>`;
 }
+const YDT=[['bday','Birthday','<path d="M4.5 20.5h15v-7a2 2 0 0 0-2-2h-11a2 2 0 0 0-2 2z"/><path d="M4.5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 11.5V8M12 5.2c.8-.8.8-1.7 0-2.7-.8 1-.8 1.9 0 2.7z"/>'],['anniv','Anniversary','<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>'],['hol','Holiday','<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'],['appt','Appointment','<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>'],['party','Celebration','<path d="M4 20l4.5-12 7.5 7.5z"/><path d="M14 4.5c0 1.5 1 2 2 2M19.5 9c-1.5 0-2 1-2 2M16.5 3.5h.01M20.5 6.5h.01M20 13h.01" stroke-width="2"/>'],['other','Other','<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>']];
+let YDTY='bday';
+const ydIc=ty=>`<svg viewBox="0 0 24 24">${(YDT.find(x=>x[0]===ty)||YDT[5])[2]}</svg>`;
 function vYearDates(){
-  const head=`<div class="ph"><h1>${YEAR} important dates</h1><span class="sub">Add them here or on any month page. They show up in both places and on your calendars</span>${yrNav('year-dates')}</div>`;
-  const auto=tplDates();
-  const cards=MONTHS.map((n,m)=>{ const k='m'+(m+1), cal=key(mk(YEAR,m,1)), cnt=list(k,'dates',0).filter(x=>x&&x.t).length;
-    const extra=auto.filter(x=>x.d.getFullYear()===YEAR&&x.d.getMonth()===m).sort((a,b)=>a.d-b.d);
-    return `<div class="blk"><p class="lbl"><a href="#month-${m+1}">${n}</a>${cnt?` <span class="hint">${cnt}</span>`:''}</p>${dateList(k).replace(/data-date readonly/g,`data-date data-cal="${cal}" readonly`)}${extra.length?`<div class="ydauto">${extra.map(x=>`<a href="${x.href}"><b>${x.d.getDate()} ${MS[m]}</b><span>${esc(x.t)}</span></a>`).join('')}</div>`:''}</div>`; }).join('');
-  return head+`<div class="scroll" style="flex:1;min-height:0"><div class="ydg">${cards}</div></div>`;
+  const t=today(), rb=document.documentElement.dataset.tone==='rainbow';
+  const mc=m=>rb?`--mc:${RAINBOW[(m+12)%12][0]};--me:${RAINBOW[(m+12)%12][1]}`:'--mc:var(--light);--me:var(--line)';
+  const all=[];
+  for(let m=-1;m<12;m++){ const k='m'+(m+1); (Array.isArray((docs[k]||{}).dates)?docs[k].dates:[]).forEach((x,i)=>{ if(x&&x.t&&String(x.t).trim()){ const d=pmd(x.d,m); all.push({d,t:x.t,ty:x.ty||'other',k,i,m}); } }); }
+  const auto=tplDates().filter(x=>x.d>=mk(YEAR-1,11,1)&&x.d<mk(YEAR+1,0,1)).map(x=>({d:x.d,t:x.t,ty:/birth/i.test(x.src+x.t)?'bday':/anniv/i.test(x.t)?'anniv':'other',href:x.href,src:x.src,m:x.d.getFullYear()<YEAR?-1:x.d.getMonth()}));
+  const up=[...all,...auto].filter(x=>x.d&&x.d>=mk(t.getFullYear(),t.getMonth(),t.getDate())).sort((a,b)=>a.d-b.d).slice(0,7);
+  const when=d=>{ const n=Math.round((mk(d.getFullYear(),d.getMonth(),d.getDate())-mk(t.getFullYear(),t.getMonth(),t.getDate()))/864e5); return n===0?'Today':n===1?'Tomorrow':n<7?`In ${n} days`:n<60?`In ${Math.round(n/7)} week${Math.round(n/7)>1?'s':''}`:`In ${Math.round(n/30.4)} months`; };
+  const head=`<div class="ph"><h1>${YEAR} important dates</h1><span class="sub">Birthdays, anniversaries and days you can't forget</span><div class="nav">${yrNav('year-dates')}</div></div>`;
+  const addBox=`<div class="ydadd"><p class="ydh">Add a date</p><div class="ydrow1"><input id="ydq-d" class="ydq" placeholder="Date" aria-label="Date" data-date data-cal="${key(mk(YEAR,0,1))}" readonly><input id="ydq-t" class="ydq" placeholder="What's happening?" aria-label="What's happening"></div><div class="ydtys">${YDT.map(([id,n])=>`<button class="${id===YDTY?'on':''}" data-ydty="${id}" title="${n}" aria-label="${n}">${ydIc(id)}</button>`).join('')}<button class="pill solid" data-ydadd>Add</button></div><p class="ydnote">It goes straight onto that month's calendar too.</p></div>`;
+  const upBox=`<div class="ydup"><p class="ydh">Coming up</p>${up.length?up.map(x=>`<a class="ydu" href="${x.href||'#day-'+key(x.d)}" style="${mc(x.m)}"><span class="ydtile"><b>${x.d.getDate()}</b><i>${MS[x.d.getMonth()]}</i></span><span class="yduw"><b>${esc(x.t)}</b><small>${ydIc(x.ty)}${when(x.d)}${x.src?' · '+esc(x.src):''}</small></span></a>`).join(''):`<p class="ydempty">Add birthdays, anniversaries and holidays and they'll count down here.</p>`}</div>`;
+  const cards=MONTHS.map((n,m)=>{ const k='m'+(m+1), rows=list(k,'dates',0).map((x,i)=>({x,i,d:pmd((x||{}).d,m)})).filter(r=>r.x&&(r.x.t||r.x.d)).sort((a,b)=>(a.d?a.d:9e15)-(b.d?b.d:9e15));
+    const au=auto.filter(x=>x.m===m), cnt=rows.filter(r=>r.x.t).length+au.length, nx=ty=>YDT[(YDT.findIndex(y=>y[0]===(ty||'other'))+1)%YDT.length][0];
+    return `<div class="ydm" style="${mc(m)}"><header><a href="#month-${m+1}">${n}</a>${cnt?`<span>${cnt}</span>`:''}<button class="ydplus" data-add="${k}|dates" aria-label="Add a date in ${n}" title="Add a date">+</button></header><div class="ydl">${rows.map(({x,i})=>`<div class="ydr"><input class="ydday" data-k="${k}" data-f="dates.${i}.d" value="${esc(x.d)}" placeholder="Date" aria-label="Date" data-date data-cal="${key(mk(YEAR,m,1))}" readonly><button class="ydic" data-set="${k}|dates.${i}.ty|${nx(x.ty)}" title="${(YDT.find(y=>y[0]===(x.ty||'other'))||YDT[5])[1]}: tap to change">${ydIc(x.ty)}</button>${inp(k,`dates.${i}.t`,'What is happening','ydt')}<button class="del" data-del="${k}|dates|${i}" aria-label="Remove">×</button></div>`).join('')}${au.map(x=>`<a class="ydr auto" href="${x.href}"><span class="ydday">${MS[m]} ${x.d.getDate()}</span><span class="ydic">${ydIc(x.ty)}</span><span class="ydt">${esc(x.t)}</span></a>`).join('')}${cnt?'':`<p class="ydempty">Nothing yet</p>`}</div></div>`; }).join('');
+  return head+`<div class="ydwrap"><div class="ydside">${addBox}${upBox}</div><div class="ydgrid">${cards}</div></div>`;
 }
+document.addEventListener('click',e=>{ if(!e.target.closest) return; const ty=e.target.closest('[data-ydty]'); if(ty){ YDTY=ty.dataset.ydty; ty.parentElement.querySelectorAll('[data-ydty]').forEach(b=>b.classList.toggle('on',b===ty)); return; }
+  if(e.target.closest('[data-ydadd]')) ydAdd(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='ydq-t'){ e.preventDefault(); ydAdd(); } });
+function ydAdd(){ const di=document.getElementById('ydq-d'), ti=document.getElementById('ydq-t'); if(!di||!ti) return; const p=parseMD(di.value), tx=ti.value.trim();
+  if(!p){ di.click(); return; } if(!tx){ ti.focus(); return; }
+  const m=p.getFullYear()<YEAR?-1:p.getMonth(), k='m'+(m+1), b=listSnap(k,'dates'), l=list(k,'dates',0), at=l.findIndex(x=>!x||(!x.t&&!x.d)), row={d:di.value,t:tx,ty:YDTY};
+  if(at>-1) l[at]=row; else l.push(row); saveList(k,'dates',b); rerender(); }
 /* ---------- book library ---------- */
 let bkPage=0, bkSel=null, bkView='spines';
 function bkTint(b){ let h=0; for(const ch of String(b.id)) h=(h*31+ch.charCodeAt(0))>>>0; const RB=['#fde0e9','#ffe5d2','#fdf0c8','#dcf3e8','#dcebfb','#ebe3fa']; return document.documentElement.dataset.tone==='rainbow'?`background:${RB[h%6]}`:`background:color-mix(in srgb,var(--line) ${18+h%4*10}%,#fff)`; }
@@ -3262,7 +3306,7 @@ function vtile(k){ const src=getPath(doc(k),'src');
   return `<div class="vtile${src?' has':''}"><label class="vimg">${src?`<img src="${src}" alt="">`:'<span>+ Add a photo</span>'}<input type="file" accept="image/*" data-vimg="${k}" hidden></label>${src?`<button class="vdel" data-vdel="${k}">Remove</button>`:''}<input class="vcap" data-k="${k}" data-f="cap" value="${esc(getPath(doc(k),'cap'))}" placeholder="Caption or affirmation" aria-label="Caption"></div>`; }
 function vboard(k){ const pg='#'+k, has=list('stickers','list',0).some(x=>x&&x.pg===pg); return `<div class="vboard${has?' has':''}"><div class="vbempty"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.8 16.5l4.6-4.6 3.4 3.4 2.6-2.6 5.8 5.8"/></svg><b>Your board is ready</b><span>Add photos, words and stickers, then drag them wherever you like. Pinch the corner to resize.</span></div><div class="vbbar"><label class="pill solid"><input type="file" accept="image/*" multiple data-stup hidden>+ Add photos</label><button class="pill" data-openstk>Stickers and words</button></div></div>`; }
 function vVision(){
-  const head=`<div class="ph"><h1>My 2027 vision board</h1><span class="sub">Photos, words and dreams for the year ahead</span>${yrNav('vision')}</div>`;
+  const head=`<div class="ph"><h1>My 2027 vision board</h1><span class="sub">Photos, words and dreams for the year ahead</span><div class="nav">${yrNav('vision')}</div></div>`;
   const grid=vboard('vision');
   const side=`<div class="col"><div class="blk"><p class="lbl">Word for the year</p>${inp('year','word','One word to guide your year')}</div><div class="blk grow"><p class="lbl">The life I'm creating</p>${area('year','vnotes','How do you want 2027 to feel?','box fill')}</div><div class="blk"><p class="lbl">Monthly boards</p><div style="display:flex;flex-wrap:wrap;gap:6px">${MS.map((n,i)=>`<a class="pill" href="#vision-${i+1}">${n}</a>`).join('')}</div></div></div>`;
   return page(head,'minmax(0,3fr) minmax(0,1fr)', `<div class="col">${grid}</div>`+side);
@@ -4446,7 +4490,7 @@ function vSocial(k,head){ const l=list(k,'rows',12);
     const sp=v.length>1?`<svg viewBox="0 0 100 30" class="socsp"><polyline points="${v.map((x,i)=>`${i/(v.length-1)*100},${28-x/mx*26}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/></svg>`:'';
     return `<div class="soct" style="--c:${c}"><span>${n}</span><b>${last.toLocaleString()}</b><em class="${d<0?'neg':''}">${v.length>1?(d>=0?'▲ ':'▼ ')+Math.abs(d).toLocaleString()+' this month':'add a few months to see growth'}</em>${sp}</div>`; }).join('');
   return head+`<div class="col"><div class="socg">${tiles}</div><div class="tgrid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="col"><div class="blk grow">${GH('Followers each month')}${tbl(k,'rows',['Month','Instagram','TikTok','Pinterest','Email list'],[['m'],['ig','num'],['tt','num'],['pin','num'],['em','num']],12,true)}</div></div><div class="col"><div class="blk">${GH('What worked')}${checklist(k,'won',{min:5})}</div><div class="blk grow">${GH('Notes')}${area(k,'notes','','box white fill')}</div></div></div></div>`; }
-function vNewYear(k,head){ return head+`<div class="tgrid" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)"><div class="col"><div class="blk">${GH('My word for the year')}${inp(k,'word','One word','line nyword')}</div><div class="blk grow">${GH('Best bits of last year','add your favourite photos')}<div class="nyph">${[0,1,2,3,4,5].map(i=>phBox(`${k}-mem-${i}`,'+ Photo','nyp')).join('')}</div>${area(k,'best','Wins, memories, proud moments','box white')}</div></div><div class="col"><div class="blk grow">${GH('Leaving behind')}${area(k,'leave','Habits and worries I\'m done with','box white fill')}</div><div class="blk">${GH('Goals for the year')}${checklist(k,'goals',{min:5})}</div></div><div class="col"><div class="blk grow">${GH('Reset jobs')}${checklist(k,'reset',{min:10,ph:'Clear out the wardrobe'})}</div></div></div>`; }
+function vNewYear(k,head){ return head+`<div class="tgrid" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)"><div class="col"><div class="blk">${GH(`My word for ${YEAR}`)}${inp(k,'word','One word','line nyword')}</div><div class="blk grow">${GH(`Best bits of ${YEAR-1}`,'add your favourite photos')}<div class="nyph">${[0,1,2,3,4,5].map(i=>phBox(`${k}-mem-${i}`,'+ Photo','nyp')).join('')}</div>${area(k,'best','Wins, memories, proud moments','box white')}</div></div><div class="col"><div class="blk grow">${GH(`Leaving in ${YEAR-1}`)}${area(k,'leave','Habits and worries I\'m done with','box white fill')}</div><div class="blk">${GH(`Goals for ${YEAR}`)}${checklist(k,'goals',{min:5})}</div></div><div class="col"><div class="blk grow">${GH(`Reset jobs before ${YEAR}`)}${checklist(k,'reset',{min:10,ph:'Clear out the wardrobe'})}</div></div></div>`; }
 Object.assign(NEWV,{plants:vPlants,chores:vChores,emergency:vEmergency,giftbudget:vGiftBudget,grocbudget:vGroc,famchores:vReward,places:vPlaces,ideas:vIdeas,social:vSocial,newyear:vNewYear});
 /* photos on multi pages */
 ['pets','kids','hobbyproj'].forEach(id=>{ const c=GEN[id]; c.top=(k,P)=>`<div class="gtop">${phBox(itemKey(k,P,'ph'),'+ Add a photo','gtph')}</div>`; });
@@ -4456,7 +4500,7 @@ function vTpl(id, k, pg){
   const desc = ([...TPL.flatMap(x=>x[1]),...NTPL].find(x=>x[0]===id)||[])[2]||'';
   const title = pg ? `<input class="titlein" data-k="pages" data-f="list.${pg.i}.title" value="${esc(pg.title)}" aria-label="Page title" data-rr>` : `<h1>${tplName(id)}</h1>`;
   const loc = pg ? `<label class="pill">In <select data-k="pages" data-f="list.${pg.i}.loc" style="border:0;background:none;font:inherit">${LOCS.map(([v,n])=>`<option value="${v}" ${pg.loc===v?'selected':''}>${n}</option>`).join('')}</select></label><a class="pill" href="#organise">Organise pages</a><button class="pill" data-delpage="${pg.id}" style="color:var(--warn);border-color:var(--warn)">Delete page</button>` : `<button class="pill solid" data-copytpl="${id}">+ Add <span class="bnlong">a copy </span>to my planner</button><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a>`;
-  const head=`<div class="banner">${art(artFor(id))}${art(artFor(id),'ghost')}<div style="min-width:0;flex:1">${title}<p>${desc}</p>${id==='newyear'&&!pg?yrNav('tpl-newyear'):''}</div><div class="nav">${loc}<a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-${id}" target="_blank" rel="noopener">How it works</a></div></div>`;
+  const head=`<div class="banner">${art(artFor(id))}${art(artFor(id),'ghost')}<div style="min-width:0;flex:1">${id==='newyear'&&!pg?`<h1>Goodbye ${YEAR-1}, hello ${YEAR}</h1>`:title}<p>${id==='newyear'?`Look back on ${YEAR-1}, let go of what you don't need and set ${YEAR} up your way`:desc}</p></div><div class="nav">${id==='newyear'&&!pg?yrNav('tpl-newyear'):''}${loc}<a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-${id}" target="_blank" rel="noopener">How it works</a></div></div>`;
   let body='';
   if(id==='content') return head.replace('class="banner"','class="banner" style="padding:8px 18px"')+vContent(k);
   if(NTPL.some(x=>x[0]===id)) return head.replace('class="banner"','class="banner" style="padding:8px 18px"')+notebook(k,id);

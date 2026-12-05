@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 5 Dec 2026, v160
+Last updated: 5 Dec 2026, v161
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -436,3 +436,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 5 Dec 2026: "4 things" email scheduled for 5 Dec 08:30 GMT to new segment "4 things email - subscribed, never purchased" (2,797). Cost $1.34 (free limit used; resets each calendar month).
 
 - 5 Dec 2026 v160: linked yearly pages. New Year spread (#year-spread: 12 months x 31 days, type straight into any day, notes also show on month calendars, dots show what is already planned) and Important dates (#year-dates: one card per month, edits the same list as each month page, plus dates from bonus pages). A row of links (At a glance, Year spread, Important dates, Finances = #budget-year, Vision board, Year reset = tpl-newyear) sits on all six pages.
+- 5 Dec 2026 v161 (Christina: pills too text heavy, dates page boring, integrate better): yearly links are now an icon row like the month page icons (glance, spread, dates, finances, vision, reset). Important dates redesigned: quick "Add a date" box with type icons (birthday, anniversary, holiday, appointment, celebration, other) that files the date into the right month, a "Coming up" countdown list, and colour-coded month cards. Year at a glance mini calendars show a pink dot on important dates. Month page Important dates has an "All 2027 ›" link. New Year reset now reads "Goodbye 2026, hello 2027" with 2026/2027 in every heading.
