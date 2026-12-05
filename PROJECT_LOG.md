@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 5 Dec 2026, v161
+Last updated: 5 Dec 2026, v162
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -437,3 +437,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 - 5 Dec 2026 v160: linked yearly pages. New Year spread (#year-spread: 12 months x 31 days, type straight into any day, notes also show on month calendars, dots show what is already planned) and Important dates (#year-dates: one card per month, edits the same list as each month page, plus dates from bonus pages). A row of links (At a glance, Year spread, Important dates, Finances = #budget-year, Vision board, Year reset = tpl-newyear) sits on all six pages.
 - 5 Dec 2026 v161 (Christina: pills too text heavy, dates page boring, integrate better): yearly links are now an icon row like the month page icons (glance, spread, dates, finances, vision, reset). Important dates redesigned: quick "Add a date" box with type icons (birthday, anniversary, holiday, appointment, celebration, other) that files the date into the right month, a "Coming up" countdown list, and colour-coded month cards. Year at a glance mini calendars show a pink dot on important dates. Month page Important dates has an "All 2027 ›" link. New Year reset now reads "Goodbye 2026, hello 2027" with 2026/2027 in every heading.
+- 5 Dec 2026 v162: Year reset is now a yearly page (#year-reset, old #tpl-newyear link redirects there, same saved data) with the same header as the other yearly pages, and is hidden from Bonus templates. "2026 in one word" replaces "My word for 2027". Its icon is champagne glasses, and the template art is now celebration glasses instead of a Christmas tree.
