@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 6 Dec 2026, v166
+Last updated: 6 Dec 2026, v167
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -449,4 +449,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 6 Dec (v165): Sample demo: tomorrow's day page mirrors today's (focus, top 3, schedule, to dos, spending, meals) for photos.
 - Christina's open questions 6 Dec: Apple Pencil Scribble (handled v151), sticker jumping on iPad (v151 fix, waiting to hear if still happening), copy/paste a sticker (v148), copy several (v165), month click area (v165).
 - 6 Dec (v166, Christina: the guide explains pages, free up the header): explainer lines under page titles are hidden (.ph .sub without .subk), and the description under bonus template banners removed. Kept the useful ones: week dates, day date, quarter months, page x of y, habits year + Edit your habits. On iPad the page icons now sit on the same line as the title.
+- 6 Dec (v167): Stickers. Scribble: page boxes are now locked whenever a finger/Pencil is on a sticker (pen hover, touchstart, pointerdown), not only while the tray is open; unlock 0.7s after letting go (stGrab/stRelease). Jolting: moves only follow the pointer that started the drag, ignore sudden jumps (>260px between events), and re-measure the page if it scrolls mid-drag. Press and hold (or right-click) a sticker: Copy, Duplicate, Select more, Paste here, Delete. 'Select more' shows a floating bar (N selected, Copy, Delete, Done). Press and hold an empty spot on any page (not a text box) to 'Paste here'; stickers land where you pressed and keep their layout. Tray buttons still work too.
+- 6 Dec (v167): Yearly budget (#budget-year) redesigned: rainbow 'Left over in 2027' hero with spent-of-income bar, 4 stat cards with icons, month-by-month chart in a card (faded example bars + message when empty), three equal donut cards (where it went, saved, bills paid) with tidy legends, and 12 colourful month cards instead of the table.
+- 6 Dec (v167): Quarter pages on a big iPad in portrait (up to 1180px wide) use the stacked tablet layout: focus on top, goals, months, then the two review boxes side by side. Q4 '26 now gets the same layout. Finance tiles no longer overflow (no .00, ellipsis). Step placeholder 'First step'.
 
