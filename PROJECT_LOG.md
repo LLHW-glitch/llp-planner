@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 6 Dec 2026, v165
+Last updated: 6 Dec 2026, v166
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -448,4 +448,5 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 6 Dec (v165): Copy several stickers at once. 'Select several' button in the sticker tray (or Shift/Cmd-click on desktop) picks stickers; tray shows 'Copy N' and 'Delete N'; 'Paste N stickers' pastes them all on any page keeping their layout. Cmd/Ctrl+C/V and Delete work on the picked set. STCLIP is now an array.
 - 6 Dec (v165): Sample demo: tomorrow's day page mirrors today's (focus, top 3, schedule, to dos, spending, meals) for photos.
 - Christina's open questions 6 Dec: Apple Pencil Scribble (handled v151), sticker jumping on iPad (v151 fix, waiting to hear if still happening), copy/paste a sticker (v148), copy several (v165), month click area (v165).
+- 6 Dec (v166, Christina: the guide explains pages, free up the header): explainer lines under page titles are hidden (.ph .sub without .subk), and the description under bonus template banners removed. Kept the useful ones: week dates, day date, quarter months, page x of y, habits year + Edit your habits. On iPad the page icons now sit on the same line as the title.
 

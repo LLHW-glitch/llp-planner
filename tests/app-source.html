@@ -2420,6 +2420,9 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 .stk.msel{outline:2.5px dashed var(--accent)!important;outline-offset:4px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .sthead .pill.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .sthead{flex-wrap:wrap;gap:6px}
+
+/* v166: no explainer lines under page titles (the guide covers it) */
+.ph .sub:not(.subk){display:none}
 </style>
 
 <div class="app">
@@ -2682,7 +2685,7 @@ function vQ0(){
 function vQuarter(q){
   if(q===0) return vQ0();
   const k='q'+q, ms=[0,1,2].map(i=>(q-1)*3+i), g=list(k,'goals',3);
-  const head=`<div class="ph"><h1>Quarter ${q}</h1><span class="sub">${MONTHS[ms[0]]} to ${MONTHS[ms[2]]}</span>${nav(q>1?'quarter-'+(q-1):'quarter-0',q<4?'quarter-'+(q+1):'')}</div>`;
+  const head=`<div class="ph"><h1>Quarter ${q}</h1><span class="sub subk">${MONTHS[ms[0]]} to ${MONTHS[ms[2]]}</span>${nav(q>1?'quarter-'+(q-1):'quarter-0',q<4?'quarter-'+(q+1):'')}</div>`;
   const left=`<div class="col"><div class="blk grow qfoc"><p class="lbl">This quarter's focus</p>${area(k,'focus','What matters most for these 12 weeks?','box fill')}</div><div class="blk grow qwin"><p class="lbl">Quarter review: what went well</p>${area(k,'wins','Wins, big and small','box white fill')}</div><div class="blk grow qchg"><p class="lbl">What I'll change next quarter</p>${area(k,'change','Keep, stop, start','box white fill')}</div></div>`;
   let right=`<div class="col"><p class="lbl qlg" style="margin:0">Quarter goals <span class="hint">The bar fills as you tick off the steps</span></p><div class="qgoals" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1.3;min-height:0">`;
   g.slice(0,3).forEach((goal,i)=>{ const steps=list(k,`goals.${i}.steps`,4); const done=steps.filter(s=>s.c&&s.t).length, tot=steps.filter(s=>s.t).length;
@@ -2750,7 +2753,7 @@ function dateList(k){
 }
 function vWeek(ws){
   const k='w'+key(ws), s=set(), last=add(ws,6), [wbtn,wpop]=remBell(k,ws,true);
-  const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('week-'+key(add(ws,-7)),'week-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a class="on" href="#week-${key(ws)}">Week list</a><a href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
+  const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub subk">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('week-'+key(add(ws,-7)),'week-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a class="on" href="#week-${key(ws)}">Week list</a><a href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
   let days=`<div class="wkdays">`;
   for(let i=0;i<7;i++){ const d=add(ws,i);
     days+=`<div class="wkday${key(d)===key(today())?' tdy':''}"${RBDAY(i)}><a class="d${d.getMonth()!==ws.getMonth()&&d.getMonth()!==last.getMonth()?' o':''}" href="#day-${key(d)}" title="Open ${fmtLong(d)}">${DAYS[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${hasDay(d)?'<i></i>':''}</a>${area(k,`days.d${i}`,'','')}${(()=>{ const it=dayItems(d).filter(x=>!x.done&&x.tag!=='Priority').map(x=>x.v); const ex=(monthEntries(mIdx(d))[key(d)]||[]).filter(e=>['bill','date','workout','goal','content','plan'].includes(e.y)).map(e=>e.t); const all=[...new Set([...ex,...it])]; return all.length?`<div class="wkbd">${all.slice(0,4).map(t=>`<a href="#day-${key(d)}" title="${esc(t)}">${esc(t)}</a>`).join('')}${all.length>4?`<a href="#day-${key(d)}">+${all.length-4}</a>`:''}</div>`:''; })()}</div>`; }
@@ -2763,7 +2766,7 @@ function vWeek(ws){
 }
 function vWSched(ws){
   const s=set(), last=add(ws,6), t=today(), [wbtn,wpop]=remBell('w'+key(ws),ws,true);
-  const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('wsched-'+key(add(ws,-7)),'wsched-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a href="#week-${key(ws)}">Week list</a><a class="on" href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
+  const head=`<div class="ph dayph"><h1>Week ${weekNo(ws)}</h1><span class="sub subk">${fmtShort(ws)} to ${fmtShort(last)}</span>${nav('wsched-'+key(add(ws,-7)),'wsched-'+key(add(ws,7)),`${wbtn}<span class="wtoggle"><a href="#week-${key(ws)}">Week list</a><a class="on" href="#wsched-${key(ws)}">Week schedule</a></span><a class="pill" href="#review-${key(ws)}">Weekly review</a>`)}${wpop}</div>`;
   const days=[0,1,2,3,4,5,6].map(i=>add(ws,i)), hours=[]; for(let h=s.from; h<s.to; h++) hours.push(h*60);
   let g=`<div class="wsg" style="grid-template-rows:auto repeat(${hours.length+3},minmax(0,1fr))"><div></div>${days.map((d,di)=>`<a class="wh${sameDay(d,t)?' today':''}"${RBDAY(di)} href="#day-${key(d)}"><span>${DAYS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b></a>`).join('')}`;
   days.forEach(d=>list('d'+key(d),'pri',3));
@@ -2794,7 +2797,7 @@ function reminders(k,base,weekly){
 }
 function vReview(ws){
   const k='w'+key(ws);
-  const head=`<div class="ph"><h1>Weekly review</h1><span class="sub">Week ${weekNo(ws)} · ${fmtShort(ws)} to ${fmtShort(add(ws,6))}</span><div class="nav"><a class="pill" href="#week-${key(ws)}">‹ Back to week</a></div></div>`;
+  const head=`<div class="ph"><h1>Weekly review</h1><span class="sub subk">Week ${weekNo(ws)} · ${fmtShort(ws)} to ${fmtShort(add(ws,6))}</span><div class="nav"><a class="pill" href="#week-${key(ws)}">‹ Back to week</a></div></div>`;
   const b=(lbl,f,cls='box fill',ph='')=>`<div class="blk grow"><p class="lbl">${lbl}</p>${area(k,f,ph,cls)}</div>`;
   const c1=`<div class="col"><div class="blk grow"><p class="lbl">Focus this week</p>${area(k,'rv.focus','What did you set out to do?','box fill')}<label class="note rvacc">${chk(k,'rv.acc')} Accomplished?</label></div>${b('How was my week?','rv.how','box white fill')}</div>`;
   const c2=`<div class="col"><div class="blk"><p class="lbl">This week's rating</p><div class="rvstars">${stars(k,'rv.rating',5)}</div></div><div class="blk"><p class="lbl">Productivity level</p><div class="seg rvseg" role="group" aria-label="Productivity">${[20,40,60,80,100].map(p=>`<button class="${+getPath(doc(k),'rv.prod')===p?'on':''}" data-set="${k}|rv.prod|${p}">${p}%</button>`).join('')}</div></div>${b('My biggest accomplishments','rv.wins')}</div>`;
@@ -2873,7 +2876,7 @@ function vJLog(){
 }
 function vJournal(d){
   const k='d'+key(d), doy=Math.round((d - mk(d.getFullYear(),0,1))/864e5);
-  const head=`<div class="ph"><h1>Journal</h1><span class="sub">${fmtLong(d)}</span>${nav('journal-'+key(add(d,-1)),'journal-'+key(add(d,1)),`<a class="pill" href="#journal">‹ All entries</a><a class="pill" href="#day-${key(d)}">Go to this day</a>`)}</div>`;
+  const head=`<div class="ph"><h1>Journal</h1><span class="sub subk">${fmtLong(d)}</span>${nav('journal-'+key(add(d,-1)),'journal-'+key(add(d,1)),`<a class="pill" href="#journal">‹ All entries</a><a class="pill" href="#day-${key(d)}">Go to this day</a>`)}</div>`;
   return page(head,'minmax(0,1fr)', `<div class="col"><p class="prompt">${esc(PROMPTS[doy%PROMPTS.length])}</p>${area(k,'journal','','lined')}</div>`);
 }
 
@@ -2895,7 +2898,7 @@ function vMeals(ws){
   const meals=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
   const recs=(doc('recipes').list||[]);
   const fd=UI.mealFrom?parse(UI.mealFrom):null, back=fd&&fd>=ws&&fd<=add(ws,6)?`<a class="pill solid" href="#day-${UI.mealFrom}">‹ Back to ${DAYS[fd.getDay()].slice(0,3)} ${fd.getDate()}</a>`:'';
-  const head=`<div class="ph"><h1>Meal planner</h1><span class="sub">${fmtShort(ws)} to ${fmtShort(add(ws,6))}</span>${nav('meals-'+key(add(ws,-7)),'meals-'+key(add(ws,7)),`${back}<a class="pill" href="#recipes">My recipes</a><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a><a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-meals" target="_blank" rel="noopener">How it works</a>`)}</div>`;
+  const head=`<div class="ph"><h1>Meal planner</h1><span class="sub subk">${fmtShort(ws)} to ${fmtShort(add(ws,6))}</span>${nav('meals-'+key(add(ws,-7)),'meals-'+key(add(ws,7)),`${back}<a class="pill" href="#recipes">My recipes</a><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a><a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-meals" target="_blank" rel="noopener">How it works</a>`)}</div>`;
   let t=`<div class="blk"><div class="mealgrid"><div class="mh"></div>${[0,1,2,3,4,5,6].map(i=>`<a class="mh" href="#day-${key(add(ws,i))}" title="Open this day">${DAYS[add(ws,i).getDay()].slice(0,3)} ${add(ws,i).getDate()}</a>`).join('')}`;
   meals.forEach(([m,name])=>{ t+=`<div class="mr">${name}</div>`;
     for(let i=0;i<7;i++){ const f=`days.d${i}.${m}`; const rid=getPath(doc(k),f+'r'); const rec=recs.find(x=>x&&x.id===rid&&x.name);
@@ -3007,7 +3010,7 @@ function habitMonth(m,hs){ /* ticks, days counted so far, per habit, for month i
 }
 function vHabits(m){
   const hs=set().habits.filter(x=>x&&x.t), M=habitMonth(m,hs), k=M.k, n=M.n;
-  const head=`<div class="ph"><h1>${MONTHS[m]} habits</h1><span class="sub">${mk(YEAR,m,1).getFullYear()} · <a href="#setup">Edit your habits</a></span>${nav(m>-1?'habits-'+m:'',m<11?'habits-'+(m+2):'')}</div>`;
+  const head=`<div class="ph"><h1>${MONTHS[m]} habits</h1><span class="sub subk">${mk(YEAR,m,1).getFullYear()} · <a href="#setup">Edit your habits</a></span>${nav(m>-1?'habits-'+m:'',m<11?'habits-'+(m+2):'')}</div>`;
   if(!hs.length) return head+`<p class="empty">Add the habits you want to track in <a href="#setup">settings</a>.</p>`;
   const today_=curDay(), tk=(hi,dd)=>getPath(doc(hbKey(dd)),`g.h${hi}.d${dd.getDate()}`)===true;
   const msg=M.future?'Your fresh start is waiting':M.pct>=80?'You\'re smashing it':M.pct>=50?'Look at you go':M.pct>=20?'Every tick counts':M.got?'Lovely start, keep going':'Tick your first habit today';
@@ -4279,7 +4282,7 @@ function vSections(n){
 function vSecPage(n,p){
   const l=secList(); if(n<1||n>l.length) return vSections(1); const x=l[n-1], k='sec'+n, pp=list(k,'pp',1); if(p<1) p=1; if(p>pp.length) p=pp.length;
   const paper=x.paper||'lined', pg=pp[p-1], f=`pp.${p-1}`;
-  const head=`<div class="ph"><h1>${esc(x.name||'Section '+n)}</h1><span class="sub">Page ${p} of ${pp.length}</span>${nav(p>1?`sec-${n}-${p-1}`:'',p<pp.length?`sec-${n}-${p+1}`:'',`<a class="pill" href="#sections-${n}">‹ All sections</a>`)}</div>`;
+  const head=`<div class="ph"><h1>${esc(x.name||'Section '+n)}</h1><span class="sub subk">Page ${p} of ${pp.length}</span>${nav(p>1?`sec-${n}-${p-1}`:'',p<pp.length?`sec-${n}-${p+1}`:'',`<a class="pill" href="#sections-${n}">‹ All sections</a>`)}</div>`;
   const tabs=`<div class="nbtools"><span class="nbidx">${pp.map((q,i)=>`<a href="#sec-${n}-${i+1}" class="${i+1===p?'on':''}">${esc(q.t||'Page '+(i+1))}</a>`).join('')}</span><button class="pill" data-secadd="${n}" style="margin-left:auto">+ Add a page</button>${pp.length>1?`<button class="pill" data-secdel="${n}|${p}" style="color:var(--warn);border-color:var(--warn)">Delete page</button>`:''}</div>`;
   const body=paper==='cornell'?`<div class="cornell"><textarea class="paper lined" data-k="${k}" data-f="${f}.cue" placeholder="Cues and questions" aria-label="Cues">${esc(pg.cue)}</textarea><textarea class="paper lined" data-k="${k}" data-f="${f}.x" aria-label="Notes">${esc(pg.x)}</textarea><textarea class="paper lined sum" data-k="${k}" data-f="${f}.sum" placeholder="Summary" aria-label="Summary">${esc(pg.sum)}</textarea></div>`:`<textarea class="paper ${paper}" data-k="${k}" data-f="${f}.x" aria-label="Notes">${esc(pg.x)}</textarea>`;
   return head+tabs+`<div class="nbpages scroll"><div class="nbpage"><div class="nbhead"><input class="nbtitle" data-k="${k}" data-f="${f}.t" value="${esc(pg.t)}" placeholder="Page title" aria-label="Page title"></div>${body}</div></div>`;
@@ -4541,7 +4544,7 @@ function vTpl(id, k, pg){
   const desc = ([...TPL.flatMap(x=>x[1]),...NTPL].find(x=>x[0]===id)||[])[2]||'';
   const title = pg ? `<input class="titlein" data-k="pages" data-f="list.${pg.i}.title" value="${esc(pg.title)}" aria-label="Page title" data-rr>` : `<h1>${tplName(id)}</h1>`;
   const loc = pg ? `<label class="pill">In <select data-k="pages" data-f="list.${pg.i}.loc" style="border:0;background:none;font:inherit">${LOCS.map(([v,n])=>`<option value="${v}" ${pg.loc===v?'selected':''}>${n}</option>`).join('')}</select></label><a class="pill" href="#organise">Organise pages</a><button class="pill" data-delpage="${pg.id}" style="color:var(--warn);border-color:var(--warn)">Delete page</button>` : `<button class="pill solid" data-copytpl="${id}">+ Add <span class="bnlong">a copy </span>to my planner</button><a class="pill" href="#templates">← <span class="bnlong">Back to </span>Templates</a>`;
-  const head=`<div class="banner">${art(artFor(id))}${art(artFor(id),'ghost')}<div style="min-width:0;flex:1">${title}<p>${desc}</p></div><div class="nav">${loc}<a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-${id}" target="_blank" rel="noopener">How it works</a></div></div>`;
+  const head=`<div class="banner">${art(artFor(id))}${art(artFor(id),'ghost')}<div style="min-width:0;flex:1">${title}</div><div class="nav">${loc}<a class="pill" href="https://app.liveloveplanners.com/guide/pages/#p-${id}" target="_blank" rel="noopener">How it works</a></div></div>`;
   let body='';
   if(id==='content') return head.replace('class="banner"','class="banner" style="padding:8px 18px"')+vContent(k);
   if(NTPL.some(x=>x[0]===id)) return head.replace('class="banner"','class="banner" style="padding:8px 18px"')+notebook(k,id);
