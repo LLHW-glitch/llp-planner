@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 6 Dec 2026, v168
+Last updated: 6 Dec 2026, v169
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -454,4 +454,5 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 6 Dec (v167): Quarter pages on a big iPad in portrait (up to 1180px wide) use the stacked tablet layout: focus on top, goals, months, then the two review boxes side by side. Q4 '26 now gets the same layout. Finance tiles no longer overflow (no .00, ellipsis). Step placeholder 'First step'.
 - 6 Dec (v168 PREVIEW ONLY at app.liveloveplanners.com/beta?demo&sample, customers still on v167 at /): images moved out of the app into app/img/inl (5.2 MB -> 0.87 MB, 0.25 MB to download, cached a year); year spread key moved to the bottom on one line (v167 budget legend had reused the .yleg2 class, now .ybleg); year reset redesigned as coloured cards like Important dates (hero with '2026 in one word' and progress, Best bits wide card, Leaving, Goals, Reset jobs, new 'Bringing into 2027'). Waiting for Christina's OK before copying beta.html to index.html.
 - 6 Dec: Christina OK'd the preview; v168 rolled out to everyone (index.html = beta.html).
+- 6 Dec (v169, Christina: capitalise each word in titles): page titles (.ph h1, template banners) and bonus template names in the list use text-transform:capitalize, e.g. 'Goodbye 2026, Hello 2027', 'Zone Cleaning'. Stored data unchanged. Section headings inside pages left as they were.
 
