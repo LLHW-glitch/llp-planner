@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 5 Dec 2026, v163
+Last updated: 6 Dec 2026, v164
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -443,3 +443,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 5 Dec 2026: Christmas sticker email v2: pink snowflake hero with paper-tape title and "free!" badge, pink snowflake sticker grid, December wallpaper preview, pink button. Freebie card swapped to the pink version. Test sent; still a draft.
 - 5 Dec 2026: Christmas email v8: table layout so images run full width on phones, square hero (v7), tablet image is Christina's own screenshot filling the frame (planner-v3). Test sent; still a draft. Always use new image filenames when an email image changes (mail apps cache).
 - 5 Dec 2026: Christmas sticker email scheduled for 6 Dec 12:12 GMT (Shopify suggested time) to "Email subscribers" (2,825), subject "A little Christmas freebie from me to you 🎄", Christina's own copy. Fix for Shopify "Syntax isn't valid": escape & in link URLs as &amp;, no Liquid filters, no <style> block.
+- 6 Dec (v164): Dashboard budget card fixed: the money message no longer overlaps the donut. On the dashboard the message is compact with a small '1/2 ›' button inline; the donut shrinks to fit the card. Sample demo (?demo&sample) now fills today's Spending (Coffee with Sophie 4.20, Food shop 46.80, Wrapping paper 6).

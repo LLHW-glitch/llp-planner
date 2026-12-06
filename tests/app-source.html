@@ -2399,6 +2399,21 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 @media (max-width:980px){.ydwrap{grid-template-columns:minmax(0,1fr)}.ydgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ydup{max-height:none}}
 @media (max-width:760px){.ph .nav:has(.yicons){flex-wrap:wrap;justify-content:flex-end;row-gap:6px;max-width:100%}.ph .nav:has(.yicons) .yrpill{font-size:11.5px}}
 @media (max-width:739px){.ydgrid{grid-template-columns:minmax(0,1fr)}.ysp td{height:26px}.ydr .del{opacity:1}}
+
+/* v164: dashboard budget card, message and donut no longer overlap */
+.card .talk{display:block;position:relative;padding:7px 10px 7px 32px;margin:2px 0 8px}
+.card .talk .tki{position:absolute;left:9px;top:6px;font-size:15px}
+.card .talk p{font-size:12px;line-height:1.38}
+.card .talk .tkn{float:right;margin:2px -4px -2px 8px;gap:2px;font-size:10.5px}
+.card .talk .tkn button{width:19px;height:19px;font-size:12px;line-height:1}
+.card .bud{flex:1 0 auto;min-height:84px;gap:12px}
+.tknx{border:0;background:var(--fill);border-radius:99px;padding:1px 7px;font-size:10.5px;color:var(--muted);cursor:pointer;vertical-align:1px;white-space:nowrap}
+.card .bud .leg{gap:3px;font-size:12px}.card .bud .leg .inc{padding-top:3px}
+.card .bud .donut{height:100%;max-height:124px;aspect-ratio:1;flex:none;container-type:size}
+.card .bud .donut svg{width:100%;height:100%}
+.card .bud .donut .dc b{font-size:clamp(13px,18cqw,22px)}.card .bud .donut .dc span{font-size:clamp(9.5px,9cqw,11.5px)}
+@media (max-width:739px),(max-width:980px) and (orientation:landscape),(max-width:980px) and (max-height:899px),(max-height:600px){
+.card .bud{flex:none}.card .bud .donut{height:124px}}
 </style>
 
 <div class="app">
@@ -2963,6 +2978,7 @@ function moneyWrap(m){ // 8. month wrap-up: last month, shown in the first week 
   const tip=mo.left<0?'Next month, try setting aside your savings on payday so it doesn\'t get spent.':mo.sav<mo.inc*0.05?'Try moving a little into savings as soon as you get paid next month.':'You did brilliantly. Could you push your savings up a little next month?';
   return `<div class="mwrap"><div class="mwh"><span>📬</span><div><b>Your ${MONTHS[(m+12)%12]} wrap-up</b><small>How last month went, in one look</small></div></div><div class="mwg"><div><span>Came in</span><b>${F(mo.inc)}</b></div><div><span>Went out</span><b>${F(mo.bills+mo.debt+mo.spend)}</b></div><div><span>Saved</span><b>${F(mo.sav)}</b></div><div><span>Left over</span><b style="${mo.left<0?'color:var(--warn)':''}">${F(mo.left)}</b></div></div>${top?`<p>Biggest spend: <b>${esc(top[0][0].toUpperCase()+top[0].slice(1))}</b> (${F(top[1])})</p>`:''}<p class="mwtip">💡 ${tip}</p></div>`; }
 function talkCard(m,where){ const l=moneyTalk(m); if(!l.length) return ''; const i=((+UI['talk:'+where]||0)%l.length+l.length)%l.length, x=l[i];
+  if(where==='dash') return `<div class="talk k-${x.k}" data-where="dash"><span class="tki">${x.ic}</span><p>${x.t}${l.length>1?` <button class="tknx" data-ui="talk:dash|${i+1}" aria-label="Next tip">${i+1}/${l.length} ›</button>`:''}</p></div>`;
   return `<div class="talk k-${x.k}" data-where="${where}"><span class="tki">${x.ic}</span><p>${x.t}</p>${l.length>1?`<div class="tkn"><button data-ui="talk:${where}|${i-1}" aria-label="Previous">‹</button><span>${i+1}/${l.length}</span><button data-ui="talk:${where}|${i+1}" aria-label="Next">›</button></div>`:''}</div>`; }
 
 function moneyTiles(m){ const x=money(m); return `<div class="tile"><span>Money in</span><b>${fmtMoney(x.inc,x.c)}</b></div><div class="tile"><span>${x.debt?'Bills and debt':'Bills'}</span><b>${fmtMoney(x.bills+x.debt,x.c)}</b></div><div class="tile"><span>Spending</span><b>${fmtMoney(x.spend,x.c)}</b></div><div class="tile ${x.left<0?'neg':''}"><span>Left after saving ${fmtMoney(x.sav,x.c)}</span><b>${fmtMoney(x.left,x.c)}</b></div>`; }
@@ -3574,6 +3590,7 @@ function seedSample(){
   [['Wrap teacher gift',true],['Pay window cleaner',false],['Call Mum',false]].forEach(([t,c],i)=>{ put(dk,`ptodo.${i}.t`,t); if(c) put(dk,`ptodo.${i}.c`,true); });
   [['Send invoice',true],['Reply to emails',false],['Plan January content',false]].forEach(([t,c],i)=>{ put(dk,`wtodo.${i}.t`,t); if(c) put(dk,`wtodo.${i}.c`,true); });
   put(dk,'rem.0.t','Bin day tonight'); put(dk,'rem.0.time','1900');
+  [['Coffee with Sophie','4.20'],['Food shop','46.80'],['Wrapping paper','6']].forEach(([t,v],i)=>{ put(dk,`spend.${i}.t`,t); put(dk,`spend.${i}.amt`,v); });
   [[1,[['t0900','Food shop'],['t1100','Dentist'],['t1530','Swimming lessons']],'Pay school dinner money'],[2,[['t1000','Christmas fair'],['t1400','Coffee with Jess']],''],[3,[['t0830','School run'],['t1300','Client call'],['t1800','Wrap presents']],'Order party balloons'],[4,[['t1100','Mia\'s party'],['t1600','Tidy up']],''],[-1,[['t0900','Planning session'],['t1100','Farmers market']],''],[-2,[['t1000','Yoga'],['t1400','Nail appointment']],'']].forEach(([n,sch,rem])=>{ const k='d'+key(add(T,n)); sch.forEach(([s_,v])=>put(k,'sched.'+s_,v)); if(n<0) sch.forEach(([s_])=>put(k,'schedc.'+s_,true)); if(rem) put(k,'rem.0.t',rem); });
   [[0,'Finish the gift list',false],[1,'Book Christmas food delivery',false]].forEach(([n,t,c],i)=>{ const k='d'+key(add(T,1)); put(k,`pri.${i}.t`,t); });
   [['Christmas',dd_(20),'600'],['Holiday','Jul 1','3000']].forEach(([n,by,tg],i)=>{ put('tpl-savings',`items.${i}.name`,n); put('tpl-savings',`items.${i}.by`,by); put('tpl-savings',`items.${i}.target`,tg); });
