@@ -2478,6 +2478,30 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 
 /* v169: page titles and bonus template names in title case */
 .ph h1,.banner h1,.tplhub a b,.tplhub .banner b,.ydc2 .lbl{text-transform:capitalize}
+
+/* v170: bonus templates on brand */
+:root[data-tone="rainbow"] .rbk1{--light:#ffe7ef;--line:#ef90ab;--accent:color-mix(in srgb,#ef90ab 78%,#000);--fill:color-mix(in srgb,#ffe7ef 65%,#fff);--mint:#ffe7ef;--soft:color-mix(in srgb,#ef90ab 28%,#fff);--rule:color-mix(in srgb,#ef90ab 24%,#fff)}
+:root[data-tone="rainbow"] .rbk2{--light:#ffecdc;--line:#ee9d5f;--accent:color-mix(in srgb,#ee9d5f 78%,#000);--fill:color-mix(in srgb,#ffecdc 65%,#fff);--mint:#ffecdc;--soft:color-mix(in srgb,#ee9d5f 28%,#fff);--rule:color-mix(in srgb,#ee9d5f 24%,#fff)}
+:root[data-tone="rainbow"] .rbk3{--light:#fff3d1;--line:#d9ab2e;--accent:color-mix(in srgb,#d9ab2e 78%,#000);--fill:color-mix(in srgb,#fff3d1 65%,#fff);--mint:#fff3d1;--soft:color-mix(in srgb,#d9ab2e 28%,#fff);--rule:color-mix(in srgb,#d9ab2e 24%,#fff)}
+:root[data-tone="rainbow"] .rbk4{--light:#e0f2ec;--line:#50b694;--accent:color-mix(in srgb,#50b694 78%,#000);--fill:color-mix(in srgb,#e0f2ec 65%,#fff);--mint:#e0f2ec;--soft:color-mix(in srgb,#50b694 28%,#fff);--rule:color-mix(in srgb,#50b694 24%,#fff)}
+:root[data-tone="rainbow"] .rbk5{--light:#dcefff;--line:#4a9be0;--accent:color-mix(in srgb,#4a9be0 78%,#000);--fill:color-mix(in srgb,#dcefff 65%,#fff);--mint:#dcefff;--soft:color-mix(in srgb,#4a9be0 28%,#fff);--rule:color-mix(in srgb,#4a9be0 24%,#fff)}
+:root[data-tone="rainbow"] .rbk6{--light:#f2eafb;--line:#b48fe0;--accent:color-mix(in srgb,#b48fe0 78%,#000);--fill:color-mix(in srgb,#f2eafb 65%,#fff);--mint:#f2eafb;--soft:color-mix(in srgb,#b48fe0 28%,#fff);--rule:color-mix(in srgb,#b48fe0 24%,#fff)}
+:root[data-tone="rainbow"] #sheet>.banner{background:linear-gradient(115deg,#ffe7ef 0%,#ffecdc 22%,#fff3d1 42%,#e0f2ec 62%,#dcefff 80%,#f2eafb 100%)!important;border:0}
+:root[data-tone="rainbow"] #sheet>.banner .art:not(.lineart){background:#d9789a}:root[data-tone="rainbow"] #sheet>.banner .art.lineart{stroke:#d9789a;color:#d9789a}:root[data-tone="rainbow"] #sheet>.banner .art.lineart *{stroke:#d9789a}:root[data-tone="rainbow"] #sheet>.banner .art.ghost{opacity:.12}
+:root[data-tone="rainbow"] #sheet>.banner .pill:not(.solid){background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.08)}
+#sheet>.banner ~ .tgrid .blk.pnl,#sheet>.banner ~ .tgrid .blk.pnl>.lbl{border-radius:14px}#sheet>.banner ~ .tgrid .blk.pnl>.lbl{border-radius:0;font-weight:600}
+/* tablet: boxes size to what's in them instead of stretching down the page */
+@media (max-width:1180px) and (min-width:740px) and (orientation:portrait){
+ #sheet>.banner ~ .tgrid{align-content:start;align-items:start}
+ #sheet>.banner ~ .tgrid .col{justify-content:flex-start}
+ #sheet>.banner ~ .tgrid .col>.blk.grow{flex:0 0 auto!important}
+ #sheet>.banner ~ .tgrid .col>.blk.grow textarea{min-height:150px}
+}
+
+@media (max-width:1180px) and (min-width:740px) and (orientation:portrait){
+ #sheet>.banner ~ .gengrid:not(:has(>.col:nth-child(2) *)){grid-template-columns:minmax(0,1fr)!important}
+ #sheet>.banner ~ .gengrid>.col:empty{display:none}
+}
 </style>
 
 <div class="app">
@@ -3826,6 +3850,12 @@ const RBK=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; 
 const rbOn=()=>document.documentElement.dataset.tone==='rainbow';
 const rbSt=s=>{ const [l,c]=RBK(s); return `--light:${l};--line:${c};--edge:color-mix(in srgb,${c} 30%,transparent);`; };
 const rbKind=s=>{ s=String(s); if(s.startsWith('w:')) return true; const k=s.startsWith('c:')?s.slice(2).split('|')[0]:null; return !!k&&k!=='washi'&&k!=='quote'; };
+/* v170: bonus templates get the same rainbow blocks as the main pages */
+function rbTpl(){ if(document.documentElement.dataset.tone!=='rainbow'||!sheet.querySelector(':scope>.banner')) return; let n=0;
+  const skip='table,.rows,.row,button,input,textarea,select,.pill,.seg,.banner,.ring,.donut,.progress,.stlayer';
+  sheet.querySelectorAll(':scope>*:not(.banner) :is(div,section,a,label,article)').forEach(b=>{ if(b.closest(skip)) return; if(b.parentElement.closest('[class*="rbk"]')) return; if(b.closest('[style*="--c:"],[style*="--mc:"]')) return;
+    const cs=getComputedStyle(b); if(parseFloat(cs.borderTopWidth)<1||cs.borderTopStyle==='none'||parseFloat(cs.borderTopLeftRadius)<6||b.offsetWidth<70||b.offsetHeight<34) return;
+    if(/dashed/.test(cs.borderTopStyle)) return; b.classList.add('rbk'+(n++%6+1)); }); }
 function drawStickers(){
   sheet.querySelectorAll('.stlayer').forEach(x=>x.remove()); if(document.body.classList.contains('decorating')||stHeld) stLock(true);
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
@@ -4925,7 +4955,7 @@ function render(){ MEC={}; setTimeout(fitVB,0);
   if(stMob()) sheet.querySelectorAll('table.hab,table.tbl').forEach(t=>{ const pe=t.parentElement; if(pe.classList.contains('scroll')||pe.classList.contains('tscroll')) return; const w=document.createElement('div'); w.className='tscroll'; t.replaceWith(w); w.appendChild(t); });
   sheet.querySelectorAll('.pdone').forEach(pc=>{ const b=pc.closest('.blk'); if(b) pc.outerHTML=pdone(b); });
   if(['dashboard','day','quarter','month','review','reflect','money','habits','workout','wellness','meals','journal','year','tpl','page','ydates','yreset'].includes(route.v)) sheet.querySelectorAll('.col>.blk,.col>.d2wrap>.blk').forEach(bk=>{ if(bk.closest('.wpcol')||bk.querySelector('.mcal,.yeargrid,.wsg,.wkdays,.vboard')) return; if(bk.firstElementChild&&bk.firstElementChild.classList.contains('lbl')) bk.classList.add('pnl'); else if(bk.querySelector('.mini')) bk.classList.add('pnl','pmini'); });
-  requestAnimationFrame(()=>{ fitAll(); drawStickers(); wkLines(); const yo=sheet.querySelector('.yrnav a.on'); if(yo&&yo.parentElement.scrollWidth>yo.parentElement.clientWidth) yo.parentElement.scrollLeft=Math.max(0,yo.offsetLeft-yo.parentElement.offsetLeft-30); });
+  requestAnimationFrame(()=>{ rbTpl(); fitAll(); drawStickers(); wkLines(); const yo=sheet.querySelector('.yrnav a.on'); if(yo&&yo.parentElement.scrollWidth>yo.parentElement.clientWidth) yo.parentElement.scrollLeft=Math.max(0,yo.offsetLeft-yo.parentElement.offsetLeft-30); });
 }
 function fitAll(){
   if(matchMedia('(max-width:739px),(max-width:980px) and (orientation:landscape),(max-width:980px) and (max-height:899px),(max-height:600px)').matches) return;
