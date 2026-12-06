@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 6 Dec 2026, v164
+Last updated: 6 Dec 2026, v165
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -444,3 +444,8 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 5 Dec 2026: Christmas email v8: table layout so images run full width on phones, square hero (v7), tablet image is Christina's own screenshot filling the frame (planner-v3). Test sent; still a draft. Always use new image filenames when an email image changes (mail apps cache).
 - 5 Dec 2026: Christmas sticker email scheduled for 6 Dec 12:12 GMT (Shopify suggested time) to "Email subscribers" (2,825), subject "A little Christmas freebie from me to you 🎄", Christina's own copy. Fix for Shopify "Syntax isn't valid": escape & in link URLs as &amp;, no Liquid filters, no <style> block.
 - 6 Dec (v164): Dashboard budget card fixed: the money message no longer overlaps the donut. On the dashboard the message is compact with a small '1/2 ›' button inline; the donut shrinks to fit the card. Sample demo (?demo&sample) now fills today's Spending (Coffee with Sophie 4.20, Food shop 46.80, Wrapping paper 6).
+- 6 Dec (v165): Month page: only the date number in each day box opens the day (the rest of the box is no longer a link, so it doesn't get in the way of stickers and taps). Sticker drop-on-a-day still works (cells now .cell[data-day]).
+- 6 Dec (v165): Copy several stickers at once. 'Select several' button in the sticker tray (or Shift/Cmd-click on desktop) picks stickers; tray shows 'Copy N' and 'Delete N'; 'Paste N stickers' pastes them all on any page keeping their layout. Cmd/Ctrl+C/V and Delete work on the picked set. STCLIP is now an array.
+- 6 Dec (v165): Sample demo: tomorrow's day page mirrors today's (focus, top 3, schedule, to dos, spending, meals) for photos.
+- Christina's open questions 6 Dec: Apple Pencil Scribble (handled v151), sticker jumping on iPad (v151 fix, waiting to hear if still happening), copy/paste a sticker (v148), copy several (v165), month click area (v165).
+

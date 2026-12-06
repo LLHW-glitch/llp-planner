@@ -156,8 +156,9 @@ input,textarea,select{font:inherit;color:var(--ink)}
 .mcal td.out{border-color:var(--line)}
 .mcal td.wk{width:26px;background:var(--fill);border-color:var(--line)}
 .mcal td.wk a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font-size:11.5px;writing-mode:vertical-rl;transform:rotate(180deg)}
-.mcal td a.cell{position:absolute;inset:0;text-decoration:none;padding:4px 6px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
-.mcal td a.cell:hover{background:var(--fill)}
+.mcal td .cell{position:absolute;inset:0;padding:4px 6px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.mcal .cell a.num{text-decoration:none;color:inherit;min-width:24px;text-align:center;padding:1px 6px;margin:-1px -3px 0;border-radius:999px;cursor:pointer;position:relative;z-index:1}
+.mcal .cell a.num:hover{background:var(--fill);box-shadow:0 0 0 1px var(--line)}.mcal .today .cell a.num:hover{background:var(--accent)}
 .mcal .num{align-self:flex-end;font-size:12.5px;font-variant-numeric:tabular-nums}
 .mcal .out .num{color:var(--faint)}
 .mcal .today .num{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:0 6px}
@@ -2414,6 +2415,11 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 .card .bud .donut .dc b{font-size:clamp(13px,18cqw,22px)}.card .bud .donut .dc span{font-size:clamp(9.5px,9cqw,11.5px)}
 @media (max-width:739px),(max-width:980px) and (orientation:landscape),(max-width:980px) and (max-height:899px),(max-height:600px){
 .card .bud{flex:none}.card .bud .donut{height:124px}}
+
+/* v165: pick several stickers */
+.stk.msel{outline:2.5px dashed var(--accent)!important;outline-offset:4px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.sthead .pill.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sthead{flex-wrap:wrap;gap:6px}
 </style>
 
 <div class="app">
@@ -2728,7 +2734,7 @@ function vMonth(m){
   monthWeeks(m).forEach(w=>{ cal+=`<tr><td class="wk"><a href="#week-${key(w)}">Week ${weekNo(w)}</a></td>`;
     for(let i=0;i<7;i++){ const d=add(w,i), dd=docs['d'+key(d)]||{}, out=d.getMonth()!==(m+12)%12;
       const es=ENT[key(d)]||[], rows=monthWeeks(m).length, cap=Math.max(2,Math.floor(((Math.max(innerHeight,620)-235)/rows-24)/18)); let ti=0;
-      cal+=`<td class="${out?'out':''} ${sameDay(d,t)?'today':''}"><a class="cell" href="#day-${key(d)}" aria-label="${fmtLong(d)}"><span class="num">${d.getDate()}</span>${es.slice(0,cap).map(e=>`<span class="mpill y-${e.y}${e.y==='task'?' s'+(ti++%3):''}${e.done?' done':''}">${e.done?'✓ ':''}${esc(e.t)}</span>`).join('')}${es.length>cap?`<span class="mmore">+${es.length-cap} more</span>`:''}</a></td>`; }
+      cal+=`<td class="${out?'out':''} ${sameDay(d,t)?'today':''}"><div class="cell" data-day="${key(d)}"><a class="num" href="#day-${key(d)}" aria-label="Open ${fmtLong(d)}">${d.getDate()}</a>${es.slice(0,cap).map(e=>`<span class="mpill y-${e.y}${e.y==='task'?' s'+(ti++%3):''}${e.done?' done':''}">${e.done?'✓ ':''}${esc(e.t)}</span>`).join('')}${es.length>cap?`<span class="mmore">+${es.length-cap} more</span>`:''}</div></td>`; }
     cal+='</tr>'; });
   cal+=`</table><div class="mlegend">${ETYPES.map(([y,n])=>`<span><i class="y-${y}"></i>${n}</span>`).join('')}</div></div>`;
   const side=`<div class="col"><div class="blk"><p class="lbl">This month's focus</p>${area(k,'focus','What is this month about?')}</div>
@@ -3618,6 +3624,7 @@ function seedSample(){
   const ml='meals'+key(ws), M=[['Porridge','Soup and bread','Spaghetti bolognese'],['Toast and eggs','Leftover bolognese','Fish pie'],['Yoghurt and fruit','Jacket potato','Chicken fajitas'],['Pancakes','Tuna wrap','Party food!'],['Porridge','Sandwiches','Homemade pizza'],['Bacon sandwich','Out for lunch','Chilli'],['Big breakfast','Picnic','Sunday roast']];
   M.forEach((r,i)=>['b','l','d'].forEach((m,j)=>put(ml,`days.d${i}.${m}`,r[j])));
   ['Mince','Pasta','Tomatoes','Chicken','Peppers','Wraps','Potatoes','Milk','Bread'].forEach((t,i)=>put(ml,`groc.${i}.t`,t));
+  { const T1=add(T,1), tk='d'+key(T1); docs[tk]=JSON.parse(JSON.stringify(doc(dk))); const i0=Math.round((T-ws)/864e5), ws1=wstart(T1), i1=Math.round((T1-ws1)/864e5); ['b','l','d','s'].forEach(m=>{ const v=getPath(doc(ml),`days.d${i0}.${m}`); if(v) put('meals'+key(ws1),`days.d${i1}.${m}`,v); }); } // v165: tomorrow mirrors today for photos
   const arr=o=>{ if(!o||typeof o!=='object') return o; Object.keys(o).forEach(x=>{ o[x]=arr(o[x]); }); const ks=Object.keys(o); if(!Array.isArray(o)&&ks.length&&ks.every(x=>/^\d+$/.test(x))){ const l=[]; ks.forEach(x=>l[+x]=o[x]); return l; } return o; };
   Object.keys(docs).forEach(x=>{ docs[x]=arr(docs[x]); });
 }
@@ -3729,7 +3736,7 @@ IMGSTK.push(...[["xmas-cinnamon-bun", "Cinnamon bun", 1.207, "/stickers/xmas/cin
 const IMGMAP=Object.fromEntries(IMGSTK.map(x=>[x[0],x]));
 const stMob=()=>matchMedia('(max-width:739px),(max-width:980px) and (orientation:landscape),(max-width:980px) and (max-height:899px)').matches;
 const stTabl=()=>matchMedia('(max-width:980px) and (min-width:740px) and (min-height:900px) and (orientation:portrait)').matches;
-let stTab='lifestyle', stDrag=null, stSel=null;
+let stTab='lifestyle', stDrag=null, stSel=null, stMulti=new Set(), stPick=false;
 const decorating=()=>document.body.classList.contains('decorating');
 const stPage=()=>(location.hash||'#dashboard').split('?')[0];
 function stHtml(s,x){ if(s==='img') return `<img class="stimg own" src="${esc((x&&x.src)||'')}" alt="My image" draggable="false">`; if(IMGMAP[s]) return `<img class="stimg" src="${IMGMAP[s][3]}" alt="${esc(IMGMAP[s][1])}" draggable="false">`; if(STK[s]){ const [n,c,i]=STK[s]; return `<span class="stl" style="--c:${c}"><svg viewBox="0 0 24 24">${i}</svg>${n}</span>`; } return `<svg class="std" viewBox="0 0 64 64">${DECO[s]||''}</svg>`; }
@@ -3761,12 +3768,12 @@ function drawStickers(){
   sheet.querySelectorAll('.stlayer').forEach(x=>x.remove()); if(document.body.classList.contains('decorating')) stLock(true);
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
   const lay=document.createElement('div'); lay.className='stlayer';
-  lay.innerHTML=l.map((x,i)=>{ if(!(x&&x.s&&x.pg===pg)) return ''; const isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5; return `<div class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}${x.id===stSel?' sel':''}" data-kind="${ck||''}" data-sti="${i}" data-dv="${dv}" style="${rbOn()&&rbKind(x.s)?rbSt(x.s):''}left:${PX(x)}%;top:${PY(x)}%;width:${PW(x)*W/100}px;transform:translate(-50%,-50%) rotate(${+x.r||0}deg);font-size:${PW(x)*W/100/dv}px">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}<button class="sx" data-stx="${i}" aria-label="Remove sticker">×</button><button class="sdup" data-stdup="${i}" aria-label="Copy sticker" title="Duplicate">⧉</button><span class="srs" data-strs="${i}" aria-label="Resize"></span><span class="srt" data-strt="${i}" aria-label="Rotate">⟳</span></div>`; }).join('');
+  lay.innerHTML=l.map((x,i)=>{ if(!(x&&x.s&&x.pg===pg)) return ''; const isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5; return `<div class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}${x.id===stSel?' sel':''}${stMulti.has(x.id)?' msel':''}" data-kind="${ck||''}" data-sti="${i}" data-dv="${dv}" style="${rbOn()&&rbKind(x.s)?rbSt(x.s):''}left:${PX(x)}%;top:${PY(x)}%;width:${PW(x)*W/100}px;transform:translate(-50%,-50%) rotate(${+x.r||0}deg);font-size:${PW(x)*W/100/dv}px">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}<button class="sx" data-stx="${i}" aria-label="Remove sticker">×</button><button class="sdup" data-stdup="${i}" aria-label="Copy sticker" title="Duplicate">⧉</button><span class="srs" data-strs="${i}" aria-label="Resize"></span><span class="srt" data-strt="${i}" aria-label="Rotate">⟳</span></div>`; }).join('');
   sheet.appendChild(lay);
   if(/^#vision/.test(pg)){ const vb=sheet.querySelector('.vboard'); if(vb){ const sr=sheet.getBoundingClientRect(), br=vb.getBoundingClientRect(); if(sr.width&&sr.height&&br.width){ VBG[(tb?'t':mob?'m':'d')+(pg==='#vision'?'y':'')]={asp:sr.width/sr.height,bx:(br.left-sr.left)/sr.width,by:(br.top-sr.top)/sr.height,bw:br.width/sr.width,bh:br.height/sr.height}; try{ localStorage.setItem('llp-vbg',JSON.stringify(VBG)); }catch(e){} } } }
 }
 function trayHtml(){ const items=stTab==='labels'||stTab==='notes'||stTab==='icons'?[]:stTab==='planner'?Object.keys(STK):stTab==='widgets'?WIDG.map(w=>'w:'+w[0]):stTab==='shapes'?IMGSTK.filter(x=>x[0].startsWith('shape')).map(x=>x[0]):stTab==='lifestyle'?IMGSTK.filter(x=>x[0].startsWith('life')).map(x=>x[0]):stTab==='xmas'?IMGSTK.filter(x=>x[0].startsWith('xmas')).map(x=>x[0]):IMGSTK.filter(x=>x[0].startsWith('misc')).map(x=>x[0]);
-  return `<div class="sthead"><b>Stickers</b>${STCLIP?'<button class="pill" data-stpaste>Paste copied sticker</button>':''}<button class="pill solid" data-stdone>Done</button></div>
+  return `<div class="sthead"><b>Stickers</b><button class="pill${stPick?' on':''}" data-stpick title="Tap stickers on the page to pick more than one">${stPick?'Picking…':'Select several'}</button>${stMulti.size?`<button class="pill" data-stcopym>Copy ${stMulti.size}</button><button class="pill" data-stdelm>Delete ${stMulti.size}</button>`:''}${STCLIP?`<button class="pill" data-stpaste>Paste ${STCLIP.length>1?STCLIP.length+' stickers':'copied sticker'}</button>`:''}<button class="pill solid" data-stdone>Done</button></div>
     <label class="stup"><input type="file" accept="image/*" data-stup hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.8 16.5l4.6-4.6 3.4 3.4 2.6-2.6 5.8 5.8M12 2v5M9.8 4.2L12 2l2.2 2.2"/></svg><span><b>Upload your own image</b>A photo, screenshot or your own sticker. It goes on this page.</span></label>
     <div class="seg" style="align-self:stretch;display:flex">${[['lifestyle','Lifestyle'],['xmas','Christmas'],['everyday','Everyday'],['labels','Labels'],['icons','Icons'],['notes','Notes, tape & quotes'],['shapes','Shapes'],['widgets','Widgets']].map(([v,n])=>`<button style="flex:1" class="${stTab===v?'on':''}" data-sttab="${v}">${n}</button>`).join('')}</div>
     ${stTab==='everyday'||stTab==='lifestyle'||stTab==='xmas'||stTab==='labels'||stTab==='icons'?'<input id="stsearch" class="stsearch" placeholder="Search stickers, e.g. coffee" aria-label="Search stickers" autocomplete="off">':''}<p class="note">${stTab==='xmas'?'New for December: cosy Christmas stickers. Tap one to pop it on your page.':stTab==='icons'?'They change colour with your planner. Search for things like dentist, gym or bill.':stTab==='labels'?'They change colour with your planner. Double-click one on the page to write on it. Drop a label on a day in your month view and it shows in that day\'s entries.':stTab==='notes'?'Double-click a note to write on it. Pull the corner of a time block to stretch it over your schedule. Washi tape changes colour with your planner too.':stTab==='everyday'||stTab==='lifestyle'||stTab==='shapes'?'Drag onto any page. Move, resize or turn them however you like.':stTab==='widgets'?'Live widgets you can type in. Currently reading fills itself from your book library.':stTab==='planner'?'Drop one on a day in your month view and it shows in that day\'s entries too.':'Drag onto any page. Move, resize or turn them however you like.'}</p>
@@ -3780,12 +3787,22 @@ function openTray(on){ let t=document.getElementById('sttray'); document.body.cl
   t.innerHTML=trayHtml(); if(rbOn()) t.querySelectorAll('[data-stadd]').forEach(b=>{ if(rbKind(b.dataset.stadd)) b.style.cssText+=';'+rbSt(b.dataset.stadd); }); stLock(true); }
 
 let STCLIP=null;
+const stCp=o=>JSON.parse(JSON.stringify(o));
+function stCloneMany(arr,pg,dx){ const b=listSnap('stickers','list'), ids=[]; arr.forEach(src=>{ const it=stCp(src); it.id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); it.pg=pg; delete it.day; ['x','tx','mx','y','ty','my'].forEach(k=>{ if(it[k]!=null) it[k]=Math.min(96,+it[k]+dx); }); list('stickers','list').push(it); ids.push(it.id); }); saveList('stickers','list',b); stMulti=new Set(ids.length>1?ids:[]); stSel=ids.length===1?ids[0]:null; drawStickers(); if(decorating()) openTray(true); }
+function stPaste(){ if(!STCLIP||!STCLIP.length) return; const pg=stPage(); stCloneMany(STCLIP,pg,STCLIP[0].pg===pg?4:0); toast(STCLIP.length>1?STCLIP.length+' stickers pasted':'Sticker pasted'); }
+function stCopyMulti(){ const l=list('stickers','list',0).filter(x=>x&&stMulti.has(x.id)); if(!l.length) return false; STCLIP=l.map(stCp); toast(l.length+' stickers copied. Go to any page and paste them from the sticker tray'); if(decorating()) openTray(true); return true; }
+function stDelMulti(){ const b=listSnap('stickers','list'), l=list('stickers','list'); for(let i=l.length-1;i>=0;i--) if(l[i]&&stMulti.has(l[i].id)) l.splice(i,1); saveList('stickers','list',b); stMulti=new Set(); stSel=null; drawStickers(); if(decorating()) openTray(true); }
+function stClearMulti(){ if(!stMulti.size) return; stMulti=new Set(); sheet.querySelectorAll('.stk.msel').forEach(x=>x.classList.remove('msel')); if(decorating()) openTray(true); }
 function stClone(src,pg,dx){ const b=listSnap('stickers','list'); const it=JSON.parse(JSON.stringify(src)); it.id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); it.pg=pg; delete it.day; ['x','tx','mx'].forEach(k=>{ if(it[k]!=null) it[k]=Math.min(96,+it[k]+dx); }); ['y','ty','my'].forEach(k=>{ if(it[k]!=null) it[k]=Math.min(96,+it[k]+dx); }); list('stickers','list').push(it); saveList('stickers','list',b); stSel=it.id; drawStickers(); return it; }
-document.addEventListener('click',e=>{ const d=e.target.closest&&e.target.closest('[data-stdup]'); if(d){ e.preventDefault(); e.stopPropagation(); const src=list('stickers','list',0)[+d.dataset.stdup]; if(src){ STCLIP=JSON.parse(JSON.stringify(src)); stClone(src,src.pg,3); toast('Copied. Paste it on any page from the sticker tray'); if(decorating()) openTray(true); } return; }
-  const pz=e.target.closest&&e.target.closest('[data-stpaste]'); if(pz&&STCLIP){ e.preventDefault(); stClone(STCLIP,stPage(),STCLIP.pg===stPage()?4:0); } },true);
+document.addEventListener('click',e=>{ const d=e.target.closest&&e.target.closest('[data-stdup]'); if(d){ e.preventDefault(); e.stopPropagation(); const src=list('stickers','list',0)[+d.dataset.stdup]; if(src){ STCLIP=[stCp(src)]; stClone(src,src.pg,3); toast('Copied. Paste it on any page from the sticker tray'); if(decorating()) openTray(true); } return; }
+  const pz=e.target.closest&&e.target.closest('[data-stpaste]'); if(pz&&STCLIP){ e.preventDefault(); stPaste(); return; }
+  if(e.target.closest&&e.target.closest('[data-stpick]')){ e.preventDefault(); stPick=!stPick; if(!stPick&&!stMulti.size){} if(stPick&&stSel){ stMulti.add(stSel); drawStickers(); } openTray(true); if(stPick) toast('Tap the stickers you want, then Copy'); return; }
+  if(e.target.closest&&e.target.closest('[data-stcopym]')){ e.preventDefault(); stCopyMulti(); stPick=false; openTray(true); return; }
+  if(e.target.closest&&e.target.closest('[data-stdelm]')){ e.preventDefault(); stDelMulti(); return; } },true);
 document.addEventListener('keydown',e=>{ if(!(e.metaKey||e.ctrlKey)) return; const a=document.activeElement; if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)) return;
-  if(e.key==='c'&&stSel){ const it=list('stickers','list',0).find(x=>x&&x.id===stSel); if(it){ STCLIP=JSON.parse(JSON.stringify(it)); toast('Sticker copied'); if(decorating()) openTray(true); } }
-  if(e.key==='v'&&STCLIP){ e.preventDefault(); stClone(STCLIP,stPage(),STCLIP.pg===stPage()?4:0); }
+  if(e.key==='c'&&stMulti.size){ stCopyMulti(); }
+  else if(e.key==='c'&&stSel){ const it=list('stickers','list',0).find(x=>x&&x.id===stSel); if(it){ STCLIP=[stCp(it)]; toast('Sticker copied'); if(decorating()) openTray(true); } }
+  if(e.key==='v'&&STCLIP){ e.preventDefault(); stPaste(); }
   if(e.key==='d'&&stSel){ const it=list('stickers','list',0).find(x=>x&&x.id===stSel); if(it){ e.preventDefault(); stClone(it,it.pg,3); } } });
 
 /* ---------- press and hold to drag tasks (day, week, any list) ---------- */
@@ -3854,18 +3871,19 @@ document.addEventListener('click',e=>{ const t=e.target.closest&&e.target; if(!t
 document.addEventListener('dragstart',e=>{ const s=e.target.closest&&e.target.closest('[data-stadd]'); if(!s) return; stDrag=s.dataset.stadd; e.dataTransfer.setData('text/plain',stDrag); e.dataTransfer.effectAllowed='copy'; });
 document.addEventListener('dragover',e=>{ if(stDrag&&e.target.closest&&e.target.closest('#sheet')) e.preventDefault(); });
 document.addEventListener('drop',e=>{ if(!stDrag) return; const r=sheet.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){ stDrag=null; return; } e.preventDefault();
-  const cell=[...sheet.querySelectorAll('a.cell[href^="#day-"]')].find(c=>{ const b=c.getBoundingClientRect(); return e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom; });
-  addSticker(stDrag,(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100,cell?cell.getAttribute('href').slice(5):null); stDrag=null; });
+  const cell=[...sheet.querySelectorAll('.cell[data-day]')].find(c=>{ const b=c.getBoundingClientRect(); return e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom; });
+  addSticker(stDrag,(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100,cell?cell.dataset.day:null); stDrag=null; });
 document.addEventListener('dragend',()=>{ stDrag=null; });
 document.addEventListener('input',e=>{ if(e.target.id!=='stsearch') return; const q=e.target.value.trim().toLowerCase(); document.querySelectorAll('#sttray .sti').forEach(b=>{ b.hidden=!!q&&!b.dataset.name.includes(q); }); });
 let stMove=null;
-document.addEventListener('pointerdown',e=>{ const el=e.target.closest&&e.target.closest('.stk'); if(!el){ if(stSel&&!(e.target.closest&&e.target.closest('#sttray'))){ stSel=null; sheet.querySelectorAll('.stk.sel').forEach(x=>x.classList.remove('sel')); } return; } if(e.target.closest('[data-stx],[data-stdup]')) return; if(el.classList.contains('editing')&&e.target.closest('.ed')) return; if(e.target.closest('.ckb')) return; if(el.classList.contains('isw')&&!e.target.closest('.wgh,[data-strs],[data-strt]')){ if(stSel!==el.dataset.sti){ const it_=list('stickers','list')[+el.dataset.sti]; stSel=it_&&it_.id; sheet.querySelectorAll('.stk.sel').forEach(x=>x!==el&&x.classList.remove('sel')); el.classList.add('sel'); } return; } e.preventDefault();
+document.addEventListener('pointerdown',e=>{ const el=e.target.closest&&e.target.closest('.stk'); if(!el){ if(!(e.target.closest&&e.target.closest('#sttray'))){ if(stSel){ stSel=null; sheet.querySelectorAll('.stk.sel').forEach(x=>x.classList.remove('sel')); } if(!stPick) stClearMulti(); } return; }
+  if((stPick||e.shiftKey||e.metaKey||e.ctrlKey)&&!e.target.closest('[data-stx],[data-stdup],[data-strs],[data-strt]')){ const it_=list('stickers','list')[+el.dataset.sti]; if(it_){ e.preventDefault(); if(stSel&&!stMulti.size){ stMulti.add(stSel); const se=sheet.querySelector('.stk.sel'); if(se) se.classList.add('msel'); if(stSel!==it_.id) stMulti.add(it_.id); } else { stMulti.has(it_.id)?stMulti.delete(it_.id):stMulti.add(it_.id); } el.classList.toggle('msel',stMulti.has(it_.id)); if(decorating()) openTray(true); } return; } if(e.target.closest('[data-stx],[data-stdup]')) return; if(el.classList.contains('editing')&&e.target.closest('.ed')) return; if(e.target.closest('.ckb')) return; if(el.classList.contains('isw')&&!e.target.closest('.wgh,[data-strs],[data-strt]')){ if(stSel!==el.dataset.sti){ const it_=list('stickers','list')[+el.dataset.sti]; stSel=it_&&it_.id; sheet.querySelectorAll('.stk.sel').forEach(x=>x!==el&&x.classList.remove('sel')); el.classList.add('sel'); } return; } e.preventDefault();
   const i=+el.dataset.sti, it=list('stickers','list')[i], r=sheet.getBoundingClientRect(), b=el.getBoundingClientRect();
   const mob=stMob(), tb=stTabl(), kx=tb?'tx':mob?'mx':'x', ky=tb?'ty':mob?'my':'y', kw=tb?'tw':mob?'mw':'w', wasSel=el.classList.contains('sel');
   stMove={el,i,it,r,kx,ky,kw,wasSel,moved:false,mode:e.target.closest('[data-strs]')?'size':e.target.closest('[data-strt]')?'turn':'move',sx:e.clientX,sy:e.clientY,x0:+(it[kx]??(tb?it.mx:null)??it.x),y0:+(it[ky]??(tb?it.my:null)??it.y),w0:+(it[kw]??(tb?Math.min(70,(+it.w||8)*1.6):mob?Math.min(92,(+it.w||8)*2.4):it.w))||8,h0:+it.h||6,cx:b.left+b.width/2,cy:b.top+b.height/2};
   stSel=it.id; sheet.querySelectorAll('.stk.sel').forEach(x=>x!==el&&x.classList.remove('sel')); el.classList.add('sel');
   el.setPointerCapture(e.pointerId); el.classList.add('moving'); });
-document.addEventListener('keydown',e=>{ if(!stSel||!['Delete','Backspace'].includes(e.key)) return; const a=document.activeElement; if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)) return; const l=list('stickers','list'), i=l.findIndex(x=>x&&x.id===stSel); if(i<0) return; e.preventDefault(); const b=listSnap('stickers','list'); l.splice(i,1); saveList('stickers','list',b); stSel=null; drawStickers(); });
+document.addEventListener('keydown',e=>{ if(stMulti.size&&['Delete','Backspace'].includes(e.key)){ const a=document.activeElement; if(!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))){ e.preventDefault(); stDelMulti(); } return; } if(!stSel||!['Delete','Backspace'].includes(e.key)) return; const a=document.activeElement; if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)) return; const l=list('stickers','list'), i=l.findIndex(x=>x&&x.id===stSel); if(i<0) return; e.preventDefault(); const b=listSnap('stickers','list'); l.splice(i,1); saveList('stickers','list',b); stSel=null; drawStickers(); });
 document.addEventListener('pointermove',e=>{ if(!stMove) return; const m=stMove, it=m.it;
   if(Math.hypot(e.clientX-m.sx,e.clientY-m.sy)>4) m.moved=true;
   if(m.mode==='move'){ it[m.kx]=Math.max(0,Math.min(100,m.x0+(e.clientX-m.sx)/m.r.width*100)); it[m.ky]=Math.max(0,Math.min(100,m.y0+(e.clientY-m.sy)/m.r.height*100)); m.el.style.left=it[m.kx]+'%'; m.el.style.top=it[m.ky]+'%'; }
