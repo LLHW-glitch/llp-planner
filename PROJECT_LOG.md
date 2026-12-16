@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 16 Dec 2026, v171 preview (live: v169)
+Last updated: 16 Dec 2026, v171 live
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -458,3 +458,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 6 Dec (v170 PREVIEW at /beta?demo, customers on v169): bonus templates on brand in Rainbow. rbTpl() runs after each render on template pages and gives every bordered card a rainbow colour in turn (.rbk1-6, same palette as main pages); banners get the soft rainbow gradient with pink line icons; on tablet portrait boxes size to their content instead of stretching, and single-table templates go full width. Reviewed all 99 templates at 1032x1376 (contact sheets in scratchpad tpl170/). Still to polish: Product Launch notes gap, Product Ideas board spacing, grey stat tiles, plain tables on Passwords and Client tracker.
 
 - 16 Dec (v171 PREVIEW at /beta?demo&sample#tpl-christmas, built on v170; customers on v169): Christmas planner gift list is now one list per person (Christina: each person needs their own list of what they want). Cards per person: name, budget, items with bought tick and price, '£x of £y spent', + Add person. Stored as people.i.{name,budget,items.j.{t,price,c}}. Old single gift list (gifts) still shows underneath only if a customer already filled it in; stats count both.
+- 16 Dec: Christina OK'd; v170 (rainbow bonus templates) + v171 (Christmas lists per person) rolled out to everyone (index.html = beta.html). Checked an old-style gift list still shows and counts in the totals, so no customer data is lost.

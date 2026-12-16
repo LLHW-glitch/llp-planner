@@ -1582,6 +1582,15 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
 .xmic{width:17px;height:17px;flex:none;margin-right:7px;fill:none;stroke:var(--line);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 .xmas .blk.pnl>.lbl{display:flex;align-items:center}
 .xmas .xmm{padding:3px 0}
+.xmpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:6px}
+.xmp{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 8px;background:var(--paper);min-width:0}
+.xmph{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.xmph .xmpn{flex:1;min-width:0;border:0;background:none;font-family:var(--display);font-size:20px;padding:2px 0;color:inherit}
+.xmpb{display:flex;align-items:center;font-size:12px;color:var(--muted);background:var(--light);border-radius:999px;padding:2px 9px}
+.xmpb input{width:52px;border:0;background:none;font-size:12px;padding:2px 0 2px 2px;color:inherit}
+.xmph .del{opacity:.5}
+.xmpr .xmpp{width:54px;flex:none;text-align:right}
+.xmpf{display:flex;align-items:center;justify-content:space-between;gap:8px}.xmpf span{font-size:12px;color:var(--muted)}
 /* section covers */
 .seccover{justify-content:center;box-shadow:inset 12px 0 0 color-mix(in srgb,var(--line) 35%,var(--paper)),0 12px 28px rgba(0,0,0,.08);border-color:color-mix(in srgb,var(--line) 70%,var(--paper))}
 .seccover .cvart{position:absolute;pointer-events:none}
@@ -2478,6 +2487,30 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 
 /* v169: page titles and bonus template names in title case */
 .ph h1,.banner h1,.tplhub a b,.tplhub .banner b,.ydc2 .lbl{text-transform:capitalize}
+
+/* v170: bonus templates on brand */
+:root[data-tone="rainbow"] .rbk1{--light:#ffe7ef;--line:#ef90ab;--accent:color-mix(in srgb,#ef90ab 78%,#000);--fill:color-mix(in srgb,#ffe7ef 65%,#fff);--mint:#ffe7ef;--soft:color-mix(in srgb,#ef90ab 28%,#fff);--rule:color-mix(in srgb,#ef90ab 24%,#fff)}
+:root[data-tone="rainbow"] .rbk2{--light:#ffecdc;--line:#ee9d5f;--accent:color-mix(in srgb,#ee9d5f 78%,#000);--fill:color-mix(in srgb,#ffecdc 65%,#fff);--mint:#ffecdc;--soft:color-mix(in srgb,#ee9d5f 28%,#fff);--rule:color-mix(in srgb,#ee9d5f 24%,#fff)}
+:root[data-tone="rainbow"] .rbk3{--light:#fff3d1;--line:#d9ab2e;--accent:color-mix(in srgb,#d9ab2e 78%,#000);--fill:color-mix(in srgb,#fff3d1 65%,#fff);--mint:#fff3d1;--soft:color-mix(in srgb,#d9ab2e 28%,#fff);--rule:color-mix(in srgb,#d9ab2e 24%,#fff)}
+:root[data-tone="rainbow"] .rbk4{--light:#e0f2ec;--line:#50b694;--accent:color-mix(in srgb,#50b694 78%,#000);--fill:color-mix(in srgb,#e0f2ec 65%,#fff);--mint:#e0f2ec;--soft:color-mix(in srgb,#50b694 28%,#fff);--rule:color-mix(in srgb,#50b694 24%,#fff)}
+:root[data-tone="rainbow"] .rbk5{--light:#dcefff;--line:#4a9be0;--accent:color-mix(in srgb,#4a9be0 78%,#000);--fill:color-mix(in srgb,#dcefff 65%,#fff);--mint:#dcefff;--soft:color-mix(in srgb,#4a9be0 28%,#fff);--rule:color-mix(in srgb,#4a9be0 24%,#fff)}
+:root[data-tone="rainbow"] .rbk6{--light:#f2eafb;--line:#b48fe0;--accent:color-mix(in srgb,#b48fe0 78%,#000);--fill:color-mix(in srgb,#f2eafb 65%,#fff);--mint:#f2eafb;--soft:color-mix(in srgb,#b48fe0 28%,#fff);--rule:color-mix(in srgb,#b48fe0 24%,#fff)}
+:root[data-tone="rainbow"] #sheet>.banner{background:linear-gradient(115deg,#ffe7ef 0%,#ffecdc 22%,#fff3d1 42%,#e0f2ec 62%,#dcefff 80%,#f2eafb 100%)!important;border:0}
+:root[data-tone="rainbow"] #sheet>.banner .art:not(.lineart){background:#d9789a}:root[data-tone="rainbow"] #sheet>.banner .art.lineart{stroke:#d9789a;color:#d9789a}:root[data-tone="rainbow"] #sheet>.banner .art.lineart *{stroke:#d9789a}:root[data-tone="rainbow"] #sheet>.banner .art.ghost{opacity:.12}
+:root[data-tone="rainbow"] #sheet>.banner .pill:not(.solid){background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.08)}
+#sheet>.banner ~ .tgrid .blk.pnl,#sheet>.banner ~ .tgrid .blk.pnl>.lbl{border-radius:14px}#sheet>.banner ~ .tgrid .blk.pnl>.lbl{border-radius:0;font-weight:600}
+/* tablet: boxes size to what's in them instead of stretching down the page */
+@media (max-width:1180px) and (min-width:740px) and (orientation:portrait){
+ #sheet>.banner ~ .tgrid{align-content:start;align-items:start}
+ #sheet>.banner ~ .tgrid .col{justify-content:flex-start}
+ #sheet>.banner ~ .tgrid .col>.blk.grow{flex:0 0 auto!important}
+ #sheet>.banner ~ .tgrid .col>.blk.grow textarea{min-height:150px}
+}
+
+@media (max-width:1180px) and (min-width:740px) and (orientation:portrait){
+ #sheet>.banner ~ .gengrid:not(:has(>.col:nth-child(2) *)){grid-template-columns:minmax(0,1fr)!important}
+ #sheet>.banner ~ .gengrid>.col:empty{display:none}
+}
 </style>
 
 <div class="app">
@@ -3661,6 +3694,7 @@ function seedSample(){
   [['Coffee with Sophie','4.20'],['Food shop','46.80'],['Wrapping paper','6']].forEach(([t,v],i)=>{ put(dk,`spend.${i}.t`,t); put(dk,`spend.${i}.amt`,v); });
   [[1,[['t0900','Food shop'],['t1100','Dentist'],['t1530','Swimming lessons']],'Pay school dinner money'],[2,[['t1000','Christmas fair'],['t1400','Coffee with Jess']],''],[3,[['t0830','School run'],['t1300','Client call'],['t1800','Wrap presents']],'Order party balloons'],[4,[['t1100','Mia\'s party'],['t1600','Tidy up']],''],[-1,[['t0900','Planning session'],['t1100','Farmers market']],''],[-2,[['t1000','Yoga'],['t1400','Nail appointment']],'']].forEach(([n,sch,rem])=>{ const k='d'+key(add(T,n)); sch.forEach(([s_,v])=>put(k,'sched.'+s_,v)); if(n<0) sch.forEach(([s_])=>put(k,'schedc.'+s_,true)); if(rem) put(k,'rem.0.t',rem); });
   [[0,'Finish the gift list',false],[1,'Book Christmas food delivery',false]].forEach(([n,t,c],i)=>{ const k='d'+key(add(T,1)); put(k,`pri.${i}.t`,t); });
+  [['Mia','80',[['Lego advent calendar','25',1],['Pyjamas','15',1],['Unicorn slippers','12',0]]],['Josh','80',[['Football boots','45',0],['Match tickets','30',0]]],['Mum','50',[['Perfume','38',1],['Candle','12',0]]]].forEach(([n,b,its],i)=>{ put('tpl-christmas',`people.${i}.name`,n); put('tpl-christmas',`people.${i}.budget`,b); its.forEach(([t,pr,c],j)=>{ put('tpl-christmas',`people.${i}.items.${j}.t`,t); put('tpl-christmas',`people.${i}.items.${j}.price`,pr); if(c) put('tpl-christmas',`people.${i}.items.${j}.c`,true); }); });
   [['Christmas',dd_(20),'600'],['Holiday','Jul 1','3000']].forEach(([n,by,tg],i)=>{ put('tpl-savings',`items.${i}.name`,n); put('tpl-savings',`items.${i}.by`,by); put('tpl-savings',`items.${i}.target`,tg); });
   const wd=['Gym 7am · Client call 10am · Swimming 5pm','Food shop · Book dentist','Christmas fair at school','Mia\'s birthday party prep','Mia\'s birthday!','Christmas tree shopping','Family walk · Sunday roast'];
   wd.forEach((t,i)=>put(wk,'days.d'+i,t));
@@ -3826,6 +3860,12 @@ const RBK=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; 
 const rbOn=()=>document.documentElement.dataset.tone==='rainbow';
 const rbSt=s=>{ const [l,c]=RBK(s); return `--light:${l};--line:${c};--edge:color-mix(in srgb,${c} 30%,transparent);`; };
 const rbKind=s=>{ s=String(s); if(s.startsWith('w:')) return true; const k=s.startsWith('c:')?s.slice(2).split('|')[0]:null; return !!k&&k!=='washi'&&k!=='quote'; };
+/* v170: bonus templates get the same rainbow blocks as the main pages */
+function rbTpl(){ if(document.documentElement.dataset.tone!=='rainbow'||!sheet.querySelector(':scope>.banner')) return; let n=0;
+  const skip='table,.rows,.row,button,input,textarea,select,.pill,.seg,.banner,.ring,.donut,.progress,.stlayer';
+  sheet.querySelectorAll(':scope>*:not(.banner) :is(div,section,a,label,article)').forEach(b=>{ if(b.closest(skip)) return; if(b.parentElement.closest('[class*="rbk"]')) return; if(b.closest('[style*="--c:"],[style*="--mc:"]')) return;
+    const cs=getComputedStyle(b); if(parseFloat(cs.borderTopWidth)<1||cs.borderTopStyle==='none'||parseFloat(cs.borderTopLeftRadius)<6||b.offsetWidth<70||b.offsetHeight<34) return;
+    if(/dashed/.test(cs.borderTopStyle)) return; b.classList.add('rbk'+(n++%6+1)); }); }
 function drawStickers(){
   sheet.querySelectorAll('.stlayer').forEach(x=>x.remove()); if(document.body.classList.contains('decorating')||stHeld) stLock(true);
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
@@ -4212,12 +4252,21 @@ function vLists(k,head){
 /* christmas */
 function vChristmas(k,head){
   const now=curDay(), xm=mk(now.getMonth()===11&&now.getDate()>25?now.getFullYear()+1:now.getFullYear(),11,25), days=Math.max(0,Math.round((xm-now)/864e5));
-  const g=list(k,'gifts',8), bud=g.reduce((a,r)=>a+num(r.budget),0), spent=g.reduce((a,r)=>a+(r.bought?num(r.spent||r.budget):0),0), who=g.filter(r=>r&&(r.who||r.gift)), got=who.filter(r=>r.bought).length;
+  /* v171: one list per person (people.i.{name,budget,items.j.{t,price,c}}); the old single gift list still shows if it has anything in it */
+  const g=list(k,'gifts',0), old=g.filter(r=>r&&(r.who||r.gift||r.budget||r.spent)), pp=list(k,'people',3); pp.forEach(p=>list(k,'people.'+pp.indexOf(p)+'.items',4));
+  const its=pp.flatMap(p=>p.items.filter(r=>r&&(r.t||r.price))), pBud=pp.reduce((a,p)=>a+(num(p.budget)||p.items.reduce((b,r)=>b+num(r.price),0)),0);
+  const bud=pBud+old.reduce((a,r)=>a+num(r.budget),0), spent=its.reduce((a,r)=>a+(r.c?num(r.price):0),0)+old.reduce((a,r)=>a+(r.bought?num(r.spent||r.budget):0),0);
+  const who={length:its.length+old.length}, got=its.filter(r=>r.c).length+old.filter(r=>r.bought).length, c_=set().cur, M=v=>fmtMoney(v,c_).replace(/\.00$/,'');
+  const PH=['Mia','Josh','Mum'], IPH=['Lego advent calendar','Pyjamas','Perfume'];
+  const pcards=pp.map((p,i)=>{ const f='people.'+i, sp=p.items.reduce((a,r)=>a+(r.c?num(r.price):0),0), b=num(p.budget);
+    return `<div class="xmp"><div class="xmph"><input class="xmpn" data-k="${k}" data-f="${f}.name" value="${esc(p.name)}" placeholder="${PH[i]||'Name'}" aria-label="Name"><label class="xmpb">${c_}<input data-k="${k}" data-f="${f}.budget" value="${esc(p.budget)}" placeholder="Budget" inputmode="decimal" aria-label="Budget for this person" data-rr></label><button class="del" data-del="${k}|people|${i}" aria-label="Remove this person">×</button></div>
+    <div class="rows">${p.items.map((r,j)=>`<div class="row xmpr${r.c?' done':''}">${chk(k,`${f}.items.${j}.c`,false,'Bought',true)}${inp(k,`${f}.items.${j}.t`,j===0?(IPH[i]||'What they want'):'')}<input class="line xmpp" data-k="${k}" data-f="${f}.items.${j}.price" value="${esc(r.price)}" placeholder="${c_}" inputmode="decimal" aria-label="Price" data-rr><button class="del" data-del="${k}|${f}.items|${j}" aria-label="Remove">×</button></div>`).join('')}</div>
+    <div class="xmpf"><button class="add" data-add="${k}|${f}.items">+ Add</button>${sp||b?`<span>${M(sp)}${b?' of '+M(b):''} spent</span>`:''}</div></div>`; }).join('');
   const ic=d=>`<svg class="xmic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, IC={gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',tick:'<path d="M5 12.5l4.5 4.5L19 7"/>',card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',plate:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6L3.4 9.2l6-.6z"/>'};
   const snow='<svg class="xmsnow" viewBox="0 0 120 60" aria-hidden="true"><g><path d="M12 6v12M6 9l12 6M6 15l12-6"/><path d="M100 30v10M95 32.5l10 5M95 37.5l10-5"/><path d="M70 6v8M66 8l8 4M66 12l8-4"/><path d="M34 40v8M30 42l8 4M30 46l8-4"/></g></svg>';
   return head+`<div class="tgrid xmas" style="grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr)"><div class="col">
     <div class="xmtop"><div class="xmcd">${snow}<b>${days}</b><span>sleep${days===1?'':'s'} until Christmas</span></div><div class="xmstats"><div><span>Gift budget</span><b>${money_(bud)}</b></div><div><span>Spent so far</span><b>${money_(spent)}</b></div><div><span>Gifts bought</span><b>${got}<small> of ${who.length}</small></b></div></div></div>
-    <div class="blk"><p class="lbl">${ic(IC.gift)}Gift list</p>${tbl(k,'gifts',['Who','Gift idea','Budget','Spent','Bought','Wrapped'],[['who'],['gift'],['budget','num'],['spent','num'],['bought','chk'],['wrapped','chk']],8,true)}</div></div>
+    <div class="blk"><p class="lbl">${ic(IC.gift)}Christmas lists <span class="hint">tick it when it's bought</span></p><div class="xmpg">${pcards}</div><button class="add" data-add="${k}|people">+ Add person</button>${old.length?`<p class="lbl" style="margin-top:14px">${ic(IC.gift)}Gift list</p>${tbl(k,'gifts',['Who','Gift idea','Budget','Spent','Bought','Wrapped'],[['who'],['gift'],['budget','num'],['spent','num'],['bought','chk'],['wrapped','chk']],0,true)}`:''}</div></div>
     <div class="col"><div class="blk"><p class="lbl">${ic(IC.tick)}Christmas to do</p>${checklist(k,'todo',{min:7,ph:'Order the turkey'})}</div><div class="blk"><p class="lbl">${ic(IC.card)}Cards to send</p>${checklist(k,'cards',{min:5,ph:'Grandma and Grandad'})}</div></div>
     <div class="col"><div class="blk"><p class="lbl">${ic(IC.plate)}Christmas Day menu</p>${[['starter','Starter'],['main','Main'],['sides','Sides'],['dessert','Dessert'],['drinks','Drinks']].map(([f,n])=>`<div class="xmm"><span>${n}</span>${inp(k,'menu.'+f,'')}</div>`).join('')}</div><div class="blk grow"><p class="lbl">${ic(IC.star)}Traditions and plans</p>${area(k,'plans','Christmas Eve box, films, who\'s hosting...','box white fill')}</div></div></div>`;
 }
@@ -4925,7 +4974,7 @@ function render(){ MEC={}; setTimeout(fitVB,0);
   if(stMob()) sheet.querySelectorAll('table.hab,table.tbl').forEach(t=>{ const pe=t.parentElement; if(pe.classList.contains('scroll')||pe.classList.contains('tscroll')) return; const w=document.createElement('div'); w.className='tscroll'; t.replaceWith(w); w.appendChild(t); });
   sheet.querySelectorAll('.pdone').forEach(pc=>{ const b=pc.closest('.blk'); if(b) pc.outerHTML=pdone(b); });
   if(['dashboard','day','quarter','month','review','reflect','money','habits','workout','wellness','meals','journal','year','tpl','page','ydates','yreset'].includes(route.v)) sheet.querySelectorAll('.col>.blk,.col>.d2wrap>.blk').forEach(bk=>{ if(bk.closest('.wpcol')||bk.querySelector('.mcal,.yeargrid,.wsg,.wkdays,.vboard')) return; if(bk.firstElementChild&&bk.firstElementChild.classList.contains('lbl')) bk.classList.add('pnl'); else if(bk.querySelector('.mini')) bk.classList.add('pnl','pmini'); });
-  requestAnimationFrame(()=>{ fitAll(); drawStickers(); wkLines(); const yo=sheet.querySelector('.yrnav a.on'); if(yo&&yo.parentElement.scrollWidth>yo.parentElement.clientWidth) yo.parentElement.scrollLeft=Math.max(0,yo.offsetLeft-yo.parentElement.offsetLeft-30); });
+  requestAnimationFrame(()=>{ rbTpl(); fitAll(); drawStickers(); wkLines(); const yo=sheet.querySelector('.yrnav a.on'); if(yo&&yo.parentElement.scrollWidth>yo.parentElement.clientWidth) yo.parentElement.scrollLeft=Math.max(0,yo.offsetLeft-yo.parentElement.offsetLeft-30); });
 }
 function fitAll(){
   if(matchMedia('(max-width:739px),(max-width:980px) and (orientation:landscape),(max-width:980px) and (max-height:899px),(max-height:600px)').matches) return;
