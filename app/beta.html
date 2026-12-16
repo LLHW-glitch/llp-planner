@@ -1571,6 +1571,24 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
 .scard{padding:12px!important}
 .scard .poster{align-self:start;margin:0}
 .scard .sf{align-content:start}
+/* v172 gratitude nudge */
+.gnudge{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:12px 44px 12px 14px;border-radius:18px;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(110deg,#f4a6b8,#f9d48b,#a8dcc0,#9cc7ef,#c9b2ec,#f4a6b8) border-box;border:2px solid transparent;background-size:100% 100%,300% 100%;animation:gnflow 6s linear infinite,gnin .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 8px 22px rgba(224,86,122,.12)}
+@keyframes gnflow{to{background-position:0 0,300% 0}}
+@keyframes gnin{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+.gnbell{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#fde4ea;display:grid;place-items:center}
+.gnbell svg{width:22px;height:22px;fill:none;stroke:#e0567a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 15%;animation:gnring 3.2s ease-in-out infinite}
+@keyframes gnring{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(16deg)}72%{transform:rotate(-14deg)}78%{transform:rotate(10deg)}84%{transform:rotate(-6deg)}90%{transform:rotate(2deg)}}
+.gnbell i{position:absolute;width:6px;height:6px;border-radius:50%;background:#f9c55b;opacity:0;animation:gnspark 3.2s ease-out infinite}
+.gnbell i:nth-child(2){top:2px;right:0}.gnbell i:nth-child(3){top:14px;right:-6px;background:#a8dcc0;animation-delay:.15s}.gnbell i:nth-child(4){top:-3px;left:6px;background:#c9b2ec;animation-delay:.3s}
+@keyframes gnspark{0%,60%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.2)}90%,100%{opacity:0;transform:scale(.6) translateY(-6px)}}
+.gntx{flex:1;min-width:0}.gntx b{display:block;font-family:var(--display);font-weight:400;font-size:19px}.gntx span{font-size:13px;color:var(--muted)}
+.gnact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.gnbtn{border:0;border-radius:999px;background:#e0567a;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:8px 16px;cursor:pointer;text-decoration:none;white-space:nowrap;animation:gnpulse 2.4s ease-in-out infinite}
+@keyframes gnpulse{0%,100%{box-shadow:0 0 0 0 rgba(224,86,122,.45)}50%{box-shadow:0 0 0 8px rgba(224,86,122,0)}}
+.gntime{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.gntime select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);color:inherit}
+.gnx{position:absolute;top:8px;right:10px;width:28px;height:28px;border:0;border-radius:50%;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}.gnx:hover{background:var(--light)}
+@media (max-width:640px){.gnudge{flex-wrap:wrap}.gnact{width:100%;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.gnudge,.gnbell svg,.gnbell i,.gnbtn{animation:none}}
 /* christmas */
 .xmas .xmtop{gap:10px;margin-bottom:12px}
 .xmcd{position:relative;overflow:hidden;background:linear-gradient(140deg,#b93a3f,#de6b6b);border-radius:18px;padding:12px 22px;min-width:150px}
@@ -2617,6 +2635,10 @@ function gcal(title, dt, startMins, len){
   const end = e>=1440 ? key(add(dt,1))+'T'+hm(e-1440)+'00' : key(dt)+'T'+hm(e)+'00';
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title||'Planner')}&dates=${key(dt)}T${hm(startMins)}00/${end}`;
 }
+/* v172: repeating daily reminder (calendar event that repeats every day and links back to the page) */
+function dailyLink(title, mins, url){ const dt=curDay(), t2=m=>pad(Math.floor(m/60))+pad(m%60)+'00', e=Math.min(mins+15,1439);
+  if(set().cal==='apple') return `${/^https?:/.test(location.protocol)?'':'https://app.liveloveplanners.com'}/api/ics?t=${encodeURIComponent(title)}&s=${key(dt)}T${t2(mins)}&e=${key(dt)}T${t2(e)}&r=daily&u=${encodeURIComponent(url)}`;
+  return gcal(title, dt, mins, 15)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('Open my planner: '+url); }
 const IS_MAC=/Macintosh/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
 const APPLE_SC='LLP Planner Calendar', APPLE_SC_URL='https://www.icloud.com/shortcuts/085790ceaf8c4e9b8b7ab77354b55252';   /* APPLE_SC_URL: iCloud install link for the shortcut, once Christina shares it */
 function calLink(title, dt, startMins, len){
@@ -3552,7 +3574,13 @@ function vGrat(k,head){
   const c1=`<div class="col"><div class="blk"><p class="lbl">Today I feel</p><div class="faces">${FACES.map(([n,m],i)=>`<button class="${feel===i+1?'on':''}" data-set="${k}|${p}.feel|${feel===i+1?0:i+1}">${faceSvg(m)}${n}</button>`).join('')}</div></div>
     ${L('focus','Focus for the day')}<div class="blk"><p class="lbl">I am grateful for</p>${[0,1,2,3].map(i=>inp(k,`${p}.g${i}`,i?'':'Big or small, it all counts')).join('')}</div>${A('lesson',"Lessons I've learnt today")}</div>`;
   const c2=`<div class="col">${L('affirm','My daily affirmation','I am...')}${L('quote','Quote of the day')}${A('feelgood','What will I do today to feel good?')}${A('great','Great things that happened today')}${L('tomorrow',"Tomorrow I'm looking forward to")}</div>`;
-  return head+nav+`<div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${c1}${c2}</div>`;
+  const S=set(), tk=key(today), done=Object.entries(getPath(doc(k),'e.d'+tk)||{}).some(([f,v])=>v&&f!=='feel'), gt=tmins(S.gtime)??480, url='https://app.liveloveplanners.com/#'+(location.hash.slice(1)||'tpl-gratitude');
+  const tOpts=Array.from({length:38},(_,i)=>300+i*30).map(m=>`<option value="${pad(Math.floor(m/60))}:${pad(m%60)}" ${m===gt?'selected':''}>${t12(pad(Math.floor(m/60))+':'+pad(m%60))}</option>`).join('');
+  const nudge=(ds===tk&&!done&&String(S.gnudgeOff)!==tk)?`<div class="gnudge" role="status"><span class="gnbell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i></i><i></i><i></i></span>
+    <div class="gntx"><b>Today's page is waiting for you</b><span>Two minutes is all it takes. What's one good thing about today?</span></div>
+    <div class="gnact">${UI.gnr?`<label class="gntime">Every day at <select data-k="settings" data-f="gtime" data-rr aria-label="Reminder time">${tOpts}</select></label><a class="gnbtn" href="${dailyLink('Gratitude journal',gt,url)}" ${S.cal==='apple'?'':'target="_blank" '}rel="noopener" data-set="settings|gremind|${pad(Math.floor(gt/60))}:${pad(gt%60)}">Add to my calendar</a>`:`<button class="gnbtn" data-ui="gnr|1">${S.gremind?`Reminder set for ${t12(S.gremind)} · Change`:'Remind me every day'}</button>`}</div>
+    <button class="gnx" data-set="settings|gnudgeOff|${tk}" aria-label="Hide for today" title="Hide for today">×</button></div>`:'';
+  return head+nav+nudge+`<div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${c1}${c2}</div>`;
 }
 
 function vSelfcare(k,head){
