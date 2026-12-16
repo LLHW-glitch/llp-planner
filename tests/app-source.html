@@ -1571,6 +1571,24 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
 .scard{padding:12px!important}
 .scard .poster{align-self:start;margin:0}
 .scard .sf{align-content:start}
+/* v172 gratitude nudge */
+.gnudge{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:12px 44px 12px 14px;border-radius:18px;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(110deg,#f4a6b8,#f9d48b,#a8dcc0,#9cc7ef,#c9b2ec,#f4a6b8) border-box;border:2px solid transparent;background-size:100% 100%,300% 100%;animation:gnflow 6s linear infinite,gnin .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 8px 22px rgba(224,86,122,.12)}
+@keyframes gnflow{to{background-position:0 0,300% 0}}
+@keyframes gnin{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+.gnbell{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#fde4ea;display:grid;place-items:center}
+.gnbell svg{width:22px;height:22px;fill:none;stroke:#e0567a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 15%;animation:gnring 3.2s ease-in-out infinite}
+@keyframes gnring{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(16deg)}72%{transform:rotate(-14deg)}78%{transform:rotate(10deg)}84%{transform:rotate(-6deg)}90%{transform:rotate(2deg)}}
+.gnbell i{position:absolute;width:6px;height:6px;border-radius:50%;background:#f9c55b;opacity:0;animation:gnspark 3.2s ease-out infinite}
+.gnbell i:nth-child(2){top:2px;right:0}.gnbell i:nth-child(3){top:14px;right:-6px;background:#a8dcc0;animation-delay:.15s}.gnbell i:nth-child(4){top:-3px;left:6px;background:#c9b2ec;animation-delay:.3s}
+@keyframes gnspark{0%,60%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.2)}90%,100%{opacity:0;transform:scale(.6) translateY(-6px)}}
+.gntx{flex:1;min-width:0}.gntx b{display:block;font-family:var(--display);font-weight:400;font-size:19px}.gntx span{font-size:13px;color:var(--muted)}
+.gnact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.gnbtn{border:0;border-radius:999px;background:#e0567a;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:8px 16px;cursor:pointer;text-decoration:none;white-space:nowrap;animation:gnpulse 2.4s ease-in-out infinite}
+@keyframes gnpulse{0%,100%{box-shadow:0 0 0 0 rgba(224,86,122,.45)}50%{box-shadow:0 0 0 8px rgba(224,86,122,0)}}
+.gntime{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.gntime select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);color:inherit}
+.gnx{position:absolute;top:8px;right:10px;width:28px;height:28px;border:0;border-radius:50%;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}.gnx:hover{background:var(--light)}
+@media (max-width:640px){.gnudge{flex-wrap:wrap}.gnact{width:100%;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.gnudge,.gnbell svg,.gnbell i,.gnbtn{animation:none}}
 /* christmas */
 .xmas .xmtop{gap:10px;margin-bottom:12px}
 .xmcd{position:relative;overflow:hidden;background:linear-gradient(140deg,#b93a3f,#de6b6b);border-radius:18px;padding:12px 22px;min-width:150px}
@@ -1583,6 +1601,16 @@ h2 .lblic{float:none;margin-top:0;vertical-align:middle;margin-left:6px}
 .xmas .blk.pnl>.lbl{display:flex;align-items:center}
 .xmas .xmm{padding:3px 0}
 .tgrid.xmas>.col:first-child{overflow-y:auto;overflow-x:hidden}.tgrid.xmas>.col:first-child>.blk{flex:none}
+.xmfill{border:1.5px dashed #e8a5b3;background:#fff5f7;color:#c94a5c;font:inherit;font-size:12.5px;font-weight:600;border-radius:999px;padding:6px 14px;margin-top:10px;cursor:pointer;align-self:flex-start}
+.xmtabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.xmtabs button{border:1.5px solid var(--line);background:var(--paper);color:inherit;font:inherit;font-size:14px;font-weight:500;padding:8px 18px;border-radius:999px;cursor:pointer}
+.xmtabs button.on{background:#c94a5c;border-color:#c94a5c;color:#fff}
+.xmtabs .xmsl{margin-left:auto;font-size:13px;color:#c94a5c;font-weight:600}
+.tgrid.xmas2>.col{overflow-y:auto;overflow-x:hidden}.tgrid.xmas2>.col>.blk{flex:none}.tgrid.xmas2>.col>.blk.grow{flex:1 0 auto}
+.xmgifts .xmtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px;align-items:stretch;margin-bottom:14px}.xmgifts .xmstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.xmgifts .xmpg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media (max-width:1180px){.tgrid.xmas2{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important}.tgrid.xmas2.xmgifts{grid-template-columns:minmax(0,1fr)!important}.tgrid.xmas2>.col{overflow:visible}}
+@media (max-width:739px){.tgrid.xmas2{grid-template-columns:minmax(0,1fr)!important}.xmgifts .xmtop{grid-template-columns:1fr}.xmtabs button{padding:7px 13px;font-size:13px}.xmtabs .xmsl{width:100%;margin-left:0}}
 .xmpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:6px}
 .xmp{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 8px;background:var(--paper);min-width:0}
 .xmph{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
@@ -2618,6 +2646,10 @@ function gcal(title, dt, startMins, len){
   const end = e>=1440 ? key(add(dt,1))+'T'+hm(e-1440)+'00' : key(dt)+'T'+hm(e)+'00';
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title||'Planner')}&dates=${key(dt)}T${hm(startMins)}00/${end}`;
 }
+/* v172: repeating daily reminder (calendar event that repeats every day and links back to the page) */
+function dailyLink(title, mins, url){ const dt=curDay(), t2=m=>pad(Math.floor(m/60))+pad(m%60)+'00', e=Math.min(mins+15,1439);
+  if(set().cal==='apple') return `${/^https?:/.test(location.protocol)?'':'https://app.liveloveplanners.com'}/api/ics?t=${encodeURIComponent(title)}&s=${key(dt)}T${t2(mins)}&e=${key(dt)}T${t2(e)}&r=daily&u=${encodeURIComponent(url)}`;
+  return gcal(title, dt, mins, 15)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('Open my planner: '+url); }
 const IS_MAC=/Macintosh/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
 const APPLE_SC='LLP Planner Calendar', APPLE_SC_URL='https://www.icloud.com/shortcuts/085790ceaf8c4e9b8b7ab77354b55252';   /* APPLE_SC_URL: iCloud install link for the shortcut, once Christina shares it */
 function calLink(title, dt, startMins, len){
@@ -2702,7 +2734,7 @@ const inp = (k,f,ph='',cls='line') => `<input class="${cls}" type="text" data-k=
 const area = (k,f,ph='',cls='box') => `<textarea class="${cls}" data-k="${k}" data-f="${f}" placeholder="${esc(ph)}" aria-label="${esc(ph||'Notes')}">${esc(getPath(doc(k),f))}</textarea>`;
 const chk = (k,f,round,label='Done',rr) => `<input type="checkbox" class="chk${round?' round':''}" data-k="${k}" data-f="${f}" ${getPath(doc(k),f)?'checked':''} aria-label="${label}"${rr?' data-rr':''}>`;
 function rowsHtml(k,f,l,{ph='',round=false,numbered=false,fixed=false}={}){
-  return l.map((r,i)=>`<div class="row${r.c?' done':''}">${numbered?`<span class="n">${i+1}.</span>`:chk(k,`${f}.${i}.c`,round)}${inp(k,`${f}.${i}.t`,i===0?ph:'')}${fixed?'':`<button class="del" data-del="${k}|${f}|${i}" aria-label="Remove">×</button>`}</div>`).join('');
+  return l.map((r,i)=>`<div class="row${r.c?' done':''}">${numbered?`<span class="n">${i+1}.</span>`:chk(k,`${f}.${i}.c`,round)}${inp(k,`${f}.${i}.t`,Array.isArray(ph)?(ph[i]||''):(i===0?ph:''))}${fixed?'':`<button class="del" data-del="${k}|${f}|${i}" aria-label="Remove">×</button>`}</div>`).join('');
 }
 function wkLines(){ document.querySelectorAll('.wkcol .wkdays').forEach(w=>{ const d=w.querySelector('.wkday'); if(!d) return; const h=d.getBoundingClientRect().height; if(!h) return; const n=Math.max(3,Math.round(h/26)); w.style.setProperty('--wlh',(h/n).toFixed(2)+'px'); }); }
 addEventListener('resize',()=>wkLines());
@@ -3553,7 +3585,13 @@ function vGrat(k,head){
   const c1=`<div class="col"><div class="blk"><p class="lbl">Today I feel</p><div class="faces">${FACES.map(([n,m],i)=>`<button class="${feel===i+1?'on':''}" data-set="${k}|${p}.feel|${feel===i+1?0:i+1}">${faceSvg(m)}${n}</button>`).join('')}</div></div>
     ${L('focus','Focus for the day')}<div class="blk"><p class="lbl">I am grateful for</p>${[0,1,2,3].map(i=>inp(k,`${p}.g${i}`,i?'':'Big or small, it all counts')).join('')}</div>${A('lesson',"Lessons I've learnt today")}</div>`;
   const c2=`<div class="col">${L('affirm','My daily affirmation','I am...')}${L('quote','Quote of the day')}${A('feelgood','What will I do today to feel good?')}${A('great','Great things that happened today')}${L('tomorrow',"Tomorrow I'm looking forward to")}</div>`;
-  return head+nav+`<div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${c1}${c2}</div>`;
+  const S=set(), tk=key(today), done=Object.entries(getPath(doc(k),'e.d'+tk)||{}).some(([f,v])=>v&&f!=='feel'), gt=tmins(S.gtime)??480, url='https://app.liveloveplanners.com/#'+(location.hash.slice(1)||'tpl-gratitude');
+  const tOpts=Array.from({length:38},(_,i)=>300+i*30).map(m=>`<option value="${pad(Math.floor(m/60))}:${pad(m%60)}" ${m===gt?'selected':''}>${t12(pad(Math.floor(m/60))+':'+pad(m%60))}</option>`).join('');
+  const nudge=(ds===tk&&!done&&String(S.gnudgeOff)!==tk)?`<div class="gnudge" role="status"><span class="gnbell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i></i><i></i><i></i></span>
+    <div class="gntx"><b>Today's page is waiting for you</b><span>Two minutes is all it takes. What's one good thing about today?</span></div>
+    <div class="gnact">${UI.gnr?`<label class="gntime">Every day at <select data-k="settings" data-f="gtime" data-rr aria-label="Reminder time">${tOpts}</select></label><a class="gnbtn" href="${dailyLink('Gratitude journal',gt,url)}" ${S.cal==='apple'?'':'target="_blank" '}rel="noopener" data-set="settings|gremind|${pad(Math.floor(gt/60))}:${pad(gt%60)}">Add to my calendar</a>`:`<button class="gnbtn" data-ui="gnr|1">${S.gremind?`Reminder set for ${t12(S.gremind)} · Change`:'Remind me every day'}</button>`}</div>
+    <button class="gnx" data-set="settings|gnudgeOff|${tk}" aria-label="Hide for today" title="Hide for today">×</button></div>`:'';
+  return head+nav+nudge+`<div class="tgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${c1}${c2}</div>`;
 }
 
 function vSelfcare(k,head){
@@ -4251,6 +4289,8 @@ function vLists(k,head){
 }
 
 /* christmas */
+const XM_TL=[['Finish everyone\'s gift lists','Order gifts online','Book a food delivery slot','Post overseas cards and parcels','Buy wrapping paper and tape','Plan the Christmas Day menu'],['Write and post cards','Order the turkey or main','Buy stocking fillers','Check the decorations and lights','Sort who\'s hosting when','Book any haircuts'],['Check last posting dates','Wrap the presents','Write the big food shop list','Clear out the fridge','Buy batteries','Make the Christmas Eve box'],['Check the turkey is defrosting','Peel and prep the veg','Set the table','Lay out the stockings','Charge phones and cameras','Mince pie and carrot for Santa']];
+document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-xmfill]'); if(!t) return; const [kk,ff,ti]=t.dataset.xmfill.split('|'); const b=listSnap(kk,ff), l=list(kk,ff,6); XM_TL[+ti].forEach((x,i)=>{ if(!l[i]) l[i]={}; if(!l[i].t) l[i].t=x; }); saveList(kk,ff,b); rerender(); });
 function vChristmas(k,head){
   const now=curDay(), xm=mk(now.getMonth()===11&&now.getDate()>25?now.getFullYear()+1:now.getFullYear(),11,25), days=Math.max(0,Math.round((xm-now)/864e5));
   /* v171: one list per person (people.i.{name,budget,items.j.{t,price,c}}); the old single gift list still shows if it has anything in it */
@@ -4265,11 +4305,23 @@ function vChristmas(k,head){
     <div class="xmpf"><button class="add" data-add="${k}|${f}.items">+ Add</button>${sp||b?`<span>${M(sp)}${b?' of '+M(b):''} spent</span>`:''}</div></div>`; }).join('');
   const ic=d=>`<svg class="xmic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, IC={gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',tick:'<path d="M5 12.5l4.5 4.5L19 7"/>',card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',plate:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6L3.4 9.2l6-.6z"/>'};
   const snow='<svg class="xmsnow" viewBox="0 0 120 60" aria-hidden="true"><g><path d="M12 6v12M6 9l12 6M6 15l12-6"/><path d="M100 30v10M95 32.5l10 5M95 37.5l10-5"/><path d="M70 6v8M66 8l8 4M66 12l8-4"/><path d="M34 40v8M30 42l8 4M30 46l8-4"/></g></svg>';
-  return head+`<div class="tgrid xmas" style="grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr)"><div class="col">
-    <div class="xmtop"><div class="xmcd">${snow}<b>${days}</b><span>sleep${days===1?'':'s'} until Christmas</span></div><div class="xmstats"><div><span>Gift budget</span><b>${money_(bud)}</b></div><div><span>Spent so far</span><b>${money_(spent)}</b></div><div><span>Gifts bought</span><b>${got}<small> of ${who.length}</small></b></div></div></div>
-    <div class="blk"><p class="lbl">${ic(IC.gift)}Christmas lists <span class="hint">tick it when it's bought</span></p><div class="xmpg">${pcards}</div><button class="add" data-add="${k}|people">+ Add person</button>${old.length?`<p class="lbl" style="margin-top:14px">${ic(IC.gift)}Gift list</p>${tbl(k,'gifts',['Who','Gift idea','Budget','Spent','Bought','Wrapped'],[['who'],['gift'],['budget','num'],['spent','num'],['bought','chk'],['wrapped','chk']],0,true)}`:''}</div></div>
-    <div class="col"><div class="blk"><p class="lbl">${ic(IC.tick)}Christmas to do</p>${checklist(k,'todo',{min:7,ph:'Order the turkey'})}</div><div class="blk"><p class="lbl">${ic(IC.card)}Cards to send</p>${checklist(k,'cards',{min:5,ph:'Grandma and Grandad'})}</div></div>
-    <div class="col"><div class="blk"><p class="lbl">${ic(IC.plate)}Christmas Day menu</p>${[['starter','Starter'],['main','Main'],['sides','Sides'],['dessert','Dessert'],['drinks','Drinks']].map(([f,n])=>`<div class="xmm"><span>${n}</span>${inp(k,'menu.'+f,'')}</div>`).join('')}</div><div class="blk grow"><p class="lbl">${ic(IC.star)}Traditions and plans</p>${area(k,'plans','Christmas Eve box, films, who\'s hosting...','box white fill')}</div></div></div>`;
+  const T=UI.xmt||'gifts', tabs=[['gifts','Gifts'],['timeline','Countdown'],['day','Christmas Day'],['extras','Other bits']];
+  const TL=[['w3','3 weeks before',['Finish everyone\'s gift lists','Order gifts online','Book a food delivery slot','Post overseas cards and parcels','Buy wrapping paper and tape','Plan the Christmas Day menu']],
+    ['w2','2 weeks before',['Write and post cards','Order the turkey or main','Buy stocking fillers','Check the decorations and lights','Sort who\'s hosting when','Book any haircuts']],
+    ['w1','1 week before',['Check last posting dates','Wrap the presents','Write the big food shop list','Clear out the fridge','Buy batteries','Make the Christmas Eve box']],
+    ['eve','Christmas Eve',['Check the turkey is defrosting','Peel and prep the veg','Set the table','Lay out the stockings','Charge phones and cameras','Mince pie and carrot for Santa']]];
+  const bar=`<div class="xmtabs" role="tablist">${tabs.map(([v,n])=>`<button role="tab" aria-selected="${T===v}" class="${T===v?'on':''}" data-ui="xmt|${v}">${n}</button>`).join('')}<span class="xmsl">${days} sleep${days===1?'':'s'} to go</span></div>`;
+  const C=(cols,html)=>`<div class="tgrid xmas2" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${html}</div>`, B=(icn,t,body,cls='')=>`<div class="blk ${cls}"><p class="lbl">${ic(icn)}${t}</p>${body}</div>`;
+  const cal='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', clock='<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', ppl='<circle cx="9" cy="9" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 6.5a2.6 2.6 0 0 1 0 5M17.5 14.6c1.6.5 2.6 1.9 3 4.4"/>', bag='<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>';
+  let body;
+  if(T==='timeline') body=C(4,TL.map(([f,n,sug],ti)=>{ const empty=!list(k,'tl.'+f,6).some(r=>r&&r.t); return `<div class="col">${B(cal,n,checklist(k,'tl.'+f,{min:6,ph:sug})+(empty?`<button class="xmfill" data-xmfill="${k}|tl.${f}|${ti}">Use these ideas</button>`:''),'grow')}</div>`; }).join(''));
+  else if(T==='day') body=C(3,`<div class="col">${B(IC.plate,'Christmas Day menu',[['starter','Starter'],['main','Main'],['sides','Sides'],['dessert','Dessert'],['drinks','Drinks']].map(([f,n])=>`<div class="xmm"><span>${n}</span>${inp(k,'menu.'+f,'')}</div>`).join(''))}${B(ppl,'Who\'s coming',checklist(k,'guests',{min:5,ph:'Nan and Grandad'}),'grow')}</div>
+    <div class="col">${B(clock,'Timings for the day',checklist(k,'timing',{min:10,ph:['9am  Turkey in the oven','11am  Presents','1pm  Veg on','2pm  Dinner','3pm  King\'s Speech']}),'grow')}</div>
+    <div class="col">${B(IC.star,'Traditions and plans',area(k,'plans','Christmas Eve box, films, who\'s hosting...','box white fill'),'grow')}</div>`);
+  else if(T==='extras') body=C(4,`<div class="col">${B(IC.tick,'Christmas to do',checklist(k,'todo',{min:8,ph:'Order the turkey'}),'grow')}</div><div class="col">${B(IC.card,'Cards to send',checklist(k,'cards',{min:8,ph:'Grandma and Grandad'}),'grow')}</div><div class="col">${B(bag,'Food shop',checklist(k,'food',{min:8,ph:'Pigs in blankets'}),'grow')}</div><div class="col">${B(IC.gift,'Wrapping and decorations',checklist(k,'deco',{min:8,ph:'Sellotape'}),'grow')}</div>`);
+  else body=`<div class="tgrid xmas2 xmgifts" style="grid-template-columns:minmax(0,1fr)"><div class="col"><div class="xmtop"><div class="xmcd">${snow}<b>${days}</b><span>sleep${days===1?'':'s'} until Christmas</span></div><div class="xmstats"><div><span>Gift budget</span><b>${money_(bud)}</b></div><div><span>Spent so far</span><b>${money_(spent)}</b></div><div><span>Gifts bought</span><b>${got}<small> of ${who.length}</small></b></div></div></div>
+    <div class="blk"><p class="lbl">${ic(IC.gift)}Christmas lists <span class="hint">tick it when it's bought</span></p><div class="xmpg">${pcards}</div><button class="add" data-add="${k}|people">+ Add person</button>${old.length?`<p class="lbl" style="margin-top:14px">${ic(IC.gift)}Gift list</p>${tbl(k,'gifts',['Who','Gift idea','Budget','Spent','Bought','Wrapped'],[['who'],['gift'],['budget','num'],['spent','num'],['bought','chk'],['wrapped','chk']],0,true)}`:''}</div></div></div>`;
+  return head+bar+body;
 }
 /* events */
 function vEvents(k,head){
