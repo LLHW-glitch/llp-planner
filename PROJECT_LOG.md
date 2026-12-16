@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 16 Dec 2026, live v171b, preview v173
+Last updated: 16 Dec 2026, live v171c, preview v174
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -461,3 +461,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 16 Dec: Christina OK'd; v170 (rainbow bonus templates) + v171 (Christmas lists per person) rolled out to everyone (index.html = beta.html). Checked an old-style gift list still shows and counts in the totals, so no customer data is lost.
 - 16 Dec (v172 PREVIEW at /beta?demo#tpl-gratitude): Gratitude journal nudge. When today's entry is empty, an animated card (flowing rainbow border, ringing bell with sparkles, pulsing button) says 'Today's page is waiting for you'. 'Remind me every day' opens a time picker (5am to 11:30pm, saved as settings.gtime) and 'Add to my calendar' makes a repeating daily event that links back to the page (Google: recur=RRULE:FREQ=DAILY; Apple: /api/ics now takes r=daily, adding RRULE + an alert, and u= for an app.liveloveplanners.com link only). Sets settings.gremind so the button then reads 'Reminder set for 8am · Change'. The × hides it for today only (settings.gnudgeOff = today's date, so it syncs across devices; compare as String because data-set turns digits into a number). Hidden once anything other than the mood is filled in. Reduced-motion users get no animation. dailyLink() helper can be reused on other pages.
 - 16 Dec (v171b live with Christina's OK, v173 = v172 + same fix on preview): Christina couldn't add more Christmas lists or gifts on her laptop. fitAll() marks an overflowing column .full, which hides every + Add button. The Christmas lists column now scrolls (overflow-y:auto, which fitAll skips), so each person's '+ Add' (more gifts) and '+ Add person' always show. Tested at 1000x640.
+- 16 Dec (v171c live with Christina's OK, v174 preview): Christmas lists jumped back to the top after ticking a box or typing a price. rerender() only kept the scroll position of .scroll elements; it now keeps .col too, so any scrolling column stays put.

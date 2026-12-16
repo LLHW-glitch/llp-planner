@@ -4991,9 +4991,9 @@ function fitAll(){
 function rerender(){
   const a=document.activeElement, isText=a&&a.dataset&&a.dataset.k&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='checkbox'));
   const id=isText?[a.dataset.k,a.dataset.f]:null; let pos=null; try{ pos=isText?a.selectionStart:null; }catch(e){}
-  const sc=[...sheet.querySelectorAll('.scroll')].map(e=>e.scrollTop), y=window.scrollY;
+  const sc=[...sheet.querySelectorAll('.scroll,.col')].map(e=>e.scrollTop), y=window.scrollY;
   document.body.classList.add('calm'); render();
-  sheet.querySelectorAll('.scroll').forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; }); window.scrollTo(0,y);
+  sheet.querySelectorAll('.scroll,.col').forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; }); window.scrollTo(0,y);
   if(window._just){ const j=sheet.querySelector(`[data-k="${_just[0]}"][data-f="${_just[1]}"]`); if(j) j.classList.add('just'); window._just=null; }
   if(id){ const el=sheet.querySelector(`[data-k="${id[0]}"][data-f="${id[1]}"]`); if(el){ el.focus({preventScroll:true}); try{ if(pos!=null) el.setSelectionRange(pos,pos); }catch(e){} } }
 }
