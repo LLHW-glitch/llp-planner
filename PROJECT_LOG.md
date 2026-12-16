@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 16 Dec 2026, live v171c, preview v174
+Last updated: 16 Dec 2026, live v171c, preview v175
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -462,3 +462,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 16 Dec (v172 PREVIEW at /beta?demo#tpl-gratitude): Gratitude journal nudge. When today's entry is empty, an animated card (flowing rainbow border, ringing bell with sparkles, pulsing button) says 'Today's page is waiting for you'. 'Remind me every day' opens a time picker (5am to 11:30pm, saved as settings.gtime) and 'Add to my calendar' makes a repeating daily event that links back to the page (Google: recur=RRULE:FREQ=DAILY; Apple: /api/ics now takes r=daily, adding RRULE + an alert, and u= for an app.liveloveplanners.com link only). Sets settings.gremind so the button then reads 'Reminder set for 8am · Change'. The × hides it for today only (settings.gnudgeOff = today's date, so it syncs across devices; compare as String because data-set turns digits into a number). Hidden once anything other than the mood is filled in. Reduced-motion users get no animation. dailyLink() helper can be reused on other pages.
 - 16 Dec (v171b live with Christina's OK, v173 = v172 + same fix on preview): Christina couldn't add more Christmas lists or gifts on her laptop. fitAll() marks an overflowing column .full, which hides every + Add button. The Christmas lists column now scrolls (overflow-y:auto, which fitAll skips), so each person's '+ Add' (more gifts) and '+ Add person' always show. Tested at 1000x640.
 - 16 Dec (v171c live with Christina's OK, v174 preview): Christmas lists jumped back to the top after ticking a box or typing a price. rerender() only kept the scroll position of .scroll elements; it now keeps .col too, so any scrolling column stays put.
+- 16 Dec (v175 PREVIEW, built on v174 so it also has the gratitude reminder): Christmas planner split into tabs (UI.xmt): Gifts (countdown, totals, person lists), Countdown (3 weeks / 2 weeks / 1 week before / Christmas Eve checklists at tl.w3/w2/w1/eve, ghost ideas per row via rowsHtml ph arrays, 'Use these ideas' button fills empty rows, data-xmfill + XM_TL), Christmas Day (menu, Who's coming = guests, Timings = timing, Traditions = plans), Other bits (todo, cards, food, deco). All existing fields keep their keys, so nothing is lost. Every column scrolls instead of hiding + Add.
