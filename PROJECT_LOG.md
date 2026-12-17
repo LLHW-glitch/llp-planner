@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 17 Dec 2026, v176 live
+Last updated: 17 Dec 2026, v176 live; dream edition demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -466,3 +466,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 16 Dec: Christina said 'Roll out'. v175 (Christmas planner tabs + gratitude reminder + scroll fixes) is live for everyone (index.html = beta.html). Checked every existing Christmas field (people, gifts, todo, cards, menu, plans) still renders.
 - 16 Dec (v176 PREVIEW): Search 'Pick up where you left off' only ever showed Bonus templates because recentAdd() read the title from .ph h1, which template pages don't have. Now uses .banner h1 / the template's h1 on #tpl and #pg pages, and falls back to the page name (Month, Week) elsewhere. Titles are title case. Waiting for Christina's OK to go live.
 - 17 Dec: Christina said yes; v176 (search 'Pick up where you left off' shows the exact template) is live for everyone (index.html = beta.html).
+
+## Dream edition demo (17 Dec, preview only)
+- New page app.liveloveplanners.com/dream (file `app/dream.html`), built by `python3 dream/build.py` = live `app/index.html` + `dream/layer.js` + `dream/layer.css`. Live planner (`index.html`) is untouched.
+- Adds: intro screen (2027 countdown), 20-minute dream session (Missy's method: reflect, 3 areas, 3 goals each with photos, blockers, helpers, habits into the habit tracker, check-in day), Dreams page (#dreams: swipe cards, then two journal pages per dream: photo, why, where it stands counter, steps with + Today and calendar reminder, blockers, helpers, books, skills, inspiration, deadline with calendar link), dashboard dream spotlight with star sky (replaces vision card when dreams exist), bottom tabs (Home, Dreams, Habits, Today, Week, Month, Money, Tasks), seasonal sky particles, dream film, monthly wrapped, star fly on ticks.
+- Data: doc('dreams') {wins, areas, blockers, plan, helpers, checkin, list:[dream]}. Sample dreams via `?demo&sample` (dmSeed).
+- Demo link: /dream?demo&sample. Rebuild after any change to index.html so the demo stays in step.
+- To do next (Christina's list): day page sections on/off incl meals + spending, add-as-I-go daily pages, habits I'm letting go, week list/schedule look, month side panels, then decide if/when the dream layer goes into the live planner.
