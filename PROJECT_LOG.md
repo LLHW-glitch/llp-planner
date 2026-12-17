@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 16 Dec 2026, v175 live, v176 preview
+Last updated: 17 Dec 2026, v176 live
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -465,3 +465,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - 16 Dec (v175 PREVIEW, built on v174 so it also has the gratitude reminder): Christmas planner split into tabs (UI.xmt): Gifts (countdown, totals, person lists), Countdown (3 weeks / 2 weeks / 1 week before / Christmas Eve checklists at tl.w3/w2/w1/eve, ghost ideas per row via rowsHtml ph arrays, 'Use these ideas' button fills empty rows, data-xmfill + XM_TL), Christmas Day (menu, Who's coming = guests, Timings = timing, Traditions = plans), Other bits (todo, cards, food, deco). All existing fields keep their keys, so nothing is lost. Every column scrolls instead of hiding + Add.
 - 16 Dec: Christina said 'Roll out'. v175 (Christmas planner tabs + gratitude reminder + scroll fixes) is live for everyone (index.html = beta.html). Checked every existing Christmas field (people, gifts, todo, cards, menu, plans) still renders.
 - 16 Dec (v176 PREVIEW): Search 'Pick up where you left off' only ever showed Bonus templates because recentAdd() read the title from .ph h1, which template pages don't have. Now uses .banner h1 / the template's h1 on #tpl and #pg pages, and falls back to the page name (Month, Week) elsewhere. Titles are title case. Waiting for Christina's OK to go live.
+- 17 Dec: Christina said yes; v176 (search 'Pick up where you left off' shows the exact template) is live for everyone (index.html = beta.html).

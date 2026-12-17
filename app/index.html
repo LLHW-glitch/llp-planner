@@ -5194,7 +5194,9 @@ function searchAll(q){
 const RECENT_K='llp27-recent';
 function recentGet(){ try{ const l=JSON.parse(localStorage.getItem(RECENT_K)||'[]'); return Array.isArray(l)?l:[]; }catch(e){ return []; } }
 function recentAdd(){ const h=(location.hash||'#dashboard').split('?')[0]; if(/^#(setup|settings|try)?$/.test(h)&&h!=='#dashboard'&&h!=='') return;
-  let t=h==='#dashboard'||h==='#'?'Dashboard':((sheet&&sheet.querySelector('.ph h1'))||{}).textContent; if(!t) return; t=String(t).trim().slice(0,60);
+  let t=h==='#dashboard'||h==='#'?'Dashboard':((sheet&&sheet.querySelector(/^#(tpl|pg)/.test(h)?'.ph h1,.banner h1,h1':'.ph h1,.banner h1'))||{}).textContent;
+  /* v176: bonus templates and pages without a .ph title were never saved, so 'where you left off' only ever showed Bonus templates */
+  if(!t||!String(t).trim()){ const r=h.slice(1).split(/[\/-]/)[0]; t=r?r.replace(/^tpl$/,'Template'):''; } if(!t) return; t=String(t).trim().replace(/\s+/g,' ').slice(0,60).replace(/\b\w/g,c=>c.toUpperCase());
   let l=recentGet().filter(x=>x&&x.h!==h); l.unshift({h,t,at:Date.now()}); l=l.slice(0,8); try{ localStorage.setItem(RECENT_K,JSON.stringify(l)); }catch(e){} }
 addEventListener('hashchange',()=>setTimeout(recentAdd,350)); setTimeout(recentAdd,1800);
 function agoTxt(t){ const m=Math.round((Date.now()-t)/6e4); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' day'+(Math.round(m/1440)>1?'s':'')+' ago'; }
