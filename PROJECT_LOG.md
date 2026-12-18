@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v4 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v5 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -481,3 +481,12 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Dreams page fits one screen on desktop: left rail (areas + film + add), photo card with goal page opening beside it, tabs Action plan / Mindset / Support.
 - Mobile pass: iOS-style dock, header gear top right, Today in a sensible order with empty hours hidden (All hours toggle), compact week rows, habits stacked, no sideways scroll.
 - Files: dream/standalone/v3.html (first overhaul), v4.html (purple sunset + mobile) -> app/dream.html.
+
+### Dream edition v5 (18 Dec)
+- Card titles now big serif with an icon tile; "Open day" style text links replaced by round arrow icons. Shorter labels everywhere (Focus, Top 3, Keep, Let go, Savings...) and far fewer helper sentences (ADHD-friendly).
+- Home hero: greeting, days to 2027, a bold "Up next" tile with one big tick (moves to the next thing), and 4 progress rings (to do, habits, stars, spent).
+- Dock: Week and Month removed, new "2027" tab = year at a glance (12 mini months; tap a day -> Today, week number -> Week, month name -> Month). Week/Month headers have a "< 2027" back pill.
+- Week schedule: column lines, today column tinted, filled slots as coloured blocks; on phones a 7-day strip with one day's timeline.
+- Dreams on phone: area chips are proper pills with icons; cards slide one at a time.
+- Ticks give a little confetti burst (and a tiny buzz on Android).
+- File: dream/standalone/v5.html -> app/dream.html.
