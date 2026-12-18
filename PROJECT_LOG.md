@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v6 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v7 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -493,3 +493,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ### Dream edition v6 (18 Dec)
 - Ocean colour scheme replaced by Midnight blue (near-black navy sky, navy accents, periwinkle highlights). Anyone on Ocean moves to Midnight blue automatically. File: dream/standalone/v6.html.
+
+### Dream edition v7 (18 Dec)
+- 6 bold colour schemes only: Purple sunset (default), Midnight blue, Berry pink, Golden hour, Emerald, Ruby wine. Old light schemes move to the nearest bold one.
+- Dark mode: Light / Dark / Match my phone in settings. Dark cards, lighter accents, dimmed sky.
+- Dream goal panel redone: big progress ring, three icon tiles (deadline month, Remind, Edit), icon tabs Plan / Why / Help, no repeated title or label text. Counter is an icon tile.
+- File: dream/standalone/v7.html.
