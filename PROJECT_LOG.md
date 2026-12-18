@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v8 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v9 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -502,3 +502,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ### Dream edition v8 (18 Dec)
 - Midnight blue is always dark (navy cards, no white). Dark mode cards in every scheme are tinted with that scheme's deep colour instead of grey. File: dream/standalone/v8.html.
+
+### Dream edition v9 (18 Dec)
+- No small uppercase header lines above page titles anywhere (e.g. 'Vision 2027' removed). Week/Month keep a '< 2027' back button in the action row; Home shows the date as a chip.
+- Dream cards, the Home dream spotlight and the dream film show a frosted glass icon badge for the life area instead of the word (money, home, heart, me, career...). File: dream/standalone/v9.html.
