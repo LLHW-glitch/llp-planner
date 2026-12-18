@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 17 Dec 2026, v176 live; dream edition demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v4 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -474,3 +474,10 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Data: doc('dreams') {wins, areas, blockers, plan, helpers, checkin, list:[dream]}. Sample dreams via `?demo&sample` (dmSeed).
 - Demo link: /dream (tap See an example). Rebuild after any change to index.html so the demo stays in step.
 - To do next (Christina's list): day page sections on/off incl meals + spending, add-as-I-go daily pages, habits I'm letting go, week list/schedule look, month side panels, then decide if/when the dream layer goes into the live planner.
+
+### Dream edition v4 (18 Dec)
+- Full overhaul of /dream: no cursive anywhere (Cormorant Garamond + Jost), new page header pattern (small uppercase line + title with italic accent), even card spacing, 36px lines, stronger white dock.
+- Default colour scheme is now "Purple sunset" (deep violet to magenta to peach, sun glow, snow). Other schemes: Lilac dusk, Blush, Sage, Champagne, Ocean. Saved demo state moves to Purple sunset once.
+- Dreams page fits one screen on desktop: left rail (areas + film + add), photo card with goal page opening beside it, tabs Action plan / Mindset / Support.
+- Mobile pass: iOS-style dock, header gear top right, Today in a sensible order with empty hours hidden (All hours toggle), compact week rows, habits stacked, no sideways scroll.
+- Files: dream/standalone/v3.html (first overhaul), v4.html (purple sunset + mobile) -> app/dream.html.
