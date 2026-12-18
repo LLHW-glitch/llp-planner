@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v10 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v11 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -511,3 +511,8 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Day page sections each have their own look: Meals = four plates with icons (breakfast cup, lunch bowl, dinner plate and cutlery, snack apple); Water = a glass that fills with moving water, +/- and drop counter; Spending = a bank card showing spent today with bank-style payment rows; Grateful = cream journal page with margin line and ribbon; Notes = spiral dot-grid notebook; Energy = tappable 5-cell battery that changes colour, bolt when full.
 - Schedule set in settings: day starts (5-9am), day ends (5-11pm), slots every 30 min or hour. All slots always shown; current slot highlighted on today.
 - Desktop columns: Focus/Top 3/To do/Grateful | Schedule/Water/Energy | Meals/Spending/Notes. File: dream/standalone/v10.html.
+
+### Dream edition v11 (18 Dec)
+- New colour moods (approved mockup): Purple Sunset (default), Midnight Blue, Berry Pink, Onyx (black), Emerald, Cherry Velvet. Each has a glowing light source at the bottom, frosted glass cards, white text, and buttons/ticks/rings that glow in the mood's gradient. Golden Hour -> Onyx and Ruby Wine -> Cherry Velvet for anyone who had them. Light/Dark setting removed (every mood is now the glowing dark style).
+- Day page: Grateful = three glowing points with italic lines that fade + streak chip; Water = 8 glass tumblers that fill in the mood colour, + Glass button, glowing progress line; Energy = sleek glass battery that fills smoothly, tap a level (Low/Meh/Okay/Good/Charged). Notes is a glass dot-grid notebook.
+- Mockup: /home/claude/mock/colour-moods-mockup-v2.png. File: dream/standalone/v11.html.
