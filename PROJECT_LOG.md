@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v7 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v8 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -499,3 +499,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Dark mode: Light / Dark / Match my phone in settings. Dark cards, lighter accents, dimmed sky.
 - Dream goal panel redone: big progress ring, three icon tiles (deadline month, Remind, Edit), icon tabs Plan / Why / Help, no repeated title or label text. Counter is an icon tile.
 - File: dream/standalone/v7.html.
+
+### Dream edition v8 (18 Dec)
+- Midnight blue is always dark (navy cards, no white). Dark mode cards in every scheme are tinted with that scheme's deep colour instead of grey. File: dream/standalone/v8.html.

@@ -484,14 +484,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const IMG={money:'/sample/vision/sunset.jpg',self:'/sample/vision/toast.jpg',home:'/sample/vision/tulips.jpg',love:'/sample/vision/rose.png',career:'/sample/vision/madeformore.png'};
 const PAL={sunset:{n:'Purple sunset',c:['#8e2f7a','#f3c0d8','#2e1740'],sky:['#3b1d5e','#6a2c86','#a83f8c','#e0698a','#f6a07f'],sun:'rgba(255,196,150,.55)',h:'#ffd3c0'},
- midnight:{n:'Midnight blue',c:['#24357f','#cdd5f2','#070b26'],sky:['#02030f','#050a24','#0a1338','#13204f','#1d2c66'],sun:'rgba(120,145,230,.28)',h:'#c3ceff'},
+ midnight:{n:'Midnight blue',c:['#24357f','#cdd5f2','#070b26'],sky:['#02030f','#050a24','#0a1338','#13204f','#1d2c66'],sun:'rgba(120,145,230,.28)',h:'#c3ceff',dk:1},
  berry:{n:'Berry pink',c:['#c2185b','#f8c1d9','#3d0a22'],sky:['#2b0420','#5c0b3e','#99135e','#d62f7a','#f57aa8'],sun:'rgba(255,190,220,.45)',h:'#ffd0e4'},
  golden:{n:'Golden hour',c:['#c4561a','#fbd3b4','#3d1a08'],sky:['#2a0f1f','#6b1f2e','#b5402f','#e8773a','#f9b56a'],sun:'rgba(255,220,150,.55)',h:'#ffe1b0'},
  emerald:{n:'Emerald',c:['#0f7a5c','#bfe8d6','#062b22'],sky:['#021a16','#04332b','#0a5246','#127463','#2fa08a'],sun:'rgba(160,240,210,.3)',h:'#b8f2dc'},
  wine:{n:'Ruby wine',c:['#9b1c31','#f3c3cb','#33060f'],sky:['#1a0308','#3d0812','#6b0f22','#9b1c31','#c94a5a'],sun:'rgba(255,170,170,.35)',h:'#ffc9cf'}};
 const DM=matchMedia('(prefers-color-scheme: dark)');
 const mixW=(h,t)=>{const n=parseInt(h.slice(1),16),R=n>>16,G=n>>8&255,B=n&255,f=x=>Math.round(x+(255-x)*t);return `rgb(${f(R)},${f(G)},${f(B)})`};
-const isDark=()=>S.mode==='dark'||(S.mode==='auto'&&DM.matches);
+const isDark=()=>!!(PAL[S.palette]||{}).dk||S.mode==='dark'||(S.mode==='auto'&&DM.matches);
+const rgbOf=(h,t)=>{const n=parseInt(h.slice(1),16),f=x=>Math.round(x+(255-x)*t);return f(n>>16)+','+f(n>>8&255)+','+f(n&255)};
 const ROOMS={
  home:{n:'Home',img:'home',aff:'I come home to a life I love',d:['I live in a home that feels like us','Every room is calm and clutter-free','We host Sunday dinners at ours'],s:['Declutter one drawer|10 min','Save one home I love to my board|3 min','Plan next week\u2019s meals|10 min']},
  money:{n:'Money',img:'money',aff:'Financial freedom is my new normal',d:['I have 3 months of bills saved','My business pays me every month','I\u2019m debt-free by December'],s:['Move \u00a320 into savings|2 min','Cancel one subscription I don\u2019t use|5 min','Write my income goal for the month|5 min']},
@@ -580,7 +581,7 @@ function burst(el){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}if(RM.
 function season(){if(S.season!=='auto')return S.season;const m=NOW.getMonth();return m<2||m===11?'winter':m<5?'spring':m<8?'summer':'autumn'}
 function theme(){const P=PAL[S.palette]||PAL.sunset,r=document.documentElement.style,D=isDark(),set=(a,b)=>r.setProperty(a,b);
  P.sky.forEach((c,i)=>set('--s'+(i+1),c));set('--sun',P.sun);set('--hd','#fff');set('--hd2',P.h);set('--hdm','rgba(255,255,255,.78)');set('--fill2',P.c[2]);
- if(D){set('--a',mixW(P.c[0],.38));set('--a2',mixW(P.c[0],.12));set('--deep','#f6eef8');set('--ink','#f6eef8');set('--soft','#bcaec6');set('--fill',P.c[0]);set('--wh','#1f1729');set('--whr','34,25,46');set('--card','rgba(26,18,36,.74)');set('--line','rgba(255,255,255,.14)');set('--line2','rgba(255,255,255,.07)')}
+ if(D){set('--a',mixW(P.c[0],.38));set('--a2',mixW(P.c[0],.12));set('--deep','#f6eef8');set('--ink','#f6eef8');set('--soft','#bcaec6');set('--fill',P.c[0]);set('--wh','rgb('+rgbOf(P.c[2],.1)+')');set('--whr',rgbOf(P.c[2],.1));set('--card','rgba('+rgbOf(P.c[2],.03)+',.8)');set('--line','rgba(255,255,255,.14)');set('--line2','rgba(255,255,255,.07)')}
  else{set('--a',P.c[0]);set('--a2',P.c[1]);set('--deep',P.c[2]);set('--ink',P.c[2]);set('--soft','#86687a');set('--fill',P.c[2]);set('--wh','#fff');set('--whr','255,255,255');set('--card','rgba(255,255,255,.82)');set('--line','rgba(59,24,48,.12)');set('--line2','rgba(59,24,48,.07)')}
  document.body.classList.toggle('dark',D);document.documentElement.style.colorScheme=D?'dark':'light';
  document.querySelector('meta[name=theme-color]').content=P.sky[0];startSky()}
