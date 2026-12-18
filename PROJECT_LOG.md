@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v5 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v6 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -490,3 +490,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Dreams on phone: area chips are proper pills with icons; cards slide one at a time.
 - Ticks give a little confetti burst (and a tiny buzz on Android).
 - File: dream/standalone/v5.html -> app/dream.html.
+
+### Dream edition v6 (18 Dec)
+- Ocean colour scheme replaced by Midnight blue (near-black navy sky, navy accents, periwinkle highlights). Anyone on Ocean moves to Midnight blue automatically. File: dream/standalone/v6.html.

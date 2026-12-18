@@ -487,7 +487,7 @@ const PAL={sunset:{n:'Purple sunset',c:['#8e2f7a','#f3c0d8','#2e1740'],sky:['#3b
  blush:{n:'Blush',c:['#9e3a63','#f1c6d6','#3b1830'],sky:['#e2d6f2','#ecd9ee','#f6dde8','#fbe8ea','#fff6f1'],sun:'rgba(255,255,255,.6)'},
  sage:{n:'Sage',c:['#4b7a5e','#c6dccd','#1e3527'],sky:['#d6e6dc','#e3eee4','#eef4ea','#f7f6ee','#fffaf3'],sun:'rgba(255,255,255,.6)'},
  champagne:{n:'Champagne',c:['#a06f2a','#ecd6ad','#3a2810'],sky:['#f0dfc6','#f4e4cf','#f8eadb','#fcf1e6','#fff8f0'],sun:'rgba(255,255,255,.6)'},
- ocean:{n:'Ocean',c:['#2c6a99','#bfd8ec','#14304a'],sky:['#1f3d66','#2f5f8f','#5f8fbf','#a9c7e2','#e9f1f8'],dark:1,sun:'rgba(255,240,220,.5)'}};
+ midnight:{n:'Midnight blue',c:['#24357f','#cdd5f2','#070b26'],sky:['#02030f','#050a24','#0a1338','#13204f','#1d2c66'],dark:1,sun:'rgba(120,145,230,.28)'}};
 const ROOMS={
  home:{n:'Home',img:'home',aff:'I come home to a life I love',d:['I live in a home that feels like us','Every room is calm and clutter-free','We host Sunday dinners at ours'],s:['Declutter one drawer|10 min','Save one home I love to my board|3 min','Plan next week\u2019s meals|10 min']},
  money:{n:'Money',img:'money',aff:'Financial freedom is my new normal',d:['I have 3 months of bills saved','My business pays me every month','I\u2019m debt-free by December'],s:['Move \u00a320 into savings|2 min','Cancel one subscription I don\u2019t use|5 min','Write my income goal for the month|5 min']},
@@ -528,7 +528,7 @@ const mkDream=(k,j,fill)=>{const R=ROOMS[k];return{room:k,t:fill?R.d[j]:'',img:j
 const blank=()=>({v:2,cal:'google',name:'',palette:'sunset',pv3:1,season:'auto',daily:'asgo',secs:{focus:1,sched:1,top:1,todo:1,meals:1,spend:1,water:1,energy:1,grat:1,notes:1},tabs:{money:1,tasks:1},done:false,wins:['','',''],pick:[],dreams:[],blockers:[],plan:'',helpers:['','',''],checkin:'Last Sunday',days:{},weeks:{},months:{},habits:[],quit:[],tasks:[],bills:[],income:'',saved:'',pots:[],view:'intro',wm:'list'});
 let S=blank();
 try{const j=localStorage.getItem('llp-dream27');if(j)S=Object.assign(blank(),JSON.parse(j),{})}catch(e){}
-if(!S.pv3||!PAL[S.palette]){S.palette='sunset';S.pv3=1}
+if(S.palette==='ocean')S.palette='midnight';if(!S.pv3||!PAL[S.palette]){S.palette='sunset';S.pv3=1}
 const save=()=>{try{localStorage.setItem('llp-dream27',JSON.stringify(S))}catch(e){}};
 function example(){const s=blank();s.name='Christina';s.done=true;s.wins=['Finally launched my shop','Kept my Sunday reset going for 3 months','Said yes to the scary thing'];s.pick=['money','home','self','love','career'];
  s.dreams=s.pick.flatMap(k=>[0,1,2].map(j=>mkDream(k,j,true)));
@@ -575,7 +575,7 @@ function burst(el){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}if(RM.
 /* sky */
 function season(){if(S.season!=='auto')return S.season;const m=NOW.getMonth();return m<2||m===11?'winter':m<5?'spring':m<8?'summer':'autumn'}
 function theme(){const P=PAL[S.palette]||PAL.sunset,r=document.documentElement.style;[['--a',P.c[0]],['--a2',P.c[1]],['--deep',P.c[2]],['--ink',P.c[2]],['--sun',P.sun]].forEach(([a,b])=>r.setProperty(a,b));P.sky.forEach((c,i)=>r.setProperty('--s'+(i+1),c));
- if(P.dark){r.setProperty('--hd','#fff');r.setProperty('--hd2',S.palette==='ocean'?'#ffe2c4':'#ffd3c0');r.setProperty('--hdm','rgba(255,255,255,.78)')}else{r.setProperty('--hd',P.c[2]);r.setProperty('--hd2',P.c[0]);r.setProperty('--hdm','rgba(59,24,48,.6)')}
+ if(P.dark){r.setProperty('--hd','#fff');r.setProperty('--hd2',S.palette==='midnight'?'#c3ceff':'#ffd3c0');r.setProperty('--hdm','rgba(255,255,255,.78)')}else{r.setProperty('--hd',P.c[2]);r.setProperty('--hd2',P.c[0]);r.setProperty('--hdm','rgba(59,24,48,.6)')}
  document.querySelector('meta[name=theme-color]').content=P.sky[0];startSky()}
 const cv=$('#sky'),cx=cv.getContext('2d');let P=[],raf=0;
 function startSky(){cancelAnimationFrame(raf);const dp=Math.min(2,devicePixelRatio||1),w=cv.width=innerWidth*dp,h=cv.height=innerHeight*dp,s=season(),ny=(NOW.getMonth()===11&&NOW.getDate()>=20)||(NOW.getMonth()===0&&NOW.getDate()<8);
@@ -862,7 +862,7 @@ $('#st-example').onclick=()=>{const p=S.palette,se=S.season;S=example();S.palett
 $('#st-fresh').onclick=()=>{const p=S.palette;S=blank();S.palette=p;save();$('#sheet').classList.remove('on');theme();go('intro')};
 
 /* boot */
-function start(d){if(d&&d.v===2)S=Object.assign(blank(),d);if(!S.pv3||!PAL[S.palette]){S.palette='sunset';S.pv3=1}theme();go(S.done?(MAIN.includes(S.view)?S.view:'home'):(S.view==='session'?'session':'intro'))}
+function start(d){if(d&&d.v===2)S=Object.assign(blank(),d);if(S.palette==='ocean')S.palette='midnight';if(!S.pv3||!PAL[S.palette]){S.palette='sunset';S.pv3=1}theme();go(S.done?(MAIN.includes(S.view)?S.view:'home'):(S.view==='session'?'session':'intro'))}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 setInterval(()=>{if(S.view==='intro')R.intro()},30000);
