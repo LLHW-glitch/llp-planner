@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v12 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v13 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -520,3 +520,9 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### Dream edition v12 (18 Dec)
 - Dream goal page is solid white (not glass) and everything is in one view, no tabs: area + deadline chips + remind bell, goal title, progress bar with %, steps done, Action steps, then My why and Resources (simple checklist) side by side.
 - Removed: progress ring, Plan/Why/Help tabs, People/Books/Skills/Inspo, blockers, counter, affirmation box. File: dream/standalone/v12.html.
+
+### Dream edition v13 (18 Dec)
+- Action steps: minutes replaced by a Due date pill (tap to pick a date, shows e.g. "15 Jan"); clear "Today" button that adds the step to today's to do and turns into "On today". Per-step calendar icon removed from the goal page.
+- Editing the goal title updates the photo caption as you type.
+- Affirmations are now the user's own per dream ("Add an affirmation for your photo"), shown on the photo only if written. The built-in area affirmations were sample text I wrote; example data keeps one per area so the demo shows it.
+- Placeholder text readable in every colour mood (white 55% on glass, darker on the white goal page). File: dream/standalone/v13.html.
