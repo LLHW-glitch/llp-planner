@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v11 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v12 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -516,3 +516,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - New colour moods (approved mockup): Purple Sunset (default), Midnight Blue, Berry Pink, Onyx (black), Emerald, Cherry Velvet. Each has a glowing light source at the bottom, frosted glass cards, white text, and buttons/ticks/rings that glow in the mood's gradient. Golden Hour -> Onyx and Ruby Wine -> Cherry Velvet for anyone who had them. Light/Dark setting removed (every mood is now the glowing dark style).
 - Day page: Grateful = three glowing points with italic lines that fade + streak chip; Water = 8 glass tumblers that fill in the mood colour, + Glass button, glowing progress line; Energy = sleek glass battery that fills smoothly, tap a level (Low/Meh/Okay/Good/Charged). Notes is a glass dot-grid notebook.
 - Mockup: /home/claude/mock/colour-moods-mockup-v2.png. File: dream/standalone/v11.html.
+
+### Dream edition v12 (18 Dec)
+- Dream goal page is solid white (not glass) and everything is in one view, no tabs: area + deadline chips + remind bell, goal title, progress bar with %, steps done, Action steps, then My why and Resources (simple checklist) side by side.
+- Removed: progress ring, Plan/Why/Help tabs, People/Books/Skills/Inspo, blockers, counter, affirmation box. File: dream/standalone/v12.html.
