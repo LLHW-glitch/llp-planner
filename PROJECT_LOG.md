@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v9 demo at /dream
+Last updated: 18 Dec 2026, v176 live; dream edition v10 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -506,3 +506,8 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### Dream edition v9 (18 Dec)
 - No small uppercase header lines above page titles anywhere (e.g. 'Vision 2027' removed). Week/Month keep a '< 2027' back button in the action row; Home shows the date as a chip.
 - Dream cards, the Home dream spotlight and the dream film show a frosted glass icon badge for the life area instead of the word (money, home, heart, me, career...). File: dream/standalone/v9.html.
+
+### Dream edition v10 (18 Dec)
+- Day page sections each have their own look: Meals = four plates with icons (breakfast cup, lunch bowl, dinner plate and cutlery, snack apple); Water = a glass that fills with moving water, +/- and drop counter; Spending = a bank card showing spent today with bank-style payment rows; Grateful = cream journal page with margin line and ribbon; Notes = spiral dot-grid notebook; Energy = tappable 5-cell battery that changes colour, bolt when full.
+- Schedule set in settings: day starts (5-9am), day ends (5-11pm), slots every 30 min or hour. All slots always shown; current slot highlighted on today.
+- Desktop columns: Focus/Top 3/To do/Grateful | Schedule/Water/Energy | Meals/Spending/Notes. File: dream/standalone/v10.html.
