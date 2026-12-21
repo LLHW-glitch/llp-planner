@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 18 Dec 2026, v176 live; dream edition v13 demo at /dream
+Last updated: 21 Dec 2026, v176 live; dream edition v14 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -526,3 +526,8 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Editing the goal title updates the photo caption as you type.
 - Affirmations are now the user's own per dream ("Add an affirmation for your photo"), shown on the photo only if written. The built-in area affirmations were sample text I wrote; example data keeps one per area so the demo shows it.
 - Placeholder text readable in every colour mood (white 55% on glass, darker on the white goal page). File: dream/standalone/v13.html.
+
+### Dream edition v14 (21 Dec)
+- Christina's own photos for the dream areas: Me (glowing skin portrait), Love (sunset dinner ring), Home (new keys, white kitchen), Family (newborn holding hands), Travel (tropical waterfall). Files in app/sample/vision/, originals kept as PNG, not resized.
+- Family and Travel now have photos; the example now includes Family and Travel dreams (21 dreams). Saved demos get the Family/Travel photo once on their first dream of that area.
+- To do: Money still uses sunset.jpg, which is the same ring photo as Love. Needs its own Money image. Planned: per-area "Choose a photo" picker using images Christina is sorting from her "sort please" folders, plus "Upload your own". File: dream/standalone/v14.html.
