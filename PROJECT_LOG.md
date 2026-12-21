@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 21 Dec 2026, v176 live; dream edition v14 demo at /dream
+Last updated: 21 Dec 2026, v176 live; dream edition v15 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -531,3 +531,7 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 - Christina's own photos for the dream areas: Me (glowing skin portrait), Love (sunset dinner ring), Home (new keys, white kitchen), Family (newborn holding hands), Travel (tropical waterfall). Files in app/sample/vision/, originals kept as PNG, not resized.
 - Family and Travel now have photos; the example now includes Family and Travel dreams (21 dreams). Saved demos get the Family/Travel photo once on their first dream of that area.
 - To do: Money still uses sunset.jpg, which is the same ring photo as Love. Needs its own Money image. Planned: per-area "Choose a photo" picker using images Christina is sorting from her "sort please" folders, plus "Upload your own". File: dream/standalone/v14.html.
+
+### Dream edition v15 (21 Dec)
+- Example now has only 5 dreams, one per area with Christina's photos: Home, Me, Love, Family, Travel (Money and Career removed, no extra dreams per area). Home is the detailed one (why, resources, progress).
+- A browser still holding the old 21-dream example switches to the new one automatically on next visit (colour mood kept). File: dream/standalone/v15.html.
