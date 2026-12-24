@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 24 Dec 2026, v176 live; dream edition v16 demo at /dream
+Last updated: 24 Dec 2026, v176 live; v177 PREVIEW at /beta (Travel + Christmas glow-up); dream edition v16 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -538,3 +538,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 
 ### Dream edition v16 (24 Dec)
 - Fix: Money page Spent card was squashed into one thin column on laptop (its full-width class .c12 was never defined), so item names and amounts overlapped. Now spans the full width; phone unchanged. File: dream/standalone/v16.html.
+- 24 Dec (v177 PREVIEW at /beta?demo&sample#tpl-travel and #tpl-christmas, customers on v176): Travel and Christmas planner glow-up (mockup canvas 'Planner glow-up: Travel & Christmas'). Travel: plane flying a dotted path and drifting clouds in the banner, map been = mint #5fb8a6 / want = peach #f2a07b, 'x days to go' pill from the departure date, cream/mint/blush cards, washi tape, bow on Notes. Christmas: fairy lights and falling snow in the banner, countdown card with swinging bauble, budget card with ribbon progress bar and '£x left', gifts-bought card with gift icons, person cards in blush/sage/gold with bows. Sample mode now has a Santorini trip. Same data fields, display only. Christina's decision: NEW CUSTOMERS ONLY. glowOn() = settings.look===2, set when someone finishes the setup builder (and in sample mode); existing customers have no look flag so keep the old pages. Possible later: a Settings switch so existing customers can opt in. Versions saved in scratchpad dash-app/index-v176-full.html and index-v177-full.html. Waiting for Christina's OK before beta.html goes to index.html.

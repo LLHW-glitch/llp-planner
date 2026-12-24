@@ -2540,6 +2540,65 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
  #sheet>.banner ~ .gengrid:not(:has(>.col:nth-child(2) *)){grid-template-columns:minmax(0,1fr)!important}
  #sheet>.banner ~ .gengrid>.col:empty{display:none}
 }
+
+/* v177 glow-up: Travel + Christmas planner (Instagram-worthy) */
+.banner.glowtr,.banner.glowxm{position:relative;overflow:hidden}
+.gdeco{position:absolute;inset:0;pointer-events:none;z-index:1}
+.glowtr .gcl{position:absolute;left:38%;top:14px;width:70px;height:20px;border-radius:20px;background:#fff;opacity:.85;animation:gdrift 10s ease-in-out infinite alternate}
+.glowtr .gcl2{left:48%;top:auto;bottom:12px;width:90px;opacity:.7;animation-duration:13s}
+.glowtr .gpath{position:absolute;left:31%;top:12px;width:300px;height:70px;overflow:visible}.glowtr .gpath path{fill:none;stroke:#e7a3b6;stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.glowtr .gplane{position:absolute;left:31%;top:12px;width:24px;height:24px;margin:-12px 0 0 -12px;offset-path:path('M0 60 C 95 0, 205 10, 300 40');offset-rotate:auto;animation:gfly 7s ease-in-out infinite}
+.glowtr .gplane svg{width:24px;height:24px;fill:#fff;stroke:#c45e7d;stroke-width:1.4;stroke-linejoin:round}
+.glowtr .gstamp{position:absolute;left:64%;top:50%;margin-top:-33px;width:66px;height:66px;border-radius:50%;border:1.5px dashed #c98aa0;transform:rotate(-12deg);display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;letter-spacing:.12em;color:#b0657f;font-weight:600;line-height:1.3}
+@keyframes gfly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes gdrift{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+.gtogo{display:inline-block;align-self:flex-start;margin-top:10px;background:#fde4ea;color:#b0506f;border-radius:999px;padding:5px 12px;font-weight:600;font-size:13px}
+:root:not([data-tone="afterdark"]) .glowt .wmap .ct.s1{fill:#5fb8a6}:root:not([data-tone="afterdark"]) .glowt .wmap .ct.s2{fill:#f2a07b}
+:root:not([data-tone="afterdark"]) .glowt .mapkey span:nth-child(1) i{background:#5fb8a6!important}:root:not([data-tone="afterdark"]) .glowt .mapkey span:nth-child(2) i{background:#f2a07b!important}
+.gk{position:relative}
+:root:not([data-tone="afterdark"]) .gk-cream{background:#fffaf2!important;border-color:#f1e4cf!important}
+:root:not([data-tone="afterdark"]) .gk-mint{background:#f5faf8!important;border-color:#d6ebe3!important}
+:root:not([data-tone="afterdark"]) .gk-blush{background:#fff6f8!important;border-color:#f4c3cf!important}
+.gwashi{position:absolute;left:58%;top:-9px;width:80px;height:18px;background:repeating-linear-gradient(90deg,rgba(124,195,166,.55) 0 6px,rgba(124,195,166,.22) 6px 12px);transform:rotate(3deg)}
+.gbow{position:absolute;width:40px;height:26px;fill:#ec8fa8;animation:gbob 2.8s ease-in-out infinite}.gbow .gbk{fill:#d9718f}
+.gk-blush .gbow{right:14px;top:6px}.gk-blush{display:flex;flex-direction:column}.gk-blush textarea{flex:1;min-height:90px}
+@keyframes gbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* Christmas */
+.glowxm .gwire{position:absolute;left:0;top:0;width:100%;height:30px}.glowxm .gwire path{fill:none;stroke:#9fb7a4;stroke-width:1;vector-effect:non-scaling-stroke}
+.glowxm .gxm i{position:absolute;width:6px;height:6px;border-radius:50%;animation:gtw 1.8s ease-in-out infinite}
+.glowxm .gxm i.gl0{background:#f6c36a;box-shadow:0 0 8px #f6c36a}.glowxm .gxm i.gl1{background:#f39aae;box-shadow:0 0 8px #f39aae}.glowxm .gxm i.gl2{background:#9fd3b8;box-shadow:0 0 8px #9fd3b8}
+.glowxm .gxm b{position:absolute;top:0;color:#e9b8c5;font-weight:400;text-shadow:0 0 2px rgba(150,150,170,.4);animation:gsnow linear infinite}
+@keyframes gtw{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes gsnow{from{transform:translateY(-20px)}to{transform:translateY(130px)}}
+.gxtop .xmcd{text-align:left;background:linear-gradient(160deg,#c9566f,#a8405a)!important;padding:16px 20px!important;box-shadow:0 8px 18px rgba(168,64,90,.22)}
+.gxtop .xmcd .gxk{display:block;font-size:11px;letter-spacing:.08em;opacity:.85;position:relative}
+.gxtop .xmcd b{font-size:40px!important;margin:4px 0 2px}
+.gxtop .xmcd span{font-size:13px;opacity:.92}
+.gbau{position:absolute!important;right:24px;top:0;transform-origin:50% 0;animation:gswing 3.2s ease-in-out infinite}
+.gbau i{display:block;width:1px;height:30px;background:rgba(255,255,255,.7);margin:0 auto}
+.gbau em{display:block;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#f7d38a 20%,#d9a441 75%);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+@keyframes gswing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.gxtop .xmstats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.gxtop .xmstats>div{border-radius:16px!important;padding:14px 18px!important}
+:root:not([data-tone="afterdark"]) .gxtop .gxb{background:#fff8f2!important;border-color:#f3e1d1!important}
+:root:not([data-tone="afterdark"]) .gxtop .gxg{background:#f3f8f4!important;border-color:#d6e7da!important}
+.gxtop .xmstats>div>span{letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.gxtop .xmstats b{font-size:30px!important}.gxtop .xmstats b small{margin-left:6px}
+.gxbar{margin-top:10px;height:11px;border-radius:999px;background:#f3e1d1;overflow:hidden}
+.gxbar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(135deg,#c9566f 0 8px,#d9708a 8px 16px);animation:gfill 1.4s ease-out both}
+@keyframes gfill{from{width:0}}
+.gxleft{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.gxgifts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.gxgifts svg{width:24px;height:24px;fill:none;stroke:#b8cfbf;stroke-width:1.3}
+.gxgifts svg.on{fill:#6fa883;stroke:#fff;stroke-width:1.4;animation:gbob 2.8s ease-in-out infinite}
+.gxp{position:relative;border-radius:16px!important;padding-top:22px!important;margin-top:10px}
+.gxp .gbow{left:50%;top:-14px;margin-left:-20px}
+:root:not([data-tone="afterdark"]) .gxp0{background:#fff6f8!important;border-color:#f4cdd7!important}
+:root:not([data-tone="afterdark"]) .gxp1{background:#f3f8f4!important;border-color:#d1e4d6!important}.gxp1 .gbow{fill:#7fb592}.gxp1 .gbow .gbk{fill:#5f9a74}
+:root:not([data-tone="afterdark"]) .gxp2{background:#fffaf1!important;border-color:#f0e1c2!important}.gxp2 .gbow{fill:#e2b25c}.gxp2 .gbow .gbk{fill:#c9963f}
+.gxp .xmph{border-bottom-color:rgba(0,0,0,.06)!important}
+@media (max-width:1100px){.glowtr .gpath,.glowtr .gplane{display:none}}@media (max-width:760px){.glowtr .gdeco,.glowtr .gpath,.glowtr .gplane,.glowtr .gcl2{display:none}.gxtop .xmstats{grid-template-columns:minmax(0,1fr)!important}.gxtop .xmcd b{font-size:32px!important}}
+@media (prefers-reduced-motion:reduce){.gdeco *,.gbow,.gbau,.gxbar i,.gxgifts svg.on{animation:none!important}.glowtr .gplane{offset-distance:55%}}
 </style>
 
 <div class="app">
@@ -3543,6 +3602,8 @@ function thermoSvg(pct){ const id='tc'+(++_vid), p=clamp01(pct), top=14, bot=112
   return `<svg class="thermo" viewBox="0 0 90 156" role="img" aria-label="${Math.round(p*100)}% paid"><defs><clipPath id="${id}"><path d="${T}"/></clipPath></defs><rect class="fillj" x="0" y="${bot-h}" width="90" height="${160-(bot-h)}" clip-path="url(#${id})"/><path class="ol" d="${T}"/>${ticks}<text class="pc" x="34" y="138" text-anchor="middle">${Math.round(p*100)}%</text></svg>`; }
 const tickSvg='<svg viewBox="0 0 24 24" class="tick"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+/* v177: new Travel/Christmas look only for customers who finish setup from v177 on (settings.look=2); existing customers keep the old look */
+function glowOn(){ return +set().look===2; }
 function vTravel(k,head){
   const trips=list(k,'items',1); let sel=Math.min(+(UI[k+':trip']||0),trips.length-1); if(sel<0) sel=0; const t=trips[sel]||{}, f=n=>`items.${sel}.${n}`; const tc=String(t.country||'').trim().toLowerCase(), dl=String(t.dest||'').toLowerCase(); const hlName=(WORLD.find(([n])=>n.toLowerCase()===tc)||WORLD.find(([n])=>tc&&n.toLowerCase().includes(tc))||(!tc&&WORLD.find(([n])=>n.length>3&&dl.includes(n.toLowerCase())))||[])[0];
   const st=i=>+getPath(doc(k),'c.c'+i)||0; let been=0,want=0;
@@ -3557,7 +3618,10 @@ function vTravel(k,head){
     <div class="two"><div class="blk"><p class="lbl">Packing checklist</p>${checklist(k,f('pack'),{min:6})}</div><div class="blk"><p class="lbl">Accommodation</p>${tbl(k,f('acc'),['Name','Check in','Check out'],[['name'],['in','date'],['out','date']],3)}</div></div>
     <div class="blk grow"><p class="lbl">Notes</p>${area(k,f('plans'),'Bookings, reference numbers, ideas','box white')}</div>
     ${trips.length>1?`<button class="pill" data-del="${k}|items|${sel}" data-ui="${k}:trip|0" style="align-self:flex-start;color:var(--warn);border-color:var(--warn)">Remove this trip</button>`:''}</div>`;
-  return head+`<div class="tgrid" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">${left}${right}</div>`;
+  const trDeco=`<div class="gdeco" aria-hidden="true"><i class="gcl"></i><i class="gcl gcl2"></i><svg class="gpath" viewBox="0 0 300 70"><path d="M0 60 C 95 0, 205 10, 300 40"/></svg><span class="gplane"><svg viewBox="0 0 24 24"><path d="M2 12l8-1 5-7h2l-2 7 5 .5 2-2h1.5l-1 3.5 1 3.5H22l-2-2-5 .5 2 7h-2l-5-7-8-1z"/></svg></span></div>`;
+  const tgo=countdown(t.dep), gp=tgo!=null&&tgo>=0?`<div class="gtogo">${tgo===0?'Today\'s the day!':tgo+' day'+(tgo===1?'':'s')+' to go'}</div>`:'';
+  if(!glowOn()) return head+`<div class="tgrid" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">${left}${right}</div>`;
+  return head.replace('class="banner"','class="banner glowtr"').replace(/<\/div>$/,trDeco+'</div>')+`<div class="tgrid glowt" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">${left.replace('<div class="two"><div class="blk"><p class="lbl">Places','<div class="two"><div class="blk gk gk-cream" style="--c:0"><p class="lbl">Places').replace('<div class="blk"><p class="lbl">Things','<div class="blk gk gk-mint" style="--c:0"><i class="gwashi" aria-hidden="true"></i><p class="lbl">Things')}${right.replace('</div></div>\n    <div class="two">','</div>'+gp+'</div>\n    <div class="two">').replace('<div class="blk grow"><p class="lbl">Notes','<div class="blk grow gk gk-blush" style="--c:0"><svg class=\"gbow\" viewBox=\"0 0 44 28\" aria-hidden=\"true\"><path d=\"M22 12C15 0 2 2 5 11c2 6 17 1 17 1zM22 12c7-12 20-10 17-1-2 6-17 1-17 1z\"/><path d=\"M20 13l-7 14 5-2 3 3zM24 13l7 14-5-2-3 3z\"/><circle cx=\"22\" cy=\"12\" r=\"4\" class=\"gbk\"/></svg><p class="lbl">Notes')}</div>`;
 }
 
 function vWeight(k,head){
@@ -3721,7 +3785,7 @@ function vGoalPlan(k,head){
 function seedSample(){
   const T=curDay(), ws=wstart(T), dk='d'+key(T), wk='w'+key(ws), mi=mIdx(T)+1, put=(k,f,v)=>setPath(doc(k),f,v);
   const dd_=n=>{ const x=add(T,n); return `${MS[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==YEAR?' '+x.getFullYear():''}`; };
-  put('settings','name','Emma'); put('settings','built',true); put('settings','tone','rainbow');
+  put('settings','name','Emma'); put('settings','built',true); put('settings','look',2); put('settings','tone','rainbow');
   { const V='/sample/vision/', st=list('stickers','list'), mk=(pg,arr)=>arr.forEach(([f,x,y,w,r,mx,my,mw],i)=>st.push({id:'sv'+pg.length+i,s:'img',src:V+f,pg,x,y,w,r,mx,my,mw})), lay=[['toast.jpg',13,33,18,-3,28,29,44],['sunset.jpg',54,33,18,3,72,32,44],['tulips.jpg',19,73,15,2,27,57,36],['rose.png',34,27,17,0,70,52,36],['madeformore.png',46,76,25,-4,68,68,40]];
     mk('#vision-'+mi,lay); mk('#vision',lay); put('year','word','Abundance'); put('m'+mi,'vnotes','Calm, cosy and present. Champagne with the girls, fresh flowers on the table and money saved for January.'); }
   put(dk,'focus','Get Christmas organised without the panic');
@@ -3733,6 +3797,13 @@ function seedSample(){
   [['Coffee with Sophie','4.20'],['Food shop','46.80'],['Wrapping paper','6']].forEach(([t,v],i)=>{ put(dk,`spend.${i}.t`,t); put(dk,`spend.${i}.amt`,v); });
   [[1,[['t0900','Food shop'],['t1100','Dentist'],['t1530','Swimming lessons']],'Pay school dinner money'],[2,[['t1000','Christmas fair'],['t1400','Coffee with Jess']],''],[3,[['t0830','School run'],['t1300','Client call'],['t1800','Wrap presents']],'Order party balloons'],[4,[['t1100','Mia\'s party'],['t1600','Tidy up']],''],[-1,[['t0900','Planning session'],['t1100','Farmers market']],''],[-2,[['t1000','Yoga'],['t1400','Nail appointment']],'']].forEach(([n,sch,rem])=>{ const k='d'+key(add(T,n)); sch.forEach(([s_,v])=>put(k,'sched.'+s_,v)); if(n<0) sch.forEach(([s_])=>put(k,'schedc.'+s_,true)); if(rem) put(k,'rem.0.t',rem); });
   [[0,'Finish the gift list',false],[1,'Book Christmas food delivery',false]].forEach(([n,t,c],i)=>{ const k='d'+key(add(T,1)); put(k,`pri.${i}.t`,t); });
+  /* v177 sample trip for the Travel planner photos/videos */
+  [['dest','Santorini'],['country','Greece'],['dep','Jan 5'],['depfrom','London Gatwick'],['arr','Jan 12'],['arrat','Santorini (JTR)'],['budget','1800'],['curr','EUR'],['plans','Ferry ref KX-2291 · Book a sunset table at Ammoudi']].forEach(([f,v])=>put('tpl-travel','items.0.'+f,v));
+  ['Ammoudi Bay for dinner','Akrotiri ruins','Pyrgos at golden hour','Santo Wines terrace'].forEach((t,j)=>put('tpl-travel',`items.0.visit.${j}.t`,t));
+  [['Catamaran trip',1],['Wine tasting'],['Pottery class'],['Sunrise hike']].forEach(([t,c],j)=>{ put('tpl-travel',`items.0.todo.${j}.t`,t); if(c) put('tpl-travel',`items.0.todo.${j}.c`,true); });
+  [['Passport',1],['Swimsuit',1],['Sun cream'],['Sandals'],['Adapter']].forEach(([t,c],j)=>{ put('tpl-travel',`items.0.pack.${j}.t`,t); if(c) put('tpl-travel',`items.0.pack.${j}.c`,true); });
+  [['Cliffside Suites','Jan 5','Jan 9'],['Oia Cave House','Jan 9','Jan 12']].forEach(([n,a,b],j)=>{ put('tpl-travel',`items.0.acc.${j}.name`,n); put('tpl-travel',`items.0.acc.${j}.in`,a); put('tpl-travel',`items.0.acc.${j}.out`,b); });
+  [['Spain',1],['France',1],['Italy',1],['United States of America',1],['Portugal',1],['Mexico',1],['Japan',2],['Australia',2],['Thailand',2],['Iceland',2],['Indonesia',2]].forEach(([n,v])=>{ const i=WORLD.findIndex(([w])=>w===n); if(i>-1) put('tpl-travel','c.c'+i,v); });
   [['Mia','80',[['Lego advent calendar','25',1],['Pyjamas','15',1],['Unicorn slippers','12',0]]],['Josh','80',[['Football boots','45',0],['Match tickets','30',0]]],['Mum','50',[['Perfume','38',1],['Candle','12',0]]]].forEach(([n,b,its],i)=>{ put('tpl-christmas',`people.${i}.name`,n); put('tpl-christmas',`people.${i}.budget`,b); its.forEach(([t,pr,c],j)=>{ put('tpl-christmas',`people.${i}.items.${j}.t`,t); put('tpl-christmas',`people.${i}.items.${j}.price`,pr); if(c) put('tpl-christmas',`people.${i}.items.${j}.c`,true); }); });
   [['Christmas',dd_(20),'600'],['Holiday','Jul 1','3000']].forEach(([n,by,tg],i)=>{ put('tpl-savings',`items.${i}.name`,n); put('tpl-savings',`items.${i}.by`,by); put('tpl-savings',`items.${i}.target`,tg); });
   const wd=['Gym 7am · Client call 10am · Swimming 5pm','Food shop · Book dentist','Christmas fair at school','Mia\'s birthday party prep','Mia\'s birthday!','Christmas tree shopping','Family walk · Sunday roast'];
@@ -4300,7 +4371,7 @@ function vChristmas(k,head){
   const who={length:its.length+old.length}, got=its.filter(r=>r.c).length+old.filter(r=>r.bought).length, c_=set().cur, M=v=>fmtMoney(v,c_).replace(/\.00$/,'');
   const PH=['Mia','Josh','Mum'], IPH=['Lego advent calendar','Pyjamas','Perfume'];
   const pcards=pp.map((p,i)=>{ const f='people.'+i, sp=p.items.reduce((a,r)=>a+(r.c?num(r.price):0),0), b=num(p.budget);
-    return `<div class="xmp"><div class="xmph"><input class="xmpn" data-k="${k}" data-f="${f}.name" value="${esc(p.name)}" placeholder="${PH[i]||'Name'}" aria-label="Name"><label class="xmpb">${c_}<input data-k="${k}" data-f="${f}.budget" value="${esc(p.budget)}" placeholder="Budget" inputmode="decimal" aria-label="Budget for this person" data-rr></label><button class="del" data-del="${k}|people|${i}" aria-label="Remove this person">×</button></div>
+    return `<div class="xmp gxp gxp${i%3}" style="--c:0"><svg class="gbow" viewBox="0 0 44 28" aria-hidden="true"><path d="M22 12C15 0 2 2 5 11c2 6 17 1 17 1zM22 12c7-12 20-10 17-1-2 6-17 1-17 1z"/><path d="M20 13l-7 14 5-2 3 3zM24 13l7 14-5-2-3 3z"/><circle cx="22" cy="12" r="4" class="gbk"/></svg><div class="xmph"><input class="xmpn" data-k="${k}" data-f="${f}.name" value="${esc(p.name)}" placeholder="${PH[i]||'Name'}" aria-label="Name"><label class="xmpb">${c_}<input data-k="${k}" data-f="${f}.budget" value="${esc(p.budget)}" placeholder="Budget" inputmode="decimal" aria-label="Budget for this person" data-rr></label><button class="del" data-del="${k}|people|${i}" aria-label="Remove this person">×</button></div>
     <div class="rows">${p.items.map((r,j)=>`<div class="row xmpr${r.c?' done':''}">${chk(k,`${f}.items.${j}.c`,false,'Bought',true)}${inp(k,`${f}.items.${j}.t`,j===0?(IPH[i]||'What they want'):'')}<input class="line xmpp" data-k="${k}" data-f="${f}.items.${j}.price" value="${esc(r.price)}" placeholder="${c_}" inputmode="decimal" aria-label="Price" data-rr><button class="del" data-del="${k}|${f}.items|${j}" aria-label="Remove">×</button></div>`).join('')}</div>
     <div class="xmpf"><button class="add" data-add="${k}|${f}.items">+ Add</button>${sp||b?`<span>${M(sp)}${b?' of '+M(b):''} spent</span>`:''}</div></div>`; }).join('');
   const ic=d=>`<svg class="xmic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, IC={gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',tick:'<path d="M5 12.5l4.5 4.5L19 7"/>',card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',plate:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6L3.4 9.2l6-.6z"/>'};
@@ -4319,9 +4390,12 @@ function vChristmas(k,head){
     <div class="col">${B(clock,'Timings for the day',checklist(k,'timing',{min:10,ph:['9am  Turkey in the oven','11am  Presents','1pm  Veg on','2pm  Dinner','3pm  King\'s Speech']}),'grow')}</div>
     <div class="col">${B(IC.star,'Traditions and plans',area(k,'plans','Christmas Eve box, films, who\'s hosting...','box white fill'),'grow')}</div>`);
   else if(T==='extras') body=C(4,`<div class="col">${B(IC.tick,'Christmas to do',checklist(k,'todo',{min:8,ph:'Order the turkey'}),'grow')}</div><div class="col">${B(IC.card,'Cards to send',checklist(k,'cards',{min:8,ph:'Grandma and Grandad'}),'grow')}</div><div class="col">${B(bag,'Food shop',checklist(k,'food',{min:8,ph:'Pigs in blankets'}),'grow')}</div><div class="col">${B(IC.gift,'Wrapping and decorations',checklist(k,'deco',{min:8,ph:'Sellotape'}),'grow')}</div>`);
-  else body=`<div class="tgrid xmas2 xmgifts" style="grid-template-columns:minmax(0,1fr)"><div class="col"><div class="xmtop"><div class="xmcd">${snow}<b>${days}</b><span>sleep${days===1?'':'s'} until Christmas</span></div><div class="xmstats"><div><span>Gift budget</span><b>${money_(bud)}</b></div><div><span>Spent so far</span><b>${money_(spent)}</b></div><div><span>Gifts bought</span><b>${got}<small> of ${who.length}</small></b></div></div></div>
+  else body=`<div class="tgrid xmas2 xmgifts" style="grid-template-columns:minmax(0,1fr)"><div class="col"><div class="xmtop gxtop"><div class="xmcd" style="--c:0">${snow}<small class="gxk">${days===0?'IT\'S':'CHRISTMAS IS IN'}</small><b>${days===0?'Christmas!':days+' sleep'+(days===1?'':'s')}</b><span>${days===1?'Stockings out tonight':days===0?'Merry Christmas':'until Christmas'}</span><span class="gbau" aria-hidden="true"><i></i><em></em></span></div><div class="xmstats"><div class="gxb" style="--c:0"><span>Gift budget</span><b>${money_(spent)}<small> of ${money_(bud)} spent</small></b><div class="gxbar"><i style="width:${bud?Math.min(100,Math.round(spent/bud*100)):0}%"></i></div><small class="gxleft">${bud?(bud>=spent?money_(bud-spent)+' left to spend':money_(spent-bud)+' over budget'):'Add a budget to each person'}</small></div><div class="gxg" style="--c:0"><span>Gifts bought</span><b>${got}<small> of ${who.length}</small></b><div class="gxgifts">${Array.from({length:Math.min(who.length,10)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<got?'on':''}" style="animation-delay:${i*.25}s"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><rect x="2.5" y="6" width="19" height="4" rx="1"/><path d="M12 6v14.5"/></svg>`).join('')}${who.length>10?`<small>+${who.length-10}</small>`:''}</div></div></div></div>
     <div class="blk"><p class="lbl">${ic(IC.gift)}Christmas lists <span class="hint">tick it when it's bought</span></p><div class="xmpg">${pcards}</div><button class="add" data-add="${k}|people">+ Add person</button>${old.length?`<p class="lbl" style="margin-top:14px">${ic(IC.gift)}Gift list</p>${tbl(k,'gifts',['Who','Gift idea','Budget','Spent','Bought','Wrapped'],[['who'],['gift'],['budget','num'],['spent','num'],['bought','chk'],['wrapped','chk']],0,true)}`:''}</div></div></div>`;
-  return head+bar+body;
+  const lights=Array.from({length:14},(_,i)=>`<i style="left:${3+i*7}%;top:${i%2?16:11}px;animation-delay:${(i*.37)%1.8}s" class="gl${i%3}"></i>`).join(''), flakes=Array.from({length:8},(_,i)=>`<b style="left:${28+i*8}%;animation-duration:${7+i%4}s;animation-delay:-${i*1.3}s;font-size:${7+i%3*3}px">❄</b>`).join('');
+  const xmDeco=`<div class="gdeco gxm" aria-hidden="true"><svg class="gwire" viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 6 Q 50 24 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8"/></svg>${lights}${flakes}</div>`;
+  if(!glowOn()) return head+bar+(T==='gifts'?body.replace(/<div class="xmtop gxtop">[\s\S]*?<\/div><\/div><\/div><\/div>/,`<div class="xmtop"><div class="xmcd">${snow}<b>${days}</b><span>sleep${days===1?'':'s'} until Christmas</span></div><div class="xmstats"><div><span>Gift budget</span><b>${money_(bud)}</b></div><div><span>Spent so far</span><b>${money_(spent)}</b></div><div><span>Gifts bought</span><b>${got}<small> of ${who.length}</small></b></div></div></div>`).replace(/<div class="xmp gxp gxp\d" style="--c:0"><svg class="gbow"[\s\S]*?<\/svg>/g,'<div class="xmp">'):body);
+  return head.replace('class="banner"','class="banner glowxm"').replace(/<\/div>$/,xmDeco+'</div>')+bar+body;
 }
 /* events */
 function vEvents(k,head){
@@ -5103,7 +5177,7 @@ sheet.addEventListener('change', async e=>{ const t=e.target; if(!t.dataset||!t.
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-vdel]'); if(!b) return; e.preventDefault(); const k=b.dataset.vdel; setPath(doc(k),'src',''); saveField(k,'src',''); rerender(); });
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-bhab]'); if(!b) return; e.preventDefault(); const bf=listSnap('settings','habits'); const l=list('settings','habits',0); const i=l.findIndex(x=>!x||!x.t); if(i>-1) l[i]={t:b.dataset.bhab}; else l.push({t:b.dataset.bhab}); saveList('settings','habits',bf); rerender(); });
 document.addEventListener('click', e=>{ const a=e.target.closest('[data-secadd],[data-secdel],[data-bdone]'); if(!a) return; e.preventDefault();
-  if(a.dataset.bdone!==undefined){ setPath(doc('settings'),'built',true); saveField('settings','built',true); if(!docs.settings.habits || !Object.keys(docs.settings.habits).length){ docs.settings.habits = DEFAULTS.habits.map(x=>({...x})); saveList('settings','habits',{}); } location.hash=a.dataset.bdone||'dashboard'; return; }
+  if(a.dataset.bdone!==undefined){ setPath(doc('settings'),'built',true); saveField('settings','built',true); if(docs.settings.look==null){ setPath(doc('settings'),'look',2); saveField('settings','look',2); } if(!docs.settings.habits || !Object.keys(docs.settings.habits).length){ docs.settings.habits = DEFAULTS.habits.map(x=>({...x})); saveList('settings','habits',{}); } location.hash=a.dataset.bdone||'dashboard'; return; }
   if(a.dataset.secadd){ const n=+a.dataset.secadd, k='sec'+n, b=listSnap(k,'pp'); const l=list(k,'pp',1); l.push({}); saveList(k,'pp',b); location.hash=`sec-${n}-${l.length}`; return; }
   const [n,p]=a.dataset.secdel.split('|').map(Number), k='sec'+n, b=listSnap(k,'pp'), l=list(k,'pp',1); if(l.length<2) return; if(!confirm('Delete this page? This can\'t be undone.')) return; l.splice(p-1,1); saveList(k,'pp',b); location.hash=`sec-${n}-${Math.max(1,p-1)}`; if(p===1) rerender(); });
 document.addEventListener('input', e=>{ const t=e.target.closest&&e.target.closest('[data-secfocus]'); if(!t) return; const c=document.querySelector('.secname'); if(c) c.textContent=t.value||('Section '+t.dataset.secfocus); });
