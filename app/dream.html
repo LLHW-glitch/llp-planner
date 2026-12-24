@@ -232,7 +232,7 @@ input,textarea,select{font:inherit;font-size:16px;color:var(--ink)}
 
 <style>
 .dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.c4{grid-column:span 4}.c8{grid-column:span 8}.c3{grid-column:span 3}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}
+.c12{grid-column:1/-1}.c4{grid-column:span 4}.c8{grid-column:span 8}.c3{grid-column:span 3}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}
 @media(max-width:1060px){.dash .c4,.dash .c3,.dash .c5{grid-column:span 6}.dash .c8,.dash .c7{grid-column:span 12}}
 @media(max-width:700px){.dash>*{grid-column:1/-1!important}}
 .spot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--a2);min-height:420px;box-shadow:0 18px 50px rgba(59,24,48,.18);animation:cin .8s backwards;display:block;text-decoration:none;color:#fff;cursor:pointer}

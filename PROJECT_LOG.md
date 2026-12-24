@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 21 Dec 2026, v176 live; dream edition v15 demo at /dream
+Last updated: 24 Dec 2026, v176 live; dream edition v16 demo at /dream
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -535,3 +535,6 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
 ### Dream edition v15 (21 Dec)
 - Example now has only 5 dreams, one per area with Christina's photos: Home, Me, Love, Family, Travel (Money and Career removed, no extra dreams per area). Home is the detailed one (why, resources, progress).
 - A browser still holding the old 21-dream example switches to the new one automatically on next visit (colour mood kept). File: dream/standalone/v15.html.
+
+### Dream edition v16 (24 Dec)
+- Fix: Money page Spent card was squashed into one thin column on laptop (its full-width class .c12 was never defined), so item names and amounts overlapped. Now spans the full width; phone unchanged. File: dream/standalone/v16.html.
