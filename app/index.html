@@ -3712,7 +3712,7 @@ function vbApply(name,sample){ const L=VBLS[name]; if(!L) return; const FX={d:['
   for(let i=l.length-1;i>=0;i--) if(l[i]&&l[i].pg==='#vision') l.splice(i,1);
   Object.values(items).concat(over.filter(Boolean)).forEach(o=>l.push(o));
   if(!sample) saveList('stickers','list',b); stSel=null; rerender(); }
-function vbAuto(){ if(!VBSAMPLE||stPage()!=='#vision'||!sheet.querySelector('.vb27')) return; VBSAMPLE=false; if(list('stickers','list',0).some(x=>x&&x.pg==='#vision')) return; vbApply('mosaic',true); }
+function vbAuto(){ if(stPage()!=='#vision'||!sheet.querySelector('.vb27')) return; const smp=/[?&]sample\b/.test(location.search), v=list('stickers','list',0).filter(x=>x&&x.pg==='#vision'); if(!(VBSAMPLE||(smp&&!vbAuto.done))) return; VBSAMPLE=false; vbAuto.done=1; if(v.length&&!(smp&&v.every(x=>/^sv/.test(String(x.id))))) return; vbApply('mosaic',true); }
 document.addEventListener('click',e=>{ if(vbDragged&&Date.now()-vbDragged<400){ e.preventDefault(); e.stopPropagation(); return; } const t=e.target.closest&&e.target; if(!t||!t.closest) return;
   const tool=t.closest('[data-vbt]'); if(tool){ e.preventDefault(); const p=tool.dataset.vbt; if(p==='note'){ vbAdd('c:note|tape'); vbEditSel(); return; } if(!document.getElementById('vbpop')) return; vbOpen(p); return; }
   if(t.closest('[data-vbclose]')){ vbOpen(null); return; }
