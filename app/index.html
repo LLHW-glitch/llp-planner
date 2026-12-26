@@ -3834,7 +3834,7 @@ function thermoSvg(pct){ const id='tc'+(++_vid), p=clamp01(pct), top=14, bot=112
 const tickSvg='<svg viewBox="0 0 24 24" class="tick"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* v177: new Travel/Christmas look only for customers who finish setup from v177 on (settings.look=2); existing customers keep the old look */
-function glowOn(){ return +set().look===2; }
+function glowOn(){ return true; } /* v179: new Travel, Christmas and 2027 vision board for everyone (Christina, 26 Dec) */
 function vTravel(k,head){
   const trips=list(k,'items',1); let sel=Math.min(+(UI[k+':trip']||0),trips.length-1); if(sel<0) sel=0; const t=trips[sel]||{}, f=n=>`items.${sel}.${n}`; const tc=String(t.country||'').trim().toLowerCase(), dl=String(t.dest||'').toLowerCase(); const hlName=(WORLD.find(([n])=>n.toLowerCase()===tc)||WORLD.find(([n])=>tc&&n.toLowerCase().includes(tc))||(!tc&&WORLD.find(([n])=>n.length>3&&dl.includes(n.toLowerCase())))||[])[0];
   const st=i=>+getPath(doc(k),'c.c'+i)||0; let been=0,want=0;

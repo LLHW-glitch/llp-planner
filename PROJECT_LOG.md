@@ -2,7 +2,7 @@
 
 **Read this first at the start of every task on this project.** Update it at the end of every task: tick off what was finished, add anything new to the to-do list, and note any decision Christina made.
 
-Last updated: 26 Dec 2026, v178 live (index = beta); dream edition v16 demo at /dream; vision board demo at /demo/vision
+Last updated: 26 Dec 2026, v179 live (index = beta); dream edition v16 demo at /dream; vision board demo at /demo/vision
 Launch date: **Monday 30 November 2026**
 
 ---
@@ -546,3 +546,4 @@ Tested end to end on 27 Nov with a £0 test order (#1010, archived). That test u
   - Travel planner REDESIGNED phone-first (replaces the v177 travel glow she didn't like): trip pills, cover photo per trip (items.N.cover, uploaded with saveImage 'trip'), big destination/dates/nights, summary card (days to go, budget, packed), tap-to-open sections (Trip details, Where we're staying, Packing with progress bar, Places to visit, Things to do, Notes; open state in UI[k:sec:id]), travel map card (mint been / peach want). Same data fields as before. Sample trip is now Bali with the waterfall cover.
   - 2027 vision board (#vision only, monthly boards unchanged): toolbar Photos / Words / Note / Stickers / Tape / Layouts / Background above the board. New sticker kinds in the normal stickers list: c:vbt title, c:vbq quote card, c:vbl label, c:vbp goal pill, c:vbb colour block (can hold an image), c:vbf empty photo frame (tap Add photo to fill), c:pf puffy sticker (15 original SVGs), c:ws word sticker, c:tp washi tape. Photos get frames via fr: tile/plain/pol/arch (tile uses a/ma/ta aspect per device). Selected items get Colour/Frame and Bring to front buttons. Layouts: Mosaic (4 columns laptop, 2 columns phone/tablet, scaled to the real board), Tidy grid, Start blank (asks first, undoable). Background saved in year.vbbg. Sample 2027 board builds the mosaic from /sample/vision/web/ photos on first view (VBSAMPLE). Previews (dashboard, year at a glance) render the new kinds.
   - Version copies in scratchpad dash-app/: index-v176-full.html (before), beta-before-v178.html, index-v178-full.html.
+- 26 Dec (v179 live): Christina's decision: NO new vs classic. The new Travel, Christmas and interactive 2027 vision board are on for EVERYONE (glowOn() returns true). Same saved data, display only, nobody loses anything. The settings.look flag is no longer used.
