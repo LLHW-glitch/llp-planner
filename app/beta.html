@@ -2599,6 +2599,70 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
 .gxp .xmph{border-bottom-color:rgba(0,0,0,.06)!important}
 @media (max-width:1100px){.glowtr .gpath,.glowtr .gplane{display:none}}@media (max-width:760px){.glowtr .gdeco,.glowtr .gpath,.glowtr .gplane,.glowtr .gcl2{display:none}.gxtop .xmstats{grid-template-columns:minmax(0,1fr)!important}.gxtop .xmcd b{font-size:32px!important}}
 @media (prefers-reduced-motion:reduce){.gdeco *,.gbow,.gbau,.gxbar i,.gxgifts svg.on{animation:none!important}.glowtr .gplane{offset-distance:55%}}
+
+/* v178 interactive 2027 vision board */
+.vb27wrap{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.vbtools{display:flex;gap:6px;flex-wrap:wrap;background:var(--paper,#fff);border:1px solid var(--rule,#ece9ef);border-radius:16px;padding:7px;position:relative;z-index:30}
+.vbtool{border:0;background:var(--tb);border-radius:12px;padding:6px 12px 6px 7px;display:flex;align-items:center;gap:7px;font:500 13px/1 var(--sans,Inter),system-ui,sans-serif;color:var(--ink,#2c2b30);cursor:pointer;transition:transform .15s}
+.vbtool:hover{transform:translateY(-1px)}.vbtool.on{outline:2px solid var(--ink,#2c2b30)}
+.vbti{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.vbti svg{width:17px;height:17px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vbpop{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--paper,#fff);border:1px solid var(--rule,#ece9ef);border-radius:16px;box-shadow:0 18px 40px rgba(60,40,80,.18);padding:12px 14px 14px;z-index:60;max-height:min(60vh,520px);overflow:auto}
+.vbpop[hidden]{display:none}
+.vbph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.vbph b{font-size:13px;font-weight:600;color:var(--muted,#6b6873)}
+.vbph button{border:0;background:none;font-size:20px;line-height:1;color:var(--muted,#9a97a1);cursor:pointer}
+.vbstk{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.vbstk button{border:0;background:color-mix(in srgb,var(--fill,#f6f3f7) 55%,#fff);border-radius:14px;height:66px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;transition:transform .15s}
+.vbstk button:hover{transform:scale(1.06)}.vbstk button.wide{grid-column:span 2}
+.vbstk button>span{pointer-events:none}.vbstk svg{width:44px;height:44px;display:block}
+.wsp{display:inline-block;padding:.35em .8em;border-radius:999px;font:600 12px/1.1 var(--sans,Inter),sans-serif;white-space:nowrap}
+.vbtapes{display:flex;gap:10px;flex-wrap:wrap}.vbtapes button{border:0;width:84px;height:24px;border-radius:2px;cursor:grab;touch-action:none;opacity:.9}
+.vbwds{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.vbwds button{border:1px solid var(--rule,#efeaf2);background:#fff;border-radius:14px;padding:12px;min-height:68px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#2c2b30}
+.vbbgs{display:flex;gap:10px;flex-wrap:wrap}.vbbgs button{width:54px;height:54px;border-radius:14px;border:1px solid var(--rule,#e6e2ea);background:var(--paper,#fff);cursor:pointer;font:600 13px Lora,Georgia,serif;color:var(--muted)}
+.vbbgs button.on{outline:2.5px solid var(--ink,#2c2b30);outline-offset:2px}
+.vblays{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.vblays button{border:1px solid var(--rule,#efeaf2);background:#fff;border-radius:16px;padding:10px;text-align:left;font:600 13px var(--sans,Inter),sans-serif;cursor:pointer;color:#2c2b30}
+.vblays button.on{outline:2px solid var(--ink,#2c2b30)}
+.vblays .mini{display:block;height:92px;border-radius:10px;background:#f8f5f2;position:relative;margin-bottom:8px;overflow:hidden}
+.vblays .mini i{position:absolute;background:#e9dfe6;border-radius:3px}
+.vbconf{margin-top:12px;background:#fff6f8;border:1px solid #f4cdd7;border-radius:14px;padding:10px 12px;font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vbconf[hidden]{display:none}.vbconf span{flex:1;min-width:180px}
+.vboard.vb27{border:0;box-shadow:0 8px 26px rgba(60,40,80,.10),inset 0 0 0 1px rgba(0,0,0,.04)}
+.vboard.vb27 .vbempty .pill{margin-top:10px}
+.vpuff{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 4px 5px rgba(60,40,60,.22))}
+.vbghost{position:fixed;z-index:3000;pointer-events:none;width:68px;transform:translate(-50%,-50%) rotate(-6deg);opacity:.92}.vbghost svg{width:100%;height:auto}
+/* new item kinds */
+.stk .cpf svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.stk .cws{display:flex;justify-content:center}.stk .cws span{display:inline-block;padding:.35em .8em;border-radius:999px;font:600 1em/1.1 var(--sans,Inter),sans-serif;white-space:nowrap}
+.stk .ctp{width:100%;aspect-ratio:4.6;opacity:.88;-webkit-mask:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%)}
+.stk .cvt input,.stk .cvl input,.stk .cvp input,.stk .cvq textarea,.stk .cvb textarea{all:unset;box-sizing:border-box;display:block;width:100%;color:inherit;text-align:center;cursor:inherit}
+.stk .cvt input{font:400 1em/1.05 Lora,Georgia,serif;letter-spacing:-.01em}
+.stk .cvq{padding:9% 8%;box-shadow:0 6px 14px rgba(0,0,0,.10)}.stk .cvq textarea{font:italic 400 1em/1.3 Lora,Georgia,serif;white-space:pre-wrap;resize:none;field-sizing:content}
+.stk .cvl{padding:.35em .7em;box-shadow:0 3px 8px rgba(0,0,0,.12)}.stk .cvl input{font:500 1em/1.2 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.05em;text-transform:uppercase}
+.stk .cvp{padding:.45em .9em;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.12)}.stk .cvp input{font:600 1em/1.2 var(--sans,Inter),sans-serif}
+.stk .cvb{display:flex;align-items:center;justify-content:center;padding:8%;border-radius:2px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.stk .cvb textarea{font:italic 400 1em/1.3 Lora,Georgia,serif;resize:none;white-space:pre-wrap;max-height:100%;overflow:hidden;field-sizing:content}
+.stk .cvb.big textarea{font:400 3.4em/1 Lora,Georgia,serif;font-style:normal;letter-spacing:-.02em}
+.stk .cvb.hasimg{padding:3%}.stk .cvb img{height:96%;width:auto;max-width:96%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15));pointer-events:none}
+.stk .cvf{border:2px dashed color-mix(in srgb,var(--muted,#8d8a94) 45%,transparent);border-radius:4px;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center}
+.stk .vbfadd{display:flex;flex-direction:column;align-items:center;gap:.3em;font:500 .9em var(--sans,Inter),sans-serif;color:var(--muted,#8d8a94);cursor:pointer;padding:.6em}
+.stk .vbfadd svg{width:2.4em;height:2.4em;fill:none;stroke:currentColor;stroke-width:1.5}
+.stk .vfr{display:block;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.stk .vfr img.stimg{display:block;width:100%;height:auto;box-shadow:none;border-radius:0;filter:none}
+.stk .vfr.f-tile{padding:0;overflow:hidden;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.08)}.stk .vfr.f-tile img.stimg{height:100%;object-fit:cover}
+.stk .vfr.f-plain{padding:3.5%}.stk .vfr.f-pol{padding:3.5% 3.5% 16%}
+.stk .vfr.f-arch{padding:0;border-radius:999px 999px 14px 14px;overflow:hidden}
+.stk .vbctl{display:none;position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);gap:4px;z-index:5}
+.stk.sel .vbctl{display:flex}
+.stk .vbctl button{width:30px;height:30px;border-radius:50%;border:0;background:#2c2b30;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.2);cursor:pointer}
+.stk .vbctl svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stk :is(.cvt,.cvl,.cvp,.cvq,.cvb) :is(input,textarea){font-size:1em!important}.stk .cvb.big textarea{font-size:3.4em!important}
+@media (max-width:739px){
+ .vbtools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px;gap:4px}
+ .vbtool{flex-direction:column;gap:3px;padding:5px 6px;font-size:11px;background:none;min-width:58px;flex:none}
+ .vbtool .vbti{background:var(--tb)!important;width:34px;height:34px;border-radius:11px}
+ .vbpop{position:fixed;left:8px;right:8px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 60px);max-height:55vh}
+}
 </style>
 
 <div class="app">
@@ -3515,9 +3579,130 @@ function debtPlan(debts, extra, method){
 const monthLabel = n => { const b=curDay(); const d=new Date(b.getFullYear(), b.getMonth()+n, 1); return `${MS[d.getMonth()]} ${d.getFullYear()}`; };
 
 /* ---------- vision boards ---------- */
+/* v178: interactive 2027 vision board (toolbar, layouts, puffy stickers, words, tape, frames, backgrounds). Items live in the normal stickers list (pg '#vision'), so undo, copy, previews and saving all work as before. */
+const DVX={pf:7,ws:9,tp:8,vbt:5.5,vbq:12,vbl:11,vbp:11,vbb:12,vbf:12};
+const VBW={pf:7,ws:13,tp:11,vbt:24,vbq:22,vbl:14,vbp:13,vbb:20,vbf:18};
+let VBLAY=null, VBSAMPLE=false, vbDragged=0, vbPendL=null;
+const vbMode=()=>VBLAY||(stTabl()?'t':stMob()?'m':'d');
+const vbAR=x=>{ const m=vbMode(); return +(m==='t'?(x.ta??x.ma??x.a):m==='m'?(x.ma??x.a):x.a)||1.25; };
+const VBX={
+ ink:['#2c2b30','#c45e7d','#3f8a6e','#7a5cc8','#ffffff'],
+ card:[['#fffaf1','#3a3740'],['#2c2b30','#ffffff'],['#fde2e8','#8f3d58'],['#e6f2ea','#2f6a52']],
+ lab:[['#ffffff','#2c2b30'],['#2c2b30','#ffffff'],['#e9d6b7','#4a3b25'],['#fde2e8','#8f3d58']],
+ pill:[['#fde2e8','#8f3d58'],['#dcf2e6','#2f6a52'],['#ebe2fb','#5b46a0'],['#fff1c2','#7a5a10']],
+ blk:[['#c9d6c3','#2f3d2c'],['#f3d9de','#7a3550'],['#f4efe7','#3a3740'],['#2c2b30','#ffffff'],['#e4dcf2','#4c3a7a'],['#f6e3c9','#6b4a20']],
+ ws:[['dream big','#2c2b30','#ffffff'],['it’s happening','#fde2e8','#b0506f'],['soft life','#dcf2e6','#2f7a62'],['yes to me','#fff1c2','#8a6510'],['2027 is mine','#ebe2fb','#6a52b0'],['abundance','#fde8d8','#a85a2c']],
+ tape:{stripe:'repeating-linear-gradient(90deg,#f6b8c8 0 7px,#fde2e8 7px 14px)',dots:'radial-gradient(circle,#fff 1.6px,transparent 2px) 0 0/10px 10px,#b7d9f2',grid:'linear-gradient(#ffffff66 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#ffffff66 1px,transparent 1px) 0 0/8px 8px,#a8dcc0',hearts:'radial-gradient(circle at 30% 40%,#ef7f9c 2px,transparent 2.6px) 0 0/14px 12px,#fde8ee',kraft:'repeating-linear-gradient(45deg,#e9d6b7 0 3px,#e2cca8 3px 6px)',lilac:'repeating-linear-gradient(90deg,#d6c7f5 0 10px,#c3aef0 10px 12px)'},
+ bgs:[['Your planner',''],['Cream','#fbf7f1'],['White','#ffffff'],['Blush','#fdf0f3'],['Sage','#eef5ef'],['Lilac','#f3effb'],['Sky','#eef4fb'],['Dots','radial-gradient(circle,#e3dbe4 1.3px,transparent 1.6px) 0 0/22px 22px,#fdfbf8'],['Grid','linear-gradient(#ece6ee 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#ece6ee 1px,transparent 1px) 0 0/26px 26px,#ffffff'],['Linen','repeating-linear-gradient(0deg,#f4eee6 0 2px,#f8f3ec 2px 4px),#f8f3ec']],
+ pf:{
+  sparkle:'<svg viewBox="0 0 64 64"><path d="M32 4c2.5 14 7 18.5 21 21-14 2.5-18.5 7-21 21-2.5-14-7-18.5-21-21 14-2.5 18.5-7 21-21z" fill="#f5c451"/><path d="M50 40c1 5 2.6 6.6 7.6 7.6-5 1-6.6 2.6-7.6 7.6-1-5-2.6-6.6-7.6-7.6 5-1 6.6-2.6 7.6-7.6z" fill="#f7d98a"/></svg>',
+  heart:'<svg viewBox="0 0 64 64"><path d="M32 56S6 41 6 22.5C6 14 12.5 8 20 8c5.5 0 9.6 3 12 7 2.4-4 6.5-7 12-7 7.5 0 14 6 14 14.5C58 41 32 56 32 56z" fill="#ef7f9c"/><path d="M17 17c-3 1.5-4.5 4-4.5 7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
+  butterfly:'<svg viewBox="0 0 64 64"><path d="M31 30C25 14 8 8 6 16c-2 7 6 13 14 15-7 2-12 8-9 14 3 7 15 1 20-10z" fill="#c8b2f0"/><path d="M33 30C39 14 56 8 58 16c2 7-6 13-14 15 7 2 12 8 9 14-3 7-15 1-20-10z" fill="#b39be8"/><rect x="30" y="20" width="4" height="26" rx="2" fill="#5b4a7a"/><path d="M31 21c-2-5-5-7-8-8M33 21c2-5 5-7 8-8" stroke="#5b4a7a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+  cheers:'<svg viewBox="0 0 64 64"><g transform="rotate(-14 22 34)"><path d="M14 8h16l-1.5 16a6.5 6.5 0 01-13 0z" fill="#fbe7b0"/><path d="M15 15h14l-.8 9a5.5 5.5 0 01-11 0z" fill="#f2c55c"/><path d="M22 30v18M16 50h12" stroke="#c99a35" stroke-width="2.6" stroke-linecap="round"/></g><g transform="rotate(14 42 34)"><path d="M34 8h16l-1.5 16a6.5 6.5 0 01-13 0z" fill="#fbe7b0"/><path d="M35 15h14l-.8 9a5.5 5.5 0 01-11 0z" fill="#f2c55c"/><path d="M42 30v18M36 50h12" stroke="#c99a35" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="32" cy="7" r="2" fill="#f2c55c"/><circle cx="27" cy="3" r="1.4" fill="#f2c55c"/><circle cx="37" cy="4" r="1.4" fill="#f2c55c"/></svg>',
+  plane:'<svg viewBox="0 0 64 64"><path d="M6 33l20-3 13-18h6l-5 18 13 1.5 5-5h4l-2.6 8.5 2.6 8.5h-4l-5-5-13 1.5 5 18h-6L26 38 6 35z" fill="#8cc0ec" transform="rotate(-20 32 32)"/></svg>',
+  house:'<svg viewBox="0 0 64 64"><path d="M10 30L32 10l22 20v24H10z" fill="#fde2e8"/><path d="M6 32L32 8l26 24" stroke="#e9879e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="26" y="38" width="12" height="16" rx="2" fill="#e9879e"/><path d="M32 27s-6-3.4-6-7.3a3.2 3.2 0 016-1.4 3.2 3.2 0 016 1.4c0 3.9-6 7.3-6 7.3z" fill="#ef7f9c"/></svg>',
+  key:'<svg viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><circle cx="18" cy="32" r="11" fill="#f2c55c"/><circle cx="18" cy="32" r="4.5" fill="#fff"/><rect x="27" y="29" width="30" height="6" rx="3" fill="#f2c55c"/><rect x="47" y="34" width="5" height="9" rx="1.5" fill="#f2c55c"/><rect x="39" y="34" width="5" height="6" rx="1.5" fill="#f2c55c"/></g></svg>',
+  ring:'<svg viewBox="0 0 64 64"><circle cx="32" cy="40" r="15" fill="none" stroke="#f2c55c" stroke-width="6"/><path d="M22 18l4-7h12l4 7-10 10z" fill="#cfe9fb"/><path d="M22 18h20M26 11l6 17 6-17" stroke="#a6d2f2" stroke-width="1.6" fill="none"/></svg>',
+  cash:'<svg viewBox="0 0 64 64"><rect x="8" y="22" width="44" height="26" rx="3" fill="#8fd1a8" transform="rotate(-10 30 35)"/><rect x="12" y="20" width="44" height="26" rx="3" fill="#a8debb" transform="rotate(4 34 33)"/><circle cx="34" cy="33" r="7" fill="none" stroke="#5aa57a" stroke-width="2.4" transform="rotate(4 34 33)"/><text x="34" y="37.5" font-size="11" font-weight="700" text-anchor="middle" fill="#3f8a5e" font-family="Inter,sans-serif" transform="rotate(4 34 33)">$</text></svg>',
+  moon:'<svg viewBox="0 0 64 64"><path d="M40 8a24 24 0 1016 40A20 20 0 0140 8z" fill="#b9c4f2"/><path d="M48 14l1.6 3.6 3.6 1.6-3.6 1.6L48 24.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#f5c451"/></svg>',
+  daisy:'<svg viewBox="0 0 64 64"><g fill="#fff" stroke="#f1d2db" stroke-width="1.2">'+[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="32" cy="15" rx="7" ry="12" transform="rotate(${a} 32 32)"/>`).join('')+'</g><circle cx="32" cy="32" r="9" fill="#f5c451"/></svg>',
+  suitcase:'<svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="34" rx="6" fill="#f4b28d"/><path d="M24 18v-6h16v6" stroke="#d98a5f" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="10" y="30" width="44" height="5" fill="#e99a6e"/><circle cx="20" cy="45" r="3" fill="#fff" opacity=".7"/></svg>',
+  badge:'<svg viewBox="0 0 64 64"><path d="M32 4l6 5 8-1 2 8 7 4-3 7 3 7-7 4-2 8-8-1-6 5-6-5-8 1-2-8-7-4 3-7-3-7 7-4 2-8 8 1z" fill="#ef7f9c"/><text x="32" y="38" font-size="15" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif">2027</text></svg>',
+  sun:'<svg viewBox="0 0 64 64"><g stroke="#f5b84a" stroke-width="4" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<path d="M32 6v7" transform="rotate(${a} 32 32)"/>`).join('')+'</g><circle cx="32" cy="32" r="13" fill="#f7cd64"/></svg>'
+ }
+};
+function vbC(x,i,k,f){ const t=x.t??'', p=+x.p||0;
+  const inp=ph=>`<input class="ed" data-k="stickers" data-f="${f('t')}" value="${esc(t)}" placeholder="${esc(ph)}" aria-label="Text">`;
+  const ta=ph=>`<textarea class="ed" data-k="stickers" data-f="${f('t')}" rows="${Math.max(1,String(t).split('\n').length)}" placeholder="${esc(ph)}" aria-label="Text">${esc(t)}</textarea>`;
+  if(k==='vbt') return `<div class="cvt" style="color:${VBX.ink[p%VBX.ink.length]}">${inp('Your word')}</div>`;
+  if(k==='vbq'){ const c=VBX.card[p%VBX.card.length]; return `<div class="cvq" style="background:${c[0]};color:${c[1]}">${ta('Your affirmation')}</div>`; }
+  if(k==='vbl'){ const c=VBX.lab[p%VBX.lab.length]; return `<div class="cvl" style="background:${c[0]};color:${c[1]}">${inp('Label')}</div>`; }
+  if(k==='vbp'){ const c=VBX.pill[p%VBX.pill.length]; return `<div class="cvp" style="background:${c[0]};color:${c[1]}">${inp('Little goal')}</div>`; }
+  if(k==='vbb'){ const c=VBX.blk[p%VBX.blk.length]; return `<div class="cvb${x.big?' big':''}${x.src?' hasimg':''}" style="aspect-ratio:${(1/vbAR(x)).toFixed(4)};background:${c[0]};color:${c[1]}">${x.src?`<img src="${esc(x.src)}" alt="" draggable="false">`:ta('')}</div>`; }
+  if(k==='vbf') return `<div class="cvf" style="aspect-ratio:${(1/vbAR(x)).toFixed(4)}"><label class="vbfadd" data-vbx><input type="file" accept="image/*" data-vbf="${esc(x.id||'')}" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span>Add photo</span></label></div>`;
+  if(k==='pf') return `<div class="cpf vpuff">${VBX.pf[x.p]||VBX.pf.sparkle}</div>`;
+  if(k==='ws'){ const w=VBX.ws[p%VBX.ws.length]; return `<div class="cws vpuff"><span style="background:${w[1]};color:${w[2]}">${w[0]}</span></div>`; }
+  if(k==='tp') return `<div class="ctp" style="background:${VBX.tape[x.p]||VBX.tape.stripe}"></div>`;
+  return ''; }
+function vbCtl(x,i){ const k=CKIND(x.s), canC=x.s==='img'||['vbt','vbq','vbl','vbp','vbb','ws','tp','note'].includes(k);
+  return `<span class="vbctl">${canC?`<button type="button" data-vbx data-vbc="${i}" title="${x.s==='img'?'Change frame':'Change colour'}" aria-label="${x.s==='img'?'Change frame':'Change colour'}">${x.s==='img'?'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><rect x="7.5" y="7.5" width="9" height="7"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>'}</button>`:''}<button type="button" data-vbx data-vbz="${i}" title="Bring to front" aria-label="Bring to front"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></svg></button></span>`; }
+const VBTI={photo:['Photos','#fde4ea','#d9607f','<rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/>'],words:['Words','#ebe2fb','#7a5cc8','<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>'],note:['Note','#fff1c2','#b98a17','<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>'],stickers:['Stickers','#dcf2e6','#3f9a7d','<path d="M12 3.5l2.4 5 5.4.8-3.9 3.8.9 5.4L12 16l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/>'],tape:['Tape','#dbeafa','#3f7fc4','<path d="M3 9l16-4 2 8-16 4z"/><path d="M7 8l2 8M12 6.8l2 8"/>'],layouts:['Layouts','#fde8d8','#c8703a','<rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/>'],bg:['Background','#f3eef6','#6b6873','<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 000 17z" fill="#6b6873" stroke="none"/>']};
+function vb27Board(){ const has=list('stickers','list',0).some(x=>x&&x.pg==='#vision'), bg=VBX.bgs[+getPath(doc('year'),'vbbg')||0]||VBX.bgs[0];
+  const tb=Object.entries(VBTI).map(([k,[n,b,c,ic]])=>{ const inner=`<span class="vbti" style="background:#fff"><svg viewBox="0 0 24 24" style="stroke:${c}">${ic}</svg></span><span>${n}</span>`; return k==='photo'?`<label class="vbtool" style="--tb:${b}"><input type="file" accept="image/*" multiple data-stup hidden>${inner}</label>`:`<button type="button" class="vbtool" data-vbt="${k}" style="--tb:${b}">${inner}</button>`; }).join('');
+  return `<div class="vb27wrap"><div class="vbtools" role="toolbar" aria-label="Add to your vision board">${tb}<div class="vbpop" id="vbpop" hidden></div></div><div class="vboard vb27${has?' has':''}" style="${bg[1]?'background:'+bg[1]:''}"><div class="vbempty"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.8 16.5l4.6-4.6 3.4 3.4 2.6-2.6 5.8 5.8"/></svg><b>Your board is ready</b><span>Start from a layout, or add photos, words and stickers, then drag them wherever you like.</span><button type="button" class="pill solid" data-vbt="layouts">Choose a layout</button></div></div></div>`; }
+const VBLS={mosaic:{n:'Mosaic',prev:[[4,6,22,52],[4,62,22,32,'#c9d6c3'],[28,6,22,22,'#f3d9de'],[28,32,22,40],[28,76,22,18],[52,6,22,36],[52,46,22,24,'#f4efe7'],[52,74,22,20],[76,6,20,54],[76,64,20,30]],
+   d:[[['p1',1.55],['q',1.06]],[['t',.62],['p2',1.3],['p3',.68]],[['p4',1.1],['r',.75],['p5',.79]],[['p6',1.6],['p7',1.03]]],
+   m:[[['t',.42],['p1',1.15],['q',.55],['p3',.55],['p5',.62]],[['p2',.85],['p4',.62],['r',.45],['p7',.68],['p6',.68]]]},
+ grid:{n:'Tidy grid',prev:[[4,6,22,42],[28,6,22,42],[52,6,22,42],[76,6,20,42],[4,52,22,42],[28,52,22,42],[52,52,22,42],[76,52,20,42,'#f3d9de']],
+   d:[[['p1',1],['p5',1]],[['p2',1],['p6',1]],[['p3',1],['p7',1]],[['p4',1],['t',1]]],
+   m:[[['p1',1],['p3',1],['p5',1],['p7',1]],[['p2',1],['p4',1],['p6',1],['t',1]]]},
+ blank:{n:'Start blank',prev:[],d:[],m:[]}};
+function vbPop(p){ const X=t=>`<div class="vbph"><b>${t}</b><button type="button" data-vbclose aria-label="Close">×</button></div>`;
+  if(p==='stickers') return X('Drag onto your board, or tap')+`<div class="vbstk">${Object.keys(VBX.pf).map(k=>`<button type="button" data-vbs="${k}" aria-label="${k} sticker"><span class="vpuff">${VBX.pf[k]}</span></button>`).join('')}${VBX.ws.map((w,i)=>`<button type="button" class="wide" data-vbws="${i}" aria-label="${esc(w[0])}"><span class="vpuff"><span class="wsp" style="background:${w[1]};color:${w[2]}">${w[0]}</span></span></button>`).join('')}</div><button type="button" class="pill" data-openstk style="margin-top:10px">More stickers and labels</button>`;
+  if(p==='tape') return X('Washi tape: drag or tap')+`<div class="vbtapes">${Object.entries(VBX.tape).map(([k,v])=>`<button type="button" data-vbtp="${k}" style="background:${v}" aria-label="${k} tape"></button>`).join('')}</div>`;
+  if(p==='words') return X('Add words')+`<div class="vbwds"><button type="button" data-vbw="vbt"><span style="font:400 28px var(--serif,Lora),Georgia,serif">Big title</span></button><button type="button" data-vbw="vbq" style="background:#fffaf1"><span style="font:italic 14px/1.3 Lora,Georgia,serif">A quote or<br>affirmation</span></button><button type="button" data-vbw="vbl"><span style="font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.05em;background:#2c2b30;color:#fff;padding:5px 10px">LABEL</span></button><button type="button" data-vbw="vbp"><span style="font:600 13px Inter,sans-serif;background:#fde2e8;color:#8f3d58;padding:7px 14px;border-radius:999px">Little goal</span></button><button type="button" data-vbw="vbb"><span style="display:block;width:70px;height:46px;border-radius:3px;background:#c9d6c3;font:italic 12px Lora,Georgia,serif;color:#2f3d2c;line-height:46px">Colour block</span></button></div>`;
+  if(p==='layouts') return X('Start from a layout')+`<div class="vblays">${Object.entries(VBLS).map(([k,l])=>`<button type="button" data-vbl="${k}"><span class="mini">${l.prev.map(r=>`<i style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%;${r[4]?'background:'+r[4]:''}"></i>`).join('')}</span>${l.n}</button>`).join('')}</div><div class="vbconf" hidden><span>This replaces what’s on your 2027 board. You can undo it.</span><button type="button" class="pill" data-vbln>Cancel</button><button type="button" class="pill solid" data-vbly>Use this layout</button></div>`;
+  if(p==='bg'){ const cur=+getPath(doc('year'),'vbbg')||0; return X('Background')+`<div class="vbbgs">${VBX.bgs.map((b,i)=>`<button type="button" data-vbbg="${i}" class="${cur===i?'on':''}" style="${b[1]?'background:'+b[1]:''}" title="${b[0]}" aria-label="${b[0]}">${b[1]?'':'<span>Aa</span>'}</button>`).join('')}</div>`; }
+  return ''; }
+function vbOpen(p){ const pop=document.getElementById('vbpop'); if(!pop) return; const same=!pop.hidden&&pop.dataset.p===p; document.querySelectorAll('.vbtool').forEach(b=>b.classList.toggle('on',!same&&b.dataset.vbt===p)); if(same||!p){ pop.hidden=true; pop.dataset.p=''; return; } pop.dataset.p=p; pop.innerHTML=vbPop(p); pop.hidden=false; }
+function vbCentre(){ const vb=sheet.querySelector('.vb27'), sr=sheet.getBoundingClientRect(); if(!vb) return {x:50,y:45}; const br=vb.getBoundingClientRect(); const top=Math.max(br.top,70), bot=Math.min(br.bottom,innerHeight-(stMob()?150:20)); const cy=bot>top?(top+bot)/2:br.top+br.height/2;
+  return {x:((br.left+br.width*(0.5+(Math.random()*.2-.1)))-sr.left)/sr.width*100, y:(cy+(Math.random()*40-20)-sr.top)/sr.height*100}; }
+function vbAdd(s,extra,at){ const sr=sheet.getBoundingClientRect(), c=at?{x:(at.x-sr.left)/sr.width*100,y:(at.y-sr.top)/sr.height*100}:vbCentre(); addSticker(s,Math.max(2,Math.min(98,c.x)),Math.max(1,Math.min(99,c.y)),null,extra); vbOpen(null); }
+function vbEditSel(){ setTimeout(()=>{ const el=sheet.querySelector('.stk.sel'); const ed=el&&el.querySelector('.ed'); if(ed){ el.classList.add('editing'); ed.focus(); try{ ed.select(); }catch(_){} } },40); }
+function vbGeom(mode){ const cur=stTabl()?'t':stMob()?'m':'d', vb=sheet.querySelector('.vb27'); if(mode===cur&&vb){ const sr=sheet.getBoundingClientRect(), br=vb.getBoundingClientRect(); if(sr.width&&sr.height&&br.width) return {asp:sr.width/sr.height,bx:(br.left-sr.left)/sr.width,by:(br.top-sr.top)/sr.height,bw:br.width/sr.width,bh:br.height/sr.height}; } return VBG[mode+'y']||VBDEF[mode+'y']; }
+function vbCols(cols,R,mob){ const H=1/R, mx=.03, my=mob?.035:.025, gap=mob?.025:.012, n=cols.length, cw=(1-2*mx-(n-1)*gap)/n, out={};
+  cols.forEach((col,ci)=>{ const sum=col.reduce((a,c)=>a+c[1],0), sc=(H-2*my-(col.length-1)*gap)/(cw*sum); let y=my; col.forEach(([k,a])=>{ const h=cw*a*sc; out[k]={cx:mx+ci*(cw+gap)+cw/2,cy:y+h/2,w:cw,h,a:a*sc}; y+=h+gap; }); }); return out; }
+function vbApply(name,sample){ const L=VBLS[name]; if(!L) return; const FX={d:['x','y','w','a'],m:['mx','my','mw','ma'],t:['tx','ty','tw','ta']}, items={}, over=[];
+  const word=String(getPath(doc('year'),'word')||'').trim()||'abundance', S='/sample/vision/', SW=S+'web/';
+  const PH={p1:SW+'sunset-dinner-ring.jpg',p2:SW+'dream-home-keys.jpg',p3:SW+'champagne-toast.jpg',p4:SW+'tropical-waterfall.jpg',p5:SW+'newborn-hands.jpg',p6:SW+'white-tulips-car.jpg',p7:SW+'glowing-skin.jpg'};
+  const base=k=>k==='q'?{s:'c:vbb',p:0,t:'Slow mornings.\nSoft life.\nFull heart.'}:k==='t'?{s:'c:vbb',p:1,t:'2027',big:1}:k==='r'&&sample?{s:'c:vbb',p:2,src:S+'rose.png'}:sample&&PH[k]?{s:'img',fr:'tile',src:PH[k]}:{s:'c:vbf'};
+  const ov=sample?[['c:vbl',{p:1,t:word},'t',0,.46,.6,-3],['c:pf',{p:'sparkle'},'t',.42,-.38,.2,0],['img',{src:S+'madeformore.png'},'q',.28,.4,.55,-6],['c:vbq',{p:2,t:'Save £200 a month\nBook the villa\nSay yes more'},'r',.36,.42,.6,4],['c:pf',{p:'key'},'p2',.36,.36,.24,-12],['c:pf',{p:'plane'},'p4',.34,-.34,.24,0],['c:ws',{p:1},'p6',.05,.22,.82,-4]]
+    :name==='blank'?[]:[['c:vbl',{p:1,t:word},'t',0,.46,.6,-3],['c:pf',{p:'sparkle'},'t',.42,-.38,.2,0],['c:tp',{p:'stripe'},'p1',-.18,-.5,.45,-8]];
+  ['d','m','t'].forEach(mode=>{ const G=vbGeom(mode); if(!G) return; const R=G.bw*G.asp/G.bh, T=vbCols(mode==='d'?L.d:L.m,R,mode!=='d'), f=FX[mode];
+    const put_=(o,cx,cy,w)=>{ o[f[0]]=+((G.bx+cx*G.bw)*100).toFixed(2); o[f[1]]=+((G.by+cy*R*G.bh)*100).toFixed(2); o[f[2]]=+(w*G.bw*100).toFixed(2); };
+    Object.entries(T).forEach(([k,t])=>{ const o=items[k]||(items[k]=Object.assign({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pg:'#vision',r:0},base(k))); put_(o,t.cx,t.cy,t.w); o[f[3]]=+t.a.toFixed(4); });
+    ov.forEach(([s,ex,ref,dx,dy,wf,r],j)=>{ const t=T[ref]; if(!t) return; const o=over[j]||(over[j]=Object.assign({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),s,pg:'#vision',r},JSON.parse(JSON.stringify(ex)))); put_(o,t.cx+dx*t.w,t.cy+dy*t.h,t.w*wf); }); });
+  const l=list('stickers','list'), b=sample?null:listSnap('stickers','list');
+  for(let i=l.length-1;i>=0;i--) if(l[i]&&l[i].pg==='#vision') l.splice(i,1);
+  Object.values(items).concat(over.filter(Boolean)).forEach(o=>l.push(o));
+  if(!sample) saveList('stickers','list',b); stSel=null; rerender(); }
+function vbAuto(){ if(!VBSAMPLE||stPage()!=='#vision'||!sheet.querySelector('.vb27')) return; VBSAMPLE=false; if(list('stickers','list',0).some(x=>x&&x.pg==='#vision')) return; vbApply('mosaic',true); }
+document.addEventListener('click',e=>{ if(vbDragged&&Date.now()-vbDragged<400){ e.preventDefault(); e.stopPropagation(); return; } const t=e.target.closest&&e.target; if(!t||!t.closest) return;
+  const tool=t.closest('[data-vbt]'); if(tool){ e.preventDefault(); const p=tool.dataset.vbt; if(p==='note'){ vbAdd('c:note|tape'); vbEditSel(); return; } if(!document.getElementById('vbpop')) return; vbOpen(p); return; }
+  if(t.closest('[data-vbclose]')){ vbOpen(null); return; }
+  const w=t.closest('[data-vbw]'); if(w){ const k=w.dataset.vbw, D={vbt:{t:'Your word',p:0},vbq:{t:'Write your affirmation here',p:0},vbl:{t:'my label',p:1},vbp:{t:'little goal',p:0},vbb:{t:'Your words here',p:0,a:.8,ma:.8,ta:.8}}; vbAdd('c:'+k,D[k]); vbEditSel(); return; }
+  const st=t.closest('[data-vbs]'); if(st){ vbAdd('c:pf',{p:st.dataset.vbs}); return; }
+  const ws=t.closest('[data-vbws]'); if(ws){ vbAdd('c:ws',{p:+ws.dataset.vbws}); return; }
+  const tp=t.closest('[data-vbtp]'); if(tp){ vbAdd('c:tp',{p:tp.dataset.vbtp,r:Math.round(Math.random()*16-8)}); return; }
+  const bg=t.closest('[data-vbbg]'); if(bg){ const i=+bg.dataset.vbbg; setPath(doc('year'),'vbbg',i); saveField('year','vbbg',i); const vb=sheet.querySelector('.vb27'); if(vb) vb.style.background=VBX.bgs[i][1]||''; document.querySelectorAll('[data-vbbg]').forEach(x=>x.classList.toggle('on',x===bg)); return; }
+  const ly=t.closest('[data-vbl]'); if(ly){ vbPendL=ly.dataset.vbl; document.querySelectorAll('[data-vbl]').forEach(x=>x.classList.toggle('on',x===ly)); const c=document.querySelector('.vbconf'); if(c) c.hidden=false; return; }
+  if(t.closest('[data-vbln]')){ vbPendL=null; const c=document.querySelector('.vbconf'); if(c) c.hidden=true; return; }
+  if(t.closest('[data-vbly]')){ const n=vbPendL; vbPendL=null; vbOpen(null); if(n) vbApply(n,false); return; }
+  const cc=t.closest('[data-vbc]'); if(cc){ e.preventDefault(); e.stopPropagation(); const i=+cc.dataset.vbc, it=list('stickers','list',0)[i]; if(!it) return; const k=CKIND(it.s);
+    if(it.s==='img'){ const F=['','tile','plain','pol','arch'], nx=F[(F.indexOf(it.fr||'')+1)%F.length]; if(nx==='tile'&&!it.a){ const im=sheet.querySelector(`.stk[data-sti="${i}"] img`); const a=im&&im.naturalWidth?+(im.naturalHeight/im.naturalWidth).toFixed(4):1.25; ['a','ma','ta'].forEach(q=>{ setPath(doc('stickers'),`list.${i}.${q}`,a); saveField('stickers',`list.${i}.${q}`,a); }); } setPath(doc('stickers'),`list.${i}.fr`,nx); saveField('stickers',`list.${i}.fr`,nx); }
+    else { const n=k==='vbt'?VBX.ink.length:k==='vbq'?VBX.card.length:k==='vbl'?VBX.lab.length:k==='vbp'?VBX.pill.length:k==='vbb'?VBX.blk.length:k==='ws'?VBX.ws.length:0;
+      let v; if(k==='tp'){ const ks=Object.keys(VBX.tape); v=ks[(ks.indexOf(it.p)+1)%ks.length]; } else if(k==='note'){ const ks=['pin','tape','heart','check']; v=ks[(ks.indexOf(it.p)+1)%ks.length]; } else v=((+it.p||0)+1)%(n||1);
+      setPath(doc('stickers'),`list.${i}.p`,v); saveField('stickers',`list.${i}.p`,v); }
+    stSel=it.id; drawStickers(); return; }
+  const zz=t.closest('[data-vbz]'); if(zz){ e.preventDefault(); e.stopPropagation(); const b=listSnap('stickers','list'), l=list('stickers','list'), i=+zz.dataset.vbz, it=l[i]; if(!it) return; l.splice(i,1); l.push(it); saveList('stickers','list',b); stSel=it.id; drawStickers(); return; }
+  const pop=document.getElementById('vbpop'); if(pop&&!pop.hidden&&!t.closest('.vbtools')) vbOpen(null);
+},true);
+/* frame slot: pick a photo and it fills the frame (keeps size and position) */
+document.addEventListener('change',async e=>{ const t=e.target; if(!t.dataset||t.dataset.vbf===undefined||!t.files||!t.files[0]) return; e.stopPropagation(); const id=t.dataset.vbf; status('Adding your photo');
+  try{ const src=await saveImage(t.files[0],'sticker'), l=list('stickers','list'), i=l.findIndex(x=>x&&x.id===id); if(i<0) return; const b=listSnap('stickers','list'); l[i]=Object.assign({},l[i],{s:'img',fr:'tile',src}); saveList('stickers','list',b); stSel=id; drawStickers(); status('All changes saved'); }
+  catch(err){ if(err&&err.cancel) status('All changes saved'); else status('That image could not be read. Try a JPG or PNG.',true); } t.value=''; },true);
+/* drag from the sticker / tape trays straight onto the board (mouse, finger or pencil) */
+let vbTr=null;
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest&&e.target.closest('#vbpop [data-vbs],#vbpop [data-vbws],#vbpop [data-vbtp]'); if(!b) return; vbTr={b,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}; });
+document.addEventListener('pointermove',e=>{ if(!vbTr||e.pointerId!==vbTr.id) return; if(!vbTr.g&&Math.hypot(e.clientX-vbTr.x,e.clientY-vbTr.y)>8){ const g=document.createElement('div'); g.className='vbghost vpuff'; g.innerHTML=vbTr.b.dataset.vbtp?`<div style="height:20px;background:${VBX.tape[vbTr.b.dataset.vbtp]}"></div>`:vbTr.b.innerHTML; document.body.appendChild(g); vbTr.g=g; const p=document.getElementById('vbpop'); if(p) p.style.opacity='.3'; }
+  if(vbTr.g){ e.preventDefault(); vbTr.g.style.left=e.clientX+'px'; vbTr.g.style.top=e.clientY+'px'; } },{passive:false});
+document.addEventListener('pointerup',e=>{ if(!vbTr||e.pointerId!==vbTr.id) return; const T=vbTr; vbTr=null; const p=document.getElementById('vbpop'); if(p) p.style.opacity=''; if(!T.g) return; T.g.remove(); vbDragged=Date.now(); const vb=sheet.querySelector('.vb27'); if(!vb) return; const r=vb.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return;
+  const d=T.b.dataset, at={x:e.clientX,y:e.clientY}; if(d.vbs) vbAdd('c:pf',{p:d.vbs},at); else if(d.vbws) vbAdd('c:ws',{p:+d.vbws},at); else vbAdd('c:tp',{p:d.vbtp,r:Math.round(Math.random()*16-8)},at); });
+document.addEventListener('pointercancel',()=>{ if(vbTr&&vbTr.g) vbTr.g.remove(); vbTr=null; const p=document.getElementById('vbpop'); if(p) p.style.opacity=''; });
+
 function vtile(k){ const src=getPath(doc(k),'src');
   return `<div class="vtile${src?' has':''}"><label class="vimg">${src?`<img src="${src}" alt="">`:'<span>+ Add a photo</span>'}<input type="file" accept="image/*" data-vimg="${k}" hidden></label>${src?`<button class="vdel" data-vdel="${k}">Remove</button>`:''}<input class="vcap" data-k="${k}" data-f="cap" value="${esc(getPath(doc(k),'cap'))}" placeholder="Caption or affirmation" aria-label="Caption"></div>`; }
-function vboard(k){ const pg='#'+k, has=list('stickers','list',0).some(x=>x&&x.pg===pg); return `<div class="vboard${has?' has':''}"><div class="vbempty"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.8 16.5l4.6-4.6 3.4 3.4 2.6-2.6 5.8 5.8"/></svg><b>Your board is ready</b><span>Add photos, words and stickers, then drag them wherever you like. Pinch the corner to resize.</span></div><div class="vbbar"><label class="pill solid"><input type="file" accept="image/*" multiple data-stup hidden>+ Add photos</label><button class="pill" data-openstk>Stickers and words</button></div></div>`; }
+function vboard(k){ if(k==='vision'&&glowOn()) return vb27Board(); const pg='#'+k, has=list('stickers','list',0).some(x=>x&&x.pg===pg); return `<div class="vboard${has?' has':''}"><div class="vbempty"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.8 16.5l4.6-4.6 3.4 3.4 2.6-2.6 5.8 5.8"/></svg><b>Your board is ready</b><span>Add photos, words and stickers, then drag them wherever you like. Pinch the corner to resize.</span></div><div class="vbbar"><label class="pill solid"><input type="file" accept="image/*" multiple data-stup hidden>+ Add photos</label><button class="pill" data-openstk>Stickers and words</button></div></div>`; }
 function vVision(){
   const head=`<div class="ph"><h1>My 2027 vision board</h1><span class="sub">Photos, words and dreams for the year ahead</span><div class="nav">${yrNav('vision')}</div></div>`;
   const grid=vboard('vision');
@@ -3787,7 +3972,7 @@ function seedSample(){
   const dd_=n=>{ const x=add(T,n); return `${MS[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==YEAR?' '+x.getFullYear():''}`; };
   put('settings','name','Emma'); put('settings','built',true); put('settings','look',2); put('settings','tone','rainbow');
   { const V='/sample/vision/', st=list('stickers','list'), mk=(pg,arr)=>arr.forEach(([f,x,y,w,r,mx,my,mw],i)=>st.push({id:'sv'+pg.length+i,s:'img',src:V+f,pg,x,y,w,r,mx,my,mw})), lay=[['toast.jpg',13,33,18,-3,28,29,44],['sunset.jpg',54,33,18,3,72,32,44],['tulips.jpg',19,73,15,2,27,57,36],['rose.png',34,27,17,0,70,52,36],['madeformore.png',46,76,25,-4,68,68,40]];
-    mk('#vision-'+mi,lay); mk('#vision',lay); put('year','word','Abundance'); put('m'+mi,'vnotes','Calm, cosy and present. Champagne with the girls, fresh flowers on the table and money saved for January.'); }
+    mk('#vision-'+mi,lay); VBSAMPLE=true; put('year','word','Abundance'); put('m'+mi,'vnotes','Calm, cosy and present. Champagne with the girls, fresh flowers on the table and money saved for January.'); }
   put(dk,'focus','Get Christmas organised without the panic');
   [['Order Mia\'s birthday cake',true],['Book the dentist',false],['Finish the client proposal',false]].forEach(([t,c],i)=>{ put(dk,`pri.${i}.t`,t); put(dk,`pri.${i}.c`,c); });
   [['t0700','Gym class',true],['t0900','School run',true],['t1000','Client call',false],['t1200','Lunch with Sophie',false],['t1500','School pick up',false],['t1700','Swimming lessons',false],['t1900','Wrap presents',false]].forEach(([s_,v,c])=>{ put(dk,'sched.'+s_,v); if(c) put(dk,'schedc.'+s_,true); });
@@ -3912,6 +4097,7 @@ function cHtml(x,i){ const k=CKIND(x.s), f=n=>`list.${i}.${n}`, t=x.t??'';
   if(k==='num') return `<div class="cnum">${esc(x.p||'1')}</div>`;
   if(k==='ico') return `<div class="cico"><i class="ic${icIdx(x.p)}"></i></div>`;
   if(k==='icot') return `<div class="cicot"><i class="ic${icIdx(x.p)}"></i></div>`;
+  if(DVX[k]) return vbC(x,i,k,f);
   if(k==='washi') return `<div class="cwsh wsh${x.p||1}" style="aspect-ratio:${WSH_AR[(+x.p||1)-1]}"></div>`;
   if(k==='quote') return `<div class="cqte qte${x.p||1}" style="aspect-ratio:${QTE_AR[(+x.p||1)-1]}"></div>`;
   return '';
@@ -3945,16 +4131,17 @@ const stTabl=()=>matchMedia('(max-width:980px) and (min-width:740px) and (min-he
 let stTab='lifestyle', stDrag=null, stSel=null, stMulti=new Set(), stPick=false;
 const decorating=()=>document.body.classList.contains('decorating');
 const stPage=()=>(location.hash||'#dashboard').split('?')[0];
-function stHtml(s,x){ if(s==='img') return `<img class="stimg own" src="${esc((x&&x.src)||'')}" alt="My image" draggable="false">`; if(IMGMAP[s]) return `<img class="stimg" src="${IMGMAP[s][3]}" alt="${esc(IMGMAP[s][1])}" draggable="false">`; if(STK[s]){ const [n,c,i]=STK[s]; return `<span class="stl" style="--c:${c}"><svg viewBox="0 0 24 24">${i}</svg>${n}</span>`; } return `<svg class="std" viewBox="0 0 64 64">${DECO[s]||''}</svg>`; }
+function stHtml(s,x){ if(s==='img'){ const im=`<img class="stimg own" src="${esc((x&&x.src)||'')}" alt="My image" draggable="false">`; return x&&x.fr?`<span class="vfr f-${x.fr}"${x.fr==='tile'?` style="aspect-ratio:${(1/vbAR(x)).toFixed(4)}"`:''}>${im}</span>`:im; } if(IMGMAP[s]) return `<img class="stimg" src="${IMGMAP[s][3]}" alt="${esc(IMGMAP[s][1])}" draggable="false">`; if(STK[s]){ const [n,c,i]=STK[s]; return `<span class="stl" style="--c:${c}"><svg viewBox="0 0 24 24">${i}</svg>${n}</span>`; } return `<svg class="std" viewBox="0 0 64 64">${DECO[s]||''}</svg>`; }
 let VBG={}; try{ VBG=JSON.parse(localStorage.getItem('llp-vbg')||'{}')||{}; }catch(e){}
 const VBDEF={d:{asp:1.756,bx:.0183,by:.0845,bw:.6665,bh:.896},dy:{asp:1.756,bx:.0183,by:.0847,bw:.708,bh:.896},m:{asp:.4293,bx:.0475,by:.1637,bw:.905,bh:.6275},my:{asp:.4293,bx:.0475,by:.0923,bw:.905,bh:.546},t:{asp:.702,bx:.0336,by:.0997,bw:.6338,bh:.886},ty:{asp:.702,bx:.0336,by:.0619,bw:.6734,bh:.924}};
 function vbPreview(pg,yr,o){ o=o||{}; const L=list('stickers','list',0), sts=L.filter(x=>x&&x.s&&x.pg===pg); if(!sts.length) return '';
-  const tb=o.lay?o.lay==='t':stTabl(), mob=o.lay?o.lay==='m':stMob(), mode=(tb?'t':mob?'m':'d')+(yr?'y':''), G=VBG[mode]||VBDEF[mode], FN=o.fit==='cover'?'max':'min';
+  const tb=o.lay?o.lay==='t':stTabl(), mob=o.lay?o.lay==='m':stMob(); VBLAY=tb?'t':mob?'m':'d'; try{ return vbPreview_(pg,yr,o,L,sts,tb,mob); } finally { VBLAY=null; } }
+function vbPreview_(pg,yr,o,L,sts,tb,mob){ const mode=(tb?'t':mob?'m':'d')+(yr?'y':''), G=VBG[mode]||VBDEF[mode], FN=o.fit==='cover'?'max':'min';
   const PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
-  const A=G.bw*G.asp/G.bh, bf=x=>{ const hw=PW(x)/100/G.bw/2; return {x:(PX(x)/100-G.bx)/G.bw,y:(PY(x)/100-G.by)/G.bh,hw,hh:hw*A*(x.s==='img'?1.4:.6)}; }, bb=sts.map(bf);
+  const A=G.bw*G.asp/G.bh, bf=x=>{ const hw=PW(x)/100/G.bw/2; return {x:(PX(x)/100-G.bx)/G.bw,y:(PY(x)/100-G.by)/G.bh,hw,hh:hw*A*(x.s==='img'?(x.fr==='tile'?vbAR(x):1.4):(DVX[CKIND(x.s)]&&(x.a||x.ma)?vbAR(x):.6))}; }, bb=sts.map(bf);
   const pad=.03, x0=Math.max(0,Math.min(...bb.map(b=>b.x-b.hw))-pad), x1=Math.min(1,Math.max(...bb.map(b=>b.x+b.hw))+pad), y0=Math.max(0,Math.min(...bb.map(b=>b.y-b.hh))-pad), y1=Math.min(1,Math.max(...bb.map(b=>b.y+b.hh))+pad);
   const cw=Math.max(.15,x1-x0), ch=Math.max(.15,y1-y0), car=cw*A/ch;
-  return `<span class="vbp" style="--car:${car.toFixed(3)}"><span class="vbb" style="--B:${FN}(100cqw / ${cw.toFixed(4)}, 100cqh * ${A.toFixed(4)} / ${ch.toFixed(4)});--A:${A.toFixed(4)};left:calc((100cqw - var(--B) * ${cw.toFixed(4)}) / 2 - var(--B) * ${x0.toFixed(4)});top:calc(${o.fit==='cover'?'0px':'(100cqh - var(--B) / var(--A) * '+ch.toFixed(4)+') / 2'} - var(--B) / var(--A) * ${y0.toFixed(4)})">${sts.map(x=>{ const i=L.indexOf(x), isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5, b=bf(x), wf=PW(x)/100/G.bw;
+  return `<span class="vbp" style="--car:${car.toFixed(3)}"><span class="vbb" style="--B:${FN}(100cqw / ${cw.toFixed(4)}, 100cqh * ${A.toFixed(4)} / ${ch.toFixed(4)});--A:${A.toFixed(4)};left:calc((100cqw - var(--B) * ${cw.toFixed(4)}) / 2 - var(--B) * ${x0.toFixed(4)});top:calc(${o.fit==='cover'?'0px':'(100cqh - var(--B) / var(--A) * '+ch.toFixed(4)+') / 2'} - var(--B) / var(--A) * ${y0.toFixed(4)})">${sts.map(x=>{ const i=L.indexOf(x), isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||DVX[ck]||9):7.5, b=bf(x), wf=PW(x)/100/G.bw;
     return `<span class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}" style="left:${(b.x*100).toFixed(3)}%;top:${(b.y*100).toFixed(3)}%;width:calc(var(--B) * ${wf.toFixed(4)});font-size:calc(var(--B) * ${(wf/dv).toFixed(5)});transform:translate(-50%,-50%) rotate(${+x.r||0}deg)">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}</span>`; }).join('')}</span></span>`; }
 
 function fitVB(){ document.querySelectorAll('.vbp').forEach(v=>{ const bb=v.querySelector('.vbb'); if(!bb) return; const A=parseFloat(getComputedStyle(bb).getPropertyValue('--A'))||1.4, cover=v.closest('.ycollage')&&!stMob();
@@ -3969,7 +4156,7 @@ addEventListener('resize',()=>requestAnimationFrame(()=>{ fitVB(); placeSchedNow
 const RBK=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return RAINBOW[h%RAINBOW.length]; };
 const rbOn=()=>document.documentElement.dataset.tone==='rainbow';
 const rbSt=s=>{ const [l,c]=RBK(s); return `--light:${l};--line:${c};--edge:color-mix(in srgb,${c} 30%,transparent);`; };
-const rbKind=s=>{ s=String(s); if(s.startsWith('w:')) return true; const k=s.startsWith('c:')?s.slice(2).split('|')[0]:null; return !!k&&k!=='washi'&&k!=='quote'; };
+const rbKind=s=>{ s=String(s); if(s.startsWith('w:')) return true; const k=s.startsWith('c:')?s.slice(2).split('|')[0]:null; return !!k&&k!=='washi'&&k!=='quote'&&!DVX[k]; };
 /* v170: bonus templates get the same rainbow blocks as the main pages */
 function rbTpl(){ if(document.documentElement.dataset.tone!=='rainbow'||!sheet.querySelector(':scope>.banner')) return; let n=0;
   const skip='table,.rows,.row,button,input,textarea,select,.pill,.seg,.banner,.ring,.donut,.progress,.stlayer';
@@ -3980,7 +4167,7 @@ function drawStickers(){
   sheet.querySelectorAll('.stlayer').forEach(x=>x.remove()); if(document.body.classList.contains('decorating')||stHeld) stLock(true);
   const pg=stPage(), W=sheet.clientWidth, l=list('stickers','list',0), mob=stMob(), tb=stTabl(), PX=x=>+(tb?(x.tx??x.mx??x.x):mob&&x.mx!=null?x.mx:x.x), PY=x=>+(tb?(x.ty??x.my??x.y):mob&&x.my!=null?x.my:x.y), PW=x=>tb?(x.tw!=null?+x.tw:Math.min(70,(+x.w||8)*1.6)):mob?(x.mw!=null?+x.mw:Math.min(92,(+x.w||8)*2.4)):(+x.w||8);
   const lay=document.createElement('div'); lay.className='stlayer';
-  lay.innerHTML=l.map((x,i)=>{ if(!(x&&x.s&&x.pg===pg)) return ''; const isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||9):7.5; return `<div class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}${x.id===stSel?' sel':''}${stMulti.has(x.id)?' msel':''}" data-kind="${ck||''}" data-sti="${i}" data-dv="${dv}" style="${rbOn()&&rbKind(x.s)?rbSt(x.s):''}left:${PX(x)}%;top:${PY(x)}%;width:${PW(x)*W/100}px;transform:translate(-50%,-50%) rotate(${+x.r||0}deg);font-size:${PW(x)*W/100/dv}px">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}<button class="sx" data-stx="${i}" aria-label="Remove sticker">×</button><button class="sdup" data-stdup="${i}" aria-label="Copy sticker" title="Duplicate">⧉</button><span class="srs" data-strs="${i}" aria-label="Resize"></span><span class="srt" data-strt="${i}" aria-label="Rotate">⟳</span></div>`; }).join('');
+  lay.innerHTML=l.map((x,i)=>{ if(!(x&&x.s&&x.pg===pg)) return ''; const isW=x.s.startsWith('w:'), ck=CKIND(x.s), dv=isW?17:ck?({lbl:9,plbl:12,fill:10,note:11,tb:12,tbp:12,num:2.2,ico:4,icot:4,washi:8,quote:8}[ck]||DVX[ck]||9):7.5; return `<div class="stk${isW?' isw':''}${ck?' isc k-'+ck:''}${x.id===stSel?' sel':''}${stMulti.has(x.id)?' msel':''}" data-kind="${ck||''}" data-sti="${i}" data-dv="${dv}" style="${rbOn()&&rbKind(x.s)?rbSt(x.s):''}left:${PX(x)}%;top:${PY(x)}%;width:${PW(x)*W/100}px;transform:translate(-50%,-50%) rotate(${+x.r||0}deg);font-size:${PW(x)*W/100/dv}px">${isW?wHtml(x,i):ck?cHtml(x,i):stHtml(x.s,x)}<button class="sx" data-stx="${i}" aria-label="Remove sticker">×</button><button class="sdup" data-stdup="${i}" aria-label="Copy sticker" title="Duplicate">⧉</button><span class="srs" data-strs="${i}" aria-label="Resize"></span><span class="srt" data-strt="${i}" aria-label="Rotate">⟳</span>${pg==='#vision'?vbCtl(x,i):''}</div>`; }).join('');
   sheet.appendChild(lay);
   if(/^#vision/.test(pg)){ const vb=sheet.querySelector('.vboard'); if(vb){ const sr=sheet.getBoundingClientRect(), br=vb.getBoundingClientRect(); if(sr.width&&sr.height&&br.width){ VBG[(tb?'t':mob?'m':'d')+(pg==='#vision'?'y':'')]={asp:sr.width/sr.height,bx:(br.left-sr.left)/sr.width,by:(br.top-sr.top)/sr.height,bw:br.width/sr.width,bh:br.height/sr.height}; try{ localStorage.setItem('llp-vbg',JSON.stringify(VBG)); }catch(e){} } } }
 }
@@ -4073,7 +4260,7 @@ document.addEventListener('keydown',e=>{ if(!(e.metaKey||e.ctrlKey)) return; con
   addEventListener('hashchange',()=>{ cancel(); end(false); });
 })();
 function addSticker(s,x,y,day,ex){ const b=listSnap('stickers','list'); let extra=Object.assign({},ex||{}); const ck=CKIND(s); if(ck){ const pre=s.split('|')[1]||''; s='c:'+ck; extra={p:pre}; if(ck==='lbl') extra.t=pre; if(ck==='tb'||ck==='tbp') extra.h=6; }
-  const it=Object.assign({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),s,pg:stPage(),x:+x.toFixed(2),y:+y.toFixed(2),w:s.startsWith('w:')?(['w:habits','w:medication','w:eating'].includes(s)?26:24):ck?({lbl:10,plbl:13,fill:11,note:12,tb:16,tbp:16,num:4,ico:6,icot:6,washi:18,quote:12}[ck]):STK[s]?9:IMGMAP[s]?(IMGMAP[s][2]<0.85?+Math.max(1.6,IMGMAP[s][2]*10).toFixed(1):9):s==='img'?22:8,r:0},extra); if(day) it.day=day; if(stTabl()){ it.tx=it.x; it.ty=it.y; } else if(stMob()){ it.mx=it.x; it.my=it.y; } list('stickers','list').push(it); saveList('stickers','list',b); stSel=it.id; drawStickers(); const nm=STK[s]?STK[s][0]:(ck==='lbl'||ck==='plbl')?(it.t||it.p):''; if(day&&nm) toast(`${nm} added to ${fmtShort(parse(day))}`); }
+  const it=Object.assign({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),s,pg:stPage(),x:+x.toFixed(2),y:+y.toFixed(2),w:s.startsWith('w:')?(['w:habits','w:medication','w:eating'].includes(s)?26:24):ck?({lbl:10,plbl:13,fill:11,note:12,tb:16,tbp:16,num:4,ico:6,icot:6,washi:18,quote:12}[ck]||VBW[ck]||10):STK[s]?9:IMGMAP[s]?(IMGMAP[s][2]<0.85?+Math.max(1.6,IMGMAP[s][2]*10).toFixed(1):9):s==='img'?22:8,r:0},extra); if(day) it.day=day; if(stTabl()){ it.tx=it.x; it.ty=it.y; } else if(stMob()){ it.mx=it.x; it.my=it.y; } list('stickers','list').push(it); saveList('stickers','list',b); stSel=it.id; drawStickers(); const nm=STK[s]?STK[s][0]:(ck==='lbl'||ck==='plbl')?(it.t||it.p):''; if(day&&nm) toast(`${nm} added to ${fmtShort(parse(day))}`); }
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target; if(!t||!t.closest) return;
   if(t.closest('#stickerBtn')){ openTray(!decorating()); return; }
   if(t.closest('[data-openstk]')){ openTray(true); return; }
@@ -4092,7 +4279,7 @@ document.addEventListener('dragend',()=>{ stDrag=null; });
 document.addEventListener('input',e=>{ if(e.target.id!=='stsearch') return; const q=e.target.value.trim().toLowerCase(); document.querySelectorAll('#sttray .sti').forEach(b=>{ b.hidden=!!q&&!b.dataset.name.includes(q); }); });
 let stMove=null;
 document.addEventListener('pointerdown',e=>{ const el=e.target.closest&&e.target.closest('.stk'); if(!el){ if(!(e.target.closest&&e.target.closest('#sttray,#stmenu,#stbar'))){ if(stSel){ stSel=null; sheet.querySelectorAll('.stk.sel').forEach(x=>x.classList.remove('sel')); } if(!stPick) stClearMulti(); } return; }
-  if((stPick||e.shiftKey||e.metaKey||e.ctrlKey)&&!e.target.closest('[data-stx],[data-stdup],[data-strs],[data-strt]')){ const it_=list('stickers','list')[+el.dataset.sti]; if(it_){ e.preventDefault(); if(stSel&&!stMulti.size){ stMulti.add(stSel); const se=sheet.querySelector('.stk.sel'); if(se) se.classList.add('msel'); if(stSel!==it_.id) stMulti.add(it_.id); } else { stMulti.has(it_.id)?stMulti.delete(it_.id):stMulti.add(it_.id); } el.classList.toggle('msel',stMulti.has(it_.id)); stBar(); if(decorating()) openTray(true); } return; } if(e.target.closest('[data-stx],[data-stdup]')) return; if(el.classList.contains('editing')&&e.target.closest('.ed')) return; if(e.target.closest('.ckb')) return; if(el.classList.contains('isw')&&!e.target.closest('.wgh,[data-strs],[data-strt]')){ if(stSel!==el.dataset.sti){ const it_=list('stickers','list')[+el.dataset.sti]; stSel=it_&&it_.id; sheet.querySelectorAll('.stk.sel').forEach(x=>x!==el&&x.classList.remove('sel')); el.classList.add('sel'); } return; } e.preventDefault();
+  if((stPick||e.shiftKey||e.metaKey||e.ctrlKey)&&!e.target.closest('[data-stx],[data-stdup],[data-vbx],[data-strs],[data-strt]')){ const it_=list('stickers','list')[+el.dataset.sti]; if(it_){ e.preventDefault(); if(stSel&&!stMulti.size){ stMulti.add(stSel); const se=sheet.querySelector('.stk.sel'); if(se) se.classList.add('msel'); if(stSel!==it_.id) stMulti.add(it_.id); } else { stMulti.has(it_.id)?stMulti.delete(it_.id):stMulti.add(it_.id); } el.classList.toggle('msel',stMulti.has(it_.id)); stBar(); if(decorating()) openTray(true); } return; } if(e.target.closest('[data-stx],[data-stdup],[data-vbx]')) return; if(el.classList.contains('editing')&&e.target.closest('.ed')) return; if(e.target.closest('.ckb')) return; if(el.classList.contains('isw')&&!e.target.closest('.wgh,[data-strs],[data-strt]')){ if(stSel!==el.dataset.sti){ const it_=list('stickers','list')[+el.dataset.sti]; stSel=it_&&it_.id; sheet.querySelectorAll('.stk.sel').forEach(x=>x!==el&&x.classList.remove('sel')); el.classList.add('sel'); } return; } e.preventDefault();
   const i=+el.dataset.sti, it=list('stickers','list')[i], r=sheet.getBoundingClientRect(), b=el.getBoundingClientRect();
   const mob=stMob(), tb=stTabl(), kx=tb?'tx':mob?'mx':'x', ky=tb?'ty':mob?'my':'y', kw=tb?'tw':mob?'mw':'w', wasSel=el.classList.contains('sel');
   stMove={el,i,it,r,kx,ky,kw,wasSel,moved:false,pid:e.pointerId,mode:e.target.closest('[data-strs]')?'size':e.target.closest('[data-strt]')?'turn':'move',sx:e.clientX,sy:e.clientY,x0:+(it[kx]??(tb?it.mx:null)??it.x),y0:+(it[ky]??(tb?it.my:null)??it.y),w0:+(it[kw]??(tb?Math.min(70,(+it.w||8)*1.6):mob?Math.min(92,(+it.w||8)*2.4):it.w))||8,h0:+it.h||6,cx:b.left+b.width/2,cy:b.top+b.height/2};
@@ -4112,7 +4299,7 @@ function stEnd(cancel){ stRelease(); if(!stMove) return; const {i,it,el,kx,ky,kw
 document.addEventListener('pointerup',e=>{ if(stMove&&e.pointerId!==stMove.pid) return; stEnd(false); }); document.addEventListener('pointercancel',e=>{ if(stMove&&e.pointerId!==stMove.pid) return; stEnd(true); });
 window.addEventListener('scroll',()=>{ if(stMove) stMove.r=sheet.getBoundingClientRect(); },true);
 
-const stTouch=e=>{ if(stMove){ e.preventDefault(); return; } const el=e.target.closest&&e.target.closest('.stk'); if(!el) return; if(e.target.closest('.wi,.wta,textarea,[data-stx],[data-stdup],.ckb')||(el.classList.contains('editing')&&e.target.closest('.ed'))) return; if(el.classList.contains('isw')&&!e.target.closest('.wgh,[data-strs],[data-strt]')) return; e.preventDefault(); };
+const stTouch=e=>{ if(stMove){ e.preventDefault(); return; } const el=e.target.closest&&e.target.closest('.stk'); if(!el) return; if(e.target.closest('.wi,.wta,textarea,[data-stx],[data-stdup],[data-vbx],.ckb')||(el.classList.contains('editing')&&e.target.closest('.ed'))) return; if(el.classList.contains('isw')&&!e.target.closest('.wgh,[data-strs],[data-strt]')) return; e.preventDefault(); };
 document.addEventListener('pointerover',e=>{ if(e.pointerType==='pen'&&e.target.closest&&e.target.closest('.stk')) stGrab(); });
 document.addEventListener('pointerout',e=>{ if(e.pointerType==='pen'&&!stMove&&e.target.closest&&e.target.closest('.stk')) stRelease(); });
 document.addEventListener('touchstart',e=>{ if(e.target.closest&&e.target.closest('.stk')) stGrab(); },{passive:true,capture:true});
@@ -4145,7 +4332,7 @@ function stLongPress(x,y,el){ if(stMove){ stMove.el.classList.remove('moving'); 
 document.addEventListener('pointerdown',e=>{ if(e.target.closest&&e.target.closest('#stmenu,#stbar,#sttray')) return; stMenuClose(); if(e.button>0) return;
   const inSheet=sheet.contains(e.target), el=e.target.closest&&e.target.closest('.stk'); if(!inSheet) return;
   if(!el&&(!STCLIP||e.target.closest('input,textarea,select,button,a,[contenteditable],.ed'))) return;
-  if(el&&e.target.closest('[data-stx],[data-stdup],[data-strs],[data-strt],.ed,textarea,input')) return;
+  if(el&&e.target.closest('[data-stx],[data-stdup],[data-vbx],[data-strs],[data-strt],.ed,textarea,input')) return;
   clearTimeout(stLP&&stLP.t); stLP={x:e.clientX,y:e.clientY,el,t:setTimeout(()=>{ const L=stLP; stLP=null; if(L) stLongPress(L.x,L.y,L.el); },520)}; },true);
 const stLPx=e=>{ if(stLP&&(e.type!=='pointermove'||Math.hypot(e.clientX-stLP.x,e.clientY-stLP.y)>8)){ clearTimeout(stLP.t); stLP=null; } };
 document.addEventListener('pointermove',stLPx,true); document.addEventListener('pointerup',stLPx,true); document.addEventListener('pointercancel',stLPx,true); window.addEventListener('scroll',stLPx,true);
@@ -5063,7 +5250,7 @@ function parseHash(){
   return {v:'dashboard'};
 }
 const sheet=document.getElementById('sheet');
-function render(){ MEC={}; setTimeout(fitVB,0);
+function render(){ MEC={}; setTimeout(fitVB,0); setTimeout(vbAuto,80);
   route=parseHash(); const s=set();
   const base = route.d || (route.v==='dashboard'?curDay():null) || (route.m!=null? mk(YEAR,route.m,1) : route.q? mk(YEAR,(route.q-1)*3,1) : planDay(today()));
   const fm = base.getFullYear()===YEAR ? base.getMonth() : (base>=PLAN0()?-1:base.getFullYear()<YEAR?0:11);
@@ -5171,7 +5358,7 @@ function addGroceries(k){
 }
 async function saveImage(file,tag){ let src=await resizeImage(file); if(SB&&SBUID){ const blob=await (await fetch(src)).blob(), path=`${SBUID}/${tag}-${Date.now()}.${imgExt(blob.type)}`; const up=await SB.storage.from('user-uploads').upload(path,blob,{contentType:blob.type||'image/jpeg'}); if(up.error) throw up.error; const sg=await SB.storage.from('user-uploads').createSignedUrl(path,60*60*24*365*10); if(sg.error) throw sg.error; src=sg.data.signedUrl; } return src; }
 document.addEventListener('change', async e=>{ const t=e.target; if(!t.dataset||t.dataset.stup===undefined||!t.files||!t.files[0]) return; status('Adding your image');
-  try{ const vb=t.closest('.vboard'), sr=sheet.getBoundingClientRect(), br=vb?vb.getBoundingClientRect():null, fs=[...t.files].slice(0,12); for(let j=0;j<fs.length;j++){ const src=await saveImage(fs[j],'sticker'); let x=50,y=45; if(br){ x=((br.left+br.width/2)-sr.left)/sr.width*100+(j%3-1)*14; y=((br.top+br.height*.4)-sr.top)/sr.height*100+Math.floor(j/3)*8; } addSticker('img',Math.max(5,Math.min(95,x)),Math.max(3,Math.min(97,y)),null,{src}); } status('All changes saved'); }catch(err){ if(err&&err.cancel) status('All changes saved'); else status('That image could not be read. Try a JPG or PNG.', true); } t.value=''; });
+  try{ const vb=t.closest('.vboard')||(t.closest('.vb27wrap')&&t.closest('.vb27wrap').querySelector('.vboard')), sr=sheet.getBoundingClientRect(), br=vb?vb.getBoundingClientRect():null, fs=[...t.files].slice(0,12); for(let j=0;j<fs.length;j++){ const src=await saveImage(fs[j],'sticker'); let x=50,y=45; if(br){ x=((br.left+br.width/2)-sr.left)/sr.width*100+(j%3-1)*14; y=((br.top+br.height*.4)-sr.top)/sr.height*100+Math.floor(j/3)*8; } addSticker('img',Math.max(5,Math.min(95,x)),Math.max(3,Math.min(97,y)),null,{src}); } status('All changes saved'); }catch(err){ if(err&&err.cancel) status('All changes saved'); else status('That image could not be read. Try a JPG or PNG.', true); } t.value=''; });
 sheet.addEventListener('change', async e=>{ const t=e.target; if(!t.dataset||!t.dataset.vimg||!t.files||!t.files[0]) return; const k=t.dataset.vimg; status('Saving photo');
   try{ let src=await resizeImage(t.files[0]); if(SB&&SBUID){ const blob=await (await fetch(src)).blob(), path=`${SBUID}/${k}-${Date.now()}.${imgExt(blob.type)}`; const up=await SB.storage.from('user-uploads').upload(path,blob,{contentType:blob.type||'image/jpeg'}); if(up.error) throw up.error; const sg=await SB.storage.from('user-uploads').createSignedUrl(path,60*60*24*365*10); if(sg.error) throw sg.error; src=sg.data.signedUrl; } setPath(doc(k),'src',src); saveField(k,'src',src); rerender(); }catch(err){ if(err&&err.cancel) status('All changes saved'); else status('That photo could not be read. Try a JPG or PNG.', true); } t.value=''; });
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-vdel]'); if(!b) return; e.preventDefault(); const k=b.dataset.vdel; setPath(doc(k),'src',''); saveField(k,'src',''); rerender(); });
