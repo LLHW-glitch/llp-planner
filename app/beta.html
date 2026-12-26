@@ -2663,6 +2663,47 @@ body.tdragging,body.tdragging *{user-select:none!important;-webkit-user-select:n
  .vbtool .vbti{background:var(--tb)!important;width:34px;height:34px;border-radius:11px}
  .vbpop{position:fixed;left:8px;right:8px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 60px);max-height:55vh}
 }
+
+/* v178 phone-first travel page */
+.trv2{display:flex;flex-direction:column;gap:12px}
+.trv2 .trtabs{display:flex;gap:6px;flex-wrap:wrap}
+.trgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.trleft{display:flex;flex-direction:column;gap:0}
+.trcover{position:relative;height:340px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#fde4ea,#fdf0dc 40%,#e2f3ea 70%,#dfeafb) center/cover;box-shadow:0 10px 28px rgba(40,60,60,.16)}
+.trcover.has:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(10,30,30,.72));pointer-events:none}
+.trcam{position:absolute;z-index:2;right:14px;top:14px;height:34px;min-width:34px;border-radius:999px;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;cursor:pointer;font:600 12.5px var(--sans,Inter),sans-serif;color:#2c2b30}
+.trcam svg{width:17px;height:17px;fill:none;stroke:#2c2b30;stroke-width:1.7}
+.trct{position:absolute;z-index:2;left:20px;right:20px;bottom:54px;color:#2c2b30}.trcover.has .trct{color:#fff}
+.trct .k{font-size:11.5px;letter-spacing:.16em;font-weight:600;text-transform:uppercase;opacity:.92}
+.trct h2{font:400 46px/1.05 var(--serif,Lora),Georgia,serif;margin:2px 0 0;border:0;padding:0;color:inherit}
+.trct p{font-size:13.5px;margin:6px 0 0;opacity:.95}
+.trsum{position:relative;z-index:3;margin:-38px 24px 0;background:var(--paper,#fff);border-radius:20px;box-shadow:0 8px 22px rgba(60,40,80,.12);display:flex;padding:14px 4px}
+.trsum>div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:center}.trsum>div+div{border-left:1px solid var(--rule,#f0edf2)}
+.trsum b{display:block;font:400 21px/1.35 var(--serif,Lora),Georgia,serif}.trsum .big b{font-size:32px;line-height:1;color:#d9607f}.trsum small{font-size:11.5px;color:var(--muted)}
+.trmapw{margin-top:16px}.trmap{border-radius:20px!important}
+.trmh{font:400 18px var(--serif,Lora),Georgia,serif;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.trmh small{font:12px var(--sans,Inter),sans-serif;color:var(--muted)}
+:root:not([data-tone="afterdark"]) .trv2 .wmap .ct.s1{fill:#5fb8a6}:root:not([data-tone="afterdark"]) .trv2 .wmap .ct.s2{fill:#f2a07b}
+:root:not([data-tone="afterdark"]) .trv2 .mapkey span:nth-child(1) i{background:#5fb8a6!important}:root:not([data-tone="afterdark"]) .trv2 .mapkey span:nth-child(2) i{background:#f2a07b!important}
+.trsecs{display:flex;flex-direction:column;gap:9px}
+.trsec{border-radius:18px;background:var(--bg);color:#2c2b30}
+.trsec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}.trsec>summary::-webkit-details-marker{display:none}
+.tri{width:42px;height:42px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.tri svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trtt{flex:1;min-width:0}.trtt b{display:block;font-size:14.5px;font-weight:600}.trtt small{display:block;font-size:12.5px;color:#6b6873;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trn{font-size:12px;font-weight:700;color:var(--cd)}
+.trch{width:22px;height:22px;fill:none;stroke:#b9b5c0;stroke-width:1.6;transition:transform .25s;flex:none}.trsec[open] .trch{transform:rotate(90deg)}
+.trbar{display:block;height:6px;border-radius:9px;background:#fff;margin-top:7px;overflow:hidden}.trbar i{display:block;height:100%;border-radius:9px;background:var(--c);opacity:.7}
+.trsb{padding:2px 14px 14px}
+.trsb .line,.trsb .box,.trsb table{background:#fff}
+.trfg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.trfi{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:#6b6873;min-width:0}
+.trfi .line{border:0;border-radius:12px;padding:9px 12px;font-size:14.5px;color:#2c2b30}
+.banner.trv2b{min-height:0}
+@media (max-width:739px){
+ .trgrid{grid-template-columns:minmax(0,1fr);gap:14px}.trleft{display:contents}.trgrid>*,.trleft>*{min-width:0}.trv2{min-width:0;max-width:100%}
+ .trcover{order:1;height:330px;margin:0 -2px}.trsum{order:2;margin:-38px 18px 0}.trsecs{order:3}.trmapw{order:4;margin-top:0}
+ .trfg{grid-template-columns:1fr 1fr}
+ .banner.trv2b .nav,.banner.trv2b>.pill{transform:scale(.92);transform-origin:left}
+}
 </style>
 
 <div class="app">
@@ -3578,6 +3619,11 @@ function debtPlan(debts, extra, method){
 }
 const monthLabel = n => { const b=curDay(); const d=new Date(b.getFullYear(), b.getMonth()+n, 1); return `${MS[d.getMonth()]} ${d.getFullYear()}`; };
 
+
+/* v178 travel: cover photo per trip, and remember which sections are open */
+document.addEventListener('change',async e=>{ const t=e.target; if(!t.dataset||!t.dataset.trcover||!t.files||!t.files[0]) return; const [k,i]=t.dataset.trcover.split('|'); status('Saving photo');
+  try{ const src=await saveImage(t.files[0],'trip'); setPath(doc(k),`items.${i}.cover`,src); saveField(k,`items.${i}.cover`,src); rerender(); status('All changes saved'); }catch(err){ if(err&&err.cancel) status('All changes saved'); else status('That photo could not be read. Try a JPG or PNG.',true); } t.value=''; });
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.trsec) UI[d.dataset.trsec]=d.open?'1':''; },true);
 /* ---------- vision boards ---------- */
 /* v178: interactive 2027 vision board (toolbar, layouts, puffy stickers, words, tape, frames, backgrounds). Items live in the normal stickers list (pg '#vision'), so undo, copy, previews and saving all work as before. */
 const DVX={pf:7,ws:9,tp:8,vbt:5.5,vbq:12,vbl:11,vbp:11,vbb:12,vbf:12};
@@ -3803,10 +3849,30 @@ function vTravel(k,head){
     <div class="two"><div class="blk"><p class="lbl">Packing checklist</p>${checklist(k,f('pack'),{min:6})}</div><div class="blk"><p class="lbl">Accommodation</p>${tbl(k,f('acc'),['Name','Check in','Check out'],[['name'],['in','date'],['out','date']],3)}</div></div>
     <div class="blk grow"><p class="lbl">Notes</p>${area(k,f('plans'),'Bookings, reference numbers, ideas','box white')}</div>
     ${trips.length>1?`<button class="pill" data-del="${k}|items|${sel}" data-ui="${k}:trip|0" style="align-self:flex-start;color:var(--warn);border-color:var(--warn)">Remove this trip</button>`:''}</div>`;
-  const trDeco=`<div class="gdeco" aria-hidden="true"><i class="gcl"></i><i class="gcl gcl2"></i><svg class="gpath" viewBox="0 0 300 70"><path d="M0 60 C 95 0, 205 10, 300 40"/></svg><span class="gplane"><svg viewBox="0 0 24 24"><path d="M2 12l8-1 5-7h2l-2 7 5 .5 2-2h1.5l-1 3.5 1 3.5H22l-2-2-5 .5 2 7h-2l-5-7-8-1z"/></svg></span></div>`;
-  const tgo=countdown(t.dep), gp=tgo!=null&&tgo>=0?`<div class="gtogo">${tgo===0?'Today\'s the day!':tgo+' day'+(tgo===1?'':'s')+' to go'}</div>`:'';
   if(!glowOn()) return head+`<div class="tgrid" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">${left}${right}</div>`;
-  return head.replace('class="banner"','class="banner glowtr"').replace(/<\/div>$/,trDeco+'</div>')+`<div class="tgrid glowt" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">${left.replace('<div class="two"><div class="blk"><p class="lbl">Places','<div class="two"><div class="blk gk gk-cream" style="--c:0"><p class="lbl">Places').replace('<div class="blk"><p class="lbl">Things','<div class="blk gk gk-mint" style="--c:0"><i class="gwashi" aria-hidden="true"></i><p class="lbl">Things')}${right.replace('</div></div>\n    <div class="two">','</div>'+gp+'</div>\n    <div class="two">').replace('<div class="blk grow"><p class="lbl">Notes','<div class="blk grow gk gk-blush" style="--c:0"><svg class=\"gbow\" viewBox=\"0 0 44 28\" aria-hidden=\"true\"><path d=\"M22 12C15 0 2 2 5 11c2 6 17 1 17 1zM22 12c7-12 20-10 17-1-2 6-17 1-17 1z\"/><path d=\"M20 13l-7 14 5-2 3 3zM24 13l7 14-5-2-3 3z\"/><circle cx=\"22\" cy=\"12\" r=\"4\" class=\"gbk\"/></svg><p class="lbl">Notes')}</div>`;
+  /* v178: phone-first travel page (new customers): trip cover, summary, tap-to-open sections, travel map */
+  const vals=o=>Object.values(o||{}).filter(x=>x&&String(x.t||'').trim()), cnt=n=>{ const v=vals(t[n]); return [v.filter(x=>x.c).length,v.length]; };
+  const [pd,pn]=cnt('pack'), [vd,vn]=cnt('visit'), [td,tn]=cnt('todo'), accN=Object.values(t.acc||{}).filter(x=>x&&String(x.name||'').trim()).length;
+  const tgo=countdown(t.dep), tback=countdown(t.arr), nights=tgo!=null&&tback!=null&&tback>tgo?tback-tgo:null;
+  const sym={GBP:'£',USD:'$',EUR:'€',AUD:'A$',CAD:'C$','£':'£','$':'$','€':'€'}[String(t.curr||'').trim().toUpperCase()]||'', bnum=parseFloat(String(t.budget||'').replace(/[^0-9.]/g,''));
+  const budget=isNaN(bnum)?'Add':sym+bnum.toLocaleString('en-GB')+(sym||!t.curr?'':' '+esc(t.curr));
+  const dates=t.dep&&t.arr?`${esc(t.dep)} to ${esc(t.arr)}${nights?` · ${nights} night${nights===1?'':'s'}`:''}`:t.dep?`Leaving ${esc(t.dep)}`:'Add your dates below';
+  const IC={plane:'<path d="M2 12l8-1 5-7h2l-2 7 5 .5 2-2h1.5l-1 3.5 1 3.5H22l-2-2-5 .5 2 7h-2l-5-7-8-1z"/>',bed:'<path d="M3 18V7M3 13h18v5M21 13v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="10.5" r="1.8"/>',cse:'<rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7V4.5h6V7M4 12h16"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'};
+  const fi=(n,label,ph='',date,extra='')=>`<label class="trfi"><span>${label}</span><input class="line" data-k="${k}" data-f="${f(n)}" value="${esc(t[n])}" placeholder="${ph}" aria-label="${label}"${date?' data-date readonly':''}${extra}></label>`;
+  const sec=(id,ic,c,cd,bg,title,sub,n,body,bar)=>{ const op=UI[k+':sec:'+id]==='1'; return `<details class="trsec" data-trsec="${k}:sec:${id}" style="--c:${c};--cd:${cd};--bg:${bg}"${op?' open':''}><summary><span class="tri"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span><span class="trtt"><b>${title}</b><small>${sub}</small>${bar!=null?`<span class="trbar"><i style="width:${bar}%"></i></span>`:''}</span>${n?`<span class="trn">${n}</span>`:''}<svg class="trch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="trsb">${body}</div></details>`; };
+  const route=[String(t.depfrom||'').trim(),String(t.arrat||'').trim()].filter(Boolean).join(' to ');
+  const secs=sec('trip','plane','#3f8fd0','#2c6fa8','#e8f2fc','Trip details',esc([route,t.dep].filter(Boolean).join(' · ')||'Dates, flights and budget'),'',`<div class="trfg">${fi('dest','Destination','Where are you going?')}${fi('country','Country','Lights up on the map','',' list="ctrylist" data-rr')}<datalist id="ctrylist">${WORLD.map(([n])=>`<option value="${esc(n)}">`).join('')}</datalist>${fi('dep','Leaving','Date','d')}${fi('arr','Coming home','Date','d')}${fi('depfrom','Flying from','Airport or station')}${fi('arrat','Arriving at','Airport or station')}${fi('budget','Budget','0')}${fi('curr','Currency','GBP')}</div>`)
+   +sec('stay','bed','#3f9a7d','#2f7a62','#e6f5ee',"Where we're staying",accN?esc(Object.values(t.acc||{}).filter(x=>x&&String(x.name||'').trim()).map(x=>x.name).join(' · ')):'Add where you\'re staying',accN||'',tbl(k,f('acc'),['Name','Check in','Check out'],[['name'],['in','date'],['out','date']],3))
+   +sec('pack','cse','#d9607f','#b0506f','#fdecf0','Packing',pn?`${pd} of ${pn} packed`:'Start your packing list','',checklist(k,f('pack'),{min:6}),pn?Math.round(pd/pn*100):0)
+   +sec('visit','pin','#c9862f','#8a5a14','#fdf3e1','Places to visit',vn?`${vd} of ${vn} visited`:'Add places you want to see',vn||'',checklist(k,f('visit'),{min:5}))
+   +sec('todo','star','#8a6fd1','#5f46ad','#f0ebfc','Things to do',tn?`${td} of ${tn} done`:'Add things to do',tn||'',checklist(k,f('todo'),{min:5}))
+   +sec('notes','note','#6b6873','#55525c','#f3f2f5','Notes',esc(String(t.plans||'').split('\n')[0]||'Bookings, reference numbers, ideas'),'',area(k,f('plans'),'Bookings, reference numbers, ideas','box white'));
+  const cover=t.cover?`style="background-image:url('${esc(t.cover)}')"`:'';
+  const tabs=`<div class="trtabs">${trips.map((x,i)=>`<button class="pill${i===sel?' solid':''}" data-ui="${k}:trip|${i}">${esc(x.dest||'Trip '+(i+1))}</button>`).join('')}<button class="pill" data-push="${k}|items" data-ui="${k}:trip|${trips.length}">+ New trip</button></div>`;
+  const map=left.slice(left.indexOf('<div class="blk mapcard">'),left.indexOf('<div class="two">')).replace('class="blk mapcard"','class="blk mapcard trmap"').replace('<svg class="wmap"','<h3 class="trmh">My travel map <small>Been there <b>'+been+'</b> · Want to go <b>'+want+'</b></small></h3><svg class="wmap"');
+  return head.replace('class="banner"','class="banner trv2b"')+`<div class="trv2">${tabs}<div class="trgrid"><div class="trleft"><div class="trcover${t.cover?' has':''}" ${cover}><label class="trcam" title="${t.cover?'Change cover photo':'Add a cover photo'}" aria-label="${t.cover?'Change cover photo':'Add a cover photo'}"><input type="file" accept="image/*" data-trcover="${k}|${sel}" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/></svg>${t.cover?'':'<span>Add a cover photo</span>'}</label><div class="trct">${t.country?`<span class="k">${esc(t.country)}</span>`:''}<h2>${esc(t.dest||'Where to?')}</h2><p>${dates}</p></div></div>
+    <div class="trsum"><div class="big"><b>${tgo==null?'–':tgo<0?'✓':tgo}</b><small>${tgo==null?'days to go':tgo<0?'trip done':tgo===0?'it\'s today!':'day'+(tgo===1?'':'s')+' to go'}</small></div><div><b>${budget}</b><small>budget</small></div><div><b>${pn?pd+'/'+pn:'0'}</b><small>packed</small></div></div>
+    <div class="trmapw">${map}</div></div><div class="trsecs">${secs}${trips.length>1?`<button class="pill" data-del="${k}|items|${sel}" data-ui="${k}:trip|0" style="align-self:flex-start;color:var(--warn);border-color:var(--warn)">Remove this trip</button>`:''}</div></div></div>`;
 }
 
 function vWeight(k,head){
@@ -3983,11 +4049,11 @@ function seedSample(){
   [[1,[['t0900','Food shop'],['t1100','Dentist'],['t1530','Swimming lessons']],'Pay school dinner money'],[2,[['t1000','Christmas fair'],['t1400','Coffee with Jess']],''],[3,[['t0830','School run'],['t1300','Client call'],['t1800','Wrap presents']],'Order party balloons'],[4,[['t1100','Mia\'s party'],['t1600','Tidy up']],''],[-1,[['t0900','Planning session'],['t1100','Farmers market']],''],[-2,[['t1000','Yoga'],['t1400','Nail appointment']],'']].forEach(([n,sch,rem])=>{ const k='d'+key(add(T,n)); sch.forEach(([s_,v])=>put(k,'sched.'+s_,v)); if(n<0) sch.forEach(([s_])=>put(k,'schedc.'+s_,true)); if(rem) put(k,'rem.0.t',rem); });
   [[0,'Finish the gift list',false],[1,'Book Christmas food delivery',false]].forEach(([n,t,c],i)=>{ const k='d'+key(add(T,1)); put(k,`pri.${i}.t`,t); });
   /* v177 sample trip for the Travel planner photos/videos */
-  [['dest','Santorini'],['country','Greece'],['dep','Jan 5'],['depfrom','London Gatwick'],['arr','Jan 12'],['arrat','Santorini (JTR)'],['budget','1800'],['curr','EUR'],['plans','Ferry ref KX-2291 · Book a sunset table at Ammoudi']].forEach(([f,v])=>put('tpl-travel','items.0.'+f,v));
-  ['Ammoudi Bay for dinner','Akrotiri ruins','Pyrgos at golden hour','Santo Wines terrace'].forEach((t,j)=>put('tpl-travel',`items.0.visit.${j}.t`,t));
-  [['Catamaran trip',1],['Wine tasting'],['Pottery class'],['Sunrise hike']].forEach(([t,c],j)=>{ put('tpl-travel',`items.0.todo.${j}.t`,t); if(c) put('tpl-travel',`items.0.todo.${j}.c`,true); });
-  [['Passport',1],['Swimsuit',1],['Sun cream'],['Sandals'],['Adapter']].forEach(([t,c],j)=>{ put('tpl-travel',`items.0.pack.${j}.t`,t); if(c) put('tpl-travel',`items.0.pack.${j}.c`,true); });
-  [['Cliffside Suites','Jan 5','Jan 9'],['Oia Cave House','Jan 9','Jan 12']].forEach(([n,a,b],j)=>{ put('tpl-travel',`items.0.acc.${j}.name`,n); put('tpl-travel',`items.0.acc.${j}.in`,a); put('tpl-travel',`items.0.acc.${j}.out`,b); });
+  [['dest','Bali'],['country','Indonesia'],['dep','Jan 5'],['depfrom','London Gatwick'],['arr','Jan 19'],['arrat','Denpasar (DPS)'],['budget','1800'],['curr','GBP'],['plans','Ferry ref KX-2291 · Book the cooking class a week before'],['cover','/sample/vision/web/tropical-waterfall.jpg']].forEach(([f,v])=>put('tpl-travel','items.0.'+f,v));
+  ['Tegallalang rice terraces','Uluwatu Temple at sunset','Ubud Monkey Forest','Nusa Penida'].forEach((t,j)=>put('tpl-travel',`items.0.visit.${j}.t`,t));
+  [['Sunrise trek up Mount Batur',1],['Balinese cooking class'],['Surf lesson'],['Spa day']].forEach(([t,c],j)=>{ put('tpl-travel',`items.0.todo.${j}.t`,t); if(c) put('tpl-travel',`items.0.todo.${j}.c`,true); });
+  [['Passport',1],['Swimsuits',1],['Suncream'],['Mosquito spray'],['Plug adapter']].forEach(([t,c],j)=>{ put('tpl-travel',`items.0.pack.${j}.t`,t); if(c) put('tpl-travel',`items.0.pack.${j}.c`,true); });
+  [['Ubud jungle villa','Jan 5','Jan 12'],['Uluwatu beach hotel','Jan 12','Jan 19']].forEach(([n,a,b],j)=>{ put('tpl-travel',`items.0.acc.${j}.name`,n); put('tpl-travel',`items.0.acc.${j}.in`,a); put('tpl-travel',`items.0.acc.${j}.out`,b); });
   [['Spain',1],['France',1],['Italy',1],['United States of America',1],['Portugal',1],['Mexico',1],['Japan',2],['Australia',2],['Thailand',2],['Iceland',2],['Indonesia',2]].forEach(([n,v])=>{ const i=WORLD.findIndex(([w])=>w===n); if(i>-1) put('tpl-travel','c.c'+i,v); });
   [['Mia','80',[['Lego advent calendar','25',1],['Pyjamas','15',1],['Unicorn slippers','12',0]]],['Josh','80',[['Football boots','45',0],['Match tickets','30',0]]],['Mum','50',[['Perfume','38',1],['Candle','12',0]]]].forEach(([n,b,its],i)=>{ put('tpl-christmas',`people.${i}.name`,n); put('tpl-christmas',`people.${i}.budget`,b); its.forEach(([t,pr,c],j)=>{ put('tpl-christmas',`people.${i}.items.${j}.t`,t); put('tpl-christmas',`people.${i}.items.${j}.price`,pr); if(c) put('tpl-christmas',`people.${i}.items.${j}.c`,true); }); });
   [['Christmas',dd_(20),'600'],['Holiday','Jul 1','3000']].forEach(([n,by,tg],i)=>{ put('tpl-savings',`items.${i}.name`,n); put('tpl-savings',`items.${i}.by`,by); put('tpl-savings',`items.${i}.target`,tg); });
